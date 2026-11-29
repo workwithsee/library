@@ -25,6 +25,11 @@
       "version": "1.0.2",
       "date": "2026-10-20",
       "note": "Install the generic skills and prompts, and workflows that default their folder and agent command."
+    },
+    {
+      "version": "1.0.3",
+      "date": "2026-11-28",
+      "note": "Use registered working folder IDs and target-project bindings."
     }
   ],
   "usageContexts": [

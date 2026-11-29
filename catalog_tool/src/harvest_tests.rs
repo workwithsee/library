@@ -120,18 +120,14 @@ fn catalog_without_updated_ignores_timestamp() {
 }
 
 #[test]
-fn harvested_workflows_drop_machine_spoke_roots_and_keep_runtime_ones() {
+fn harvested_workflows_keep_shared_requirements_and_reject_obsolete_checkouts() {
     let pinned =
         r#"{"id":"wf","content":{"id":"wf","spoke_root":"/home/fang/code/hub","tasks":[]}}"#;
     let placeholder = r#"{"id":"wf","spoke_root":"/tmp/see-embedded-wf-template","tasks":[]}"#;
-    let runtime =
-        r#"{"id":"wf","content":{"spoke_root":"{{runtime.repository_root}}","tasks":[]}}"#;
-    let out: Value = serde_json::from_str(&portable_workflow_json(pinned).unwrap()).unwrap();
-    assert!(out["content"].get("spoke_root").is_none());
-    assert_eq!(out["content"]["id"], "wf");
-    let out: Value = serde_json::from_str(&portable_workflow_json(placeholder).unwrap()).unwrap();
-    assert!(out.get("spoke_root").is_none());
+    let runtime = r#"{"id":"wf","content":{"working_folder":{"kind":"runtime","key":"repository_folder"},"runtime_inputs":[{"key":"repository_folder","input_type":"string"}],"tasks":[]}}"#;
+    assert!(portable_workflow_json(pinned).unwrap_err().contains("Replace spoke_root"));
+    assert!(portable_workflow_json(placeholder).unwrap_err().contains("Replace spoke_root"));
     let out: Value = serde_json::from_str(&portable_workflow_json(runtime).unwrap()).unwrap();
-    assert_eq!(out["content"]["spoke_root"], "{{runtime.repository_root}}");
+    assert_eq!(out["content"]["working_folder"]["key"], "repository_folder");
     assert!(portable_workflow_json("not json").is_err());
 }

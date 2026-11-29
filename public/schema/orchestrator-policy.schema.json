@@ -18,8 +18,18 @@
     },
     "policy": {
       "type": "object",
-      "additionalProperties": true,
+      "additionalProperties": false,
       "properties": {
+        "folder_decisions": {
+          "description": "Decision by registered folder ID in the target project. Folder writes still require approval.",
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "additionalProperties": {
+            "enum": ["auto", "propose", "forbid"]
+          }
+        },
         "levels": {
           "type": "object",
           "additionalProperties": {

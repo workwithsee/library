@@ -7,6 +7,11 @@ bundles, and cycles for [S.E.E.](https://workwithsee.com/).
 - Packages are published at `https://workwithsee.github.io/library/packages/{slug}/{version}/{file}`.
 - Open **Help** in S.E.E. for authoring guides and product reference.
 
+Project Library API clients can send a registered project folder UUID in
+`target`. Package responses include `installedFolderId` when S.E.E. can resolve
+the installation folder. Use that ID for updates, reinstalls, and removal.
+Package manifests continue to use portable, relative file destinations.
+
 ## Repository layout
 
 - `catalog.json` contains the package entries and their install maps.

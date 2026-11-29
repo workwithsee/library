@@ -1103,15 +1103,23 @@
     },
     "ResolvedFilePath": {
       "properties": {
+        "folder_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "path": {
           "type": "string"
         },
         "spoke": {
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "required": [
-        "spoke",
         "path"
       ],
       "type": "object"
@@ -1600,7 +1608,8 @@
           "additionalProperties": true,
           "type": "object"
         }
-      ]
+      ],
+      "description": "Frozen workflow evidence. When a run selects working folders, resolved_working_folders records the target project_id and each selection's id and absolute path under workflow or tasks (keyed by task ID). Resume requires the recorded IDs to map to the recorded directories. Historical path-only snapshots remain readable as evidence."
     }
   },
   "required": [

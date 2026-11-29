@@ -5,6 +5,7 @@
   "description": "Schema for workflow definitions with tasks and dependencies",
   "version": "1.0.6",
   "type": "object",
+  "not": { "required": ["spoke_root"] },
   "required": [
     "id",
     "name",
@@ -36,10 +37,17 @@
       "minLength": 1,
       "description": "Knowledge root (`.s_e_e/knowledge/` with docs/, decisions/); optional; defaults next to stories_root"
     },
-    "spoke_root": {
-      "type": "string",
-      "minLength": 1,
-      "description": "Default spoke workspace root for command tasks with cwd spoke. An exact {{runtime.KEY}} reference to a string input resolves before execution and resume; the resolved path must be an existing absolute directory"
+    "working_folder": {
+      "description": "Working folder selection. Shared definitions may declare a target-project binding or a runtime input.",
+      "oneOf": [
+        { "$ref": "#/definitions/WorkingFolderSelection" },
+        {
+          "type": "object",
+          "required": ["kind"],
+          "properties": { "kind": { "const": "required" } },
+          "additionalProperties": false
+        }
+      ]
     },
     "spoke_lock_policy": {
       "type": "string",
@@ -85,6 +93,31 @@
     }
   },
   "definitions": {
+    "WorkingFolderSelection": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["kind", "id"],
+          "properties": {
+            "kind": { "const": "registered" },
+            "id": {
+              "type": "string",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["kind", "key"],
+          "properties": {
+            "kind": { "const": "runtime" },
+            "key": { "type": "string", "pattern": "^[^.]+$" }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
     "RuntimeInputDeclaration": {
       "type": "object",
       "required": [
@@ -420,14 +453,13 @@
         },
         "input": {
           "type": "object",
+          "not": { "required": ["spoke"] },
           "required": [
             "action"
           ],
           "properties": {
-            "spoke": {
-              "type": "string",
-              "minLength": 1,
-              "description": "Spoke repo root; workflow spoke_root applies when omitted"
+            "working_folder": {
+              "$ref": "#/definitions/WorkingFolderSelection"
             },
             "action": {
               "type": "string",
@@ -696,11 +728,10 @@
         },
         "input": {
           "type": "object",
+          "not": { "required": ["spoke"] },
           "properties": {
-            "spoke": {
-              "type": "string",
-              "minLength": 1,
-              "description": "Spoke root path; defaults to workflow spoke_root"
+            "working_folder": {
+              "$ref": "#/definitions/WorkingFolderSelection"
             },
             "baseline_task_id": {
               "type": "string",

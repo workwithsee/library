@@ -172,11 +172,11 @@
       "description": "Packages linked by template references: workflows, prompts, commands.",
       "files": [
         {
-          "from": "packages/workflow/1.0.3/SKILL.md",
+          "from": "packages/workflow/1.0.4/SKILL.md",
           "to": ".agents/skills/workflow/SKILL.md"
         },
         {
-          "from": "packages/system-workflow-authoring/1.0.3/prompt.json",
+          "from": "packages/system-workflow-authoring/1.0.4/prompt.json",
           "to": ".s_e_e/prompts/system-workflow-authoring.json"
         },
         {
@@ -222,6 +222,11 @@
           "date": "2026-11-19",
           "note": "Use the workwithsee Library schema addresses.",
           "version": "1.0.3"
+        },
+        {
+          "date": "2026-11-28",
+          "note": "Use registered working folder IDs and target-project bindings.",
+          "version": "1.0.4"
         }
       ],
       "requires": [],
@@ -231,7 +236,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "1.0.3"
+      "version": "1.0.4"
     },
     {
       "author": "garunski",
@@ -311,11 +316,11 @@
           "to": ".s_e_e/prompts/system-mcp-cursor-delivery.json"
         },
         {
-          "from": "packages/system-implement-stories-bulk/1.0.2/definition.json",
+          "from": "packages/system-implement-stories-bulk/1.0.3/definition.json",
           "to": ".s_e_e/workflows/definitions/system-implement-stories-bulk.json"
         },
         {
-          "from": "packages/system-implement-story/1.0.2/definition.json",
+          "from": "packages/system-implement-story/1.0.3/definition.json",
           "to": ".s_e_e/workflows/definitions/system-implement-story.json"
         }
       ],
@@ -341,6 +346,11 @@
           "date": "2026-10-20",
           "note": "Install the generic skills and prompts, and workflows that default their folder and agent command.",
           "version": "1.0.2"
+        },
+        {
+          "date": "2026-11-28",
+          "note": "Use registered working folder IDs and target-project bindings.",
+          "version": "1.0.3"
         }
       ],
       "requires": [],
@@ -350,7 +360,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "1.0.2"
+      "version": "1.0.3"
     },
     {
       "author": "garunski",
@@ -398,11 +408,11 @@
           "to": ".s_e_e/prompts/system-trace-contract.json"
         },
         {
-          "from": "packages/knowledge-system/1.0.1/system-audit-system/definition.json",
+          "from": "packages/knowledge-system/1.0.2/system-audit-system/definition.json",
           "to": ".s_e_e/workflows/definitions/system-audit-system.json"
         },
         {
-          "from": "packages/knowledge-system/1.0.1/system-discover-components/definition.json",
+          "from": "packages/knowledge-system/1.0.2/system-discover-components/definition.json",
           "to": ".s_e_e/workflows/definitions/system-discover-components.json"
         },
         {
@@ -414,15 +424,15 @@
           "to": ".s_e_e/workflows/definitions/system-publish-documentation.json"
         },
         {
-          "from": "packages/knowledge-system/1.0.1/system-record-git-change/definition.json",
+          "from": "packages/knowledge-system/1.0.2/system-record-git-change/definition.json",
           "to": ".s_e_e/workflows/definitions/system-record-git-change.json"
         },
         {
-          "from": "packages/knowledge-system/1.0.1/system-refresh-component/definition.json",
+          "from": "packages/knowledge-system/1.0.2/system-refresh-component/definition.json",
           "to": ".s_e_e/workflows/definitions/system-refresh-component.json"
         },
         {
-          "from": "packages/knowledge-system/1.0.1/system-trace-contract/definition.json",
+          "from": "packages/knowledge-system/1.0.2/system-trace-contract/definition.json",
           "to": ".s_e_e/workflows/definitions/system-trace-contract.json"
         },
         {
@@ -459,6 +469,11 @@
           "date": "2026-10-20",
           "note": "Install the generic skills and prompts, and workflows that default their folder and agent command.",
           "version": "1.0.1"
+        },
+        {
+          "date": "2026-11-28",
+          "note": "Use registered working folder IDs and target-project bindings.",
+          "version": "1.0.2"
         }
       ],
       "requires": [
@@ -472,7 +487,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "1.0.1"
+      "version": "1.0.2"
     },
     {
       "author": "garunski",
@@ -557,7 +572,7 @@
       "description": "Select unfinished milestone stories natively, verify saved completion with bounded retries and blockers, then require one final quality pass.",
       "files": [
         {
-          "from": "packages/work-milestone-stories/1.1.0/system-work-milestone-stories/definition.json",
+          "from": "packages/work-milestone-stories/1.1.1/system-work-milestone-stories/definition.json",
           "to": ".s_e_e/workflows/definitions/system-work-milestone-stories.json"
         },
         {
@@ -616,6 +631,11 @@
           "date": "2026-11-06",
           "note": "Native unfinished-story selection, bounded repair and saved Done/all-checked verification, explicit blockers and one final repository command. Customized installs require an explicit overwrite upgrade.",
           "version": "1.1.0"
+        },
+        {
+          "date": "2026-11-28",
+          "note": "Use registered working folder IDs and target-project bindings.",
+          "version": "1.1.1"
         }
       ],
       "requires": [
@@ -628,7 +648,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "1.1.0"
+      "version": "1.1.1"
     },
     {
       "author": "garunski",
@@ -660,7 +680,7 @@
           "to": ".s_e_e/prompts/system-mcp-cursor-delivery.json"
         },
         {
-          "from": "packages/system-work-swimlane-stories/1.0.2/definition.json",
+          "from": "packages/system-work-swimlane-stories/1.0.3/definition.json",
           "to": ".s_e_e/workflows/definitions/system-work-swimlane-stories.json"
         }
       ],
@@ -687,6 +707,11 @@
           "date": "2026-10-20",
           "note": "Install the generic skills and prompts, and workflows that default their folder and agent command.",
           "version": "1.0.2"
+        },
+        {
+          "date": "2026-11-28",
+          "note": "Use registered working folder IDs and target-project bindings.",
+          "version": "1.0.3"
         }
       ],
       "requires": [],
@@ -696,7 +721,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "1.0.2"
+      "version": "1.0.3"
     },
     {
       "author": "garunski",
@@ -1504,7 +1529,7 @@
       ],
       "files": [
         {
-          "from": "packages/system-workflow-authoring/1.0.3/prompt.json",
+          "from": "packages/system-workflow-authoring/1.0.4/prompt.json",
           "to": ".s_e_e/prompts/system-workflow-authoring.json"
         }
       ],
@@ -1534,6 +1559,11 @@
           "date": "2026-11-19",
           "note": "Use the workwithsee Library schema addresses.",
           "version": "1.0.3"
+        },
+        {
+          "date": "2026-11-28",
+          "note": "Use registered working folder IDs and target-project bindings.",
+          "version": "1.0.4"
         }
       ],
       "requires": [],
@@ -1543,7 +1573,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "1.0.3"
+      "version": "1.0.4"
     },
     {
       "author": "garunski",
@@ -1723,7 +1753,7 @@
       "description": "Create or revise S.E.E. workflow definitions and Library workflow packages.",
       "files": [
         {
-          "from": "packages/workflow/1.0.3/SKILL.md",
+          "from": "packages/workflow/1.0.4/SKILL.md",
           "to": ".agents/skills/workflow/SKILL.md"
         }
       ],
@@ -1753,6 +1783,11 @@
           "date": "2026-11-19",
           "note": "Use the workwithsee Library schema addresses.",
           "version": "1.0.3"
+        },
+        {
+          "date": "2026-11-28",
+          "note": "Use registered working folder IDs and target-project bindings.",
+          "version": "1.0.4"
         }
       ],
       "requires": [],
@@ -1765,7 +1800,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "1.0.3"
+      "version": "1.0.4"
     },
     {
       "author": "garunski",
@@ -2021,7 +2056,7 @@
       "description": "Runs a Cursor CLI agent (auto mode, composer-2.5[fast=false]) on each story id from board column bulk selection.",
       "files": [
         {
-          "from": "packages/system-implement-stories-bulk/1.0.2/definition.json",
+          "from": "packages/system-implement-stories-bulk/1.0.3/definition.json",
           "to": ".s_e_e/workflows/definitions/system-implement-stories-bulk.json"
         }
       ],
@@ -2047,6 +2082,11 @@
           "date": "2026-10-20",
           "note": "Omit spoke_root so runs use the project default folder, and use the project default agent command.",
           "version": "1.0.2"
+        },
+        {
+          "date": "2026-11-28",
+          "note": "Use registered working folder IDs and target-project bindings.",
+          "version": "1.0.3"
         }
       ],
       "requires": [
@@ -2059,7 +2099,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "1.0.2"
+      "version": "1.0.3"
     },
     {
       "author": "garunski",
@@ -2073,7 +2113,7 @@
       "description": "Runs a Cursor CLI agent (auto mode, composer-2.5[fast=false]) to implement a single story; requires story id at run start.",
       "files": [
         {
-          "from": "packages/system-implement-story/1.0.2/definition.json",
+          "from": "packages/system-implement-story/1.0.3/definition.json",
           "to": ".s_e_e/workflows/definitions/system-implement-story.json"
         }
       ],
@@ -2098,6 +2138,11 @@
           "date": "2026-10-20",
           "note": "Omit spoke_root so runs use the project default folder, and use the project default agent command.",
           "version": "1.0.2"
+        },
+        {
+          "date": "2026-11-28",
+          "note": "Use registered working folder IDs and target-project bindings.",
+          "version": "1.0.3"
         }
       ],
       "requires": [
@@ -2110,7 +2155,7 @@
         "cycle"
       ],
       "verified": true,
-      "version": "1.0.2"
+      "version": "1.0.3"
     },
     {
       "author": "garunski",
@@ -2636,7 +2681,7 @@
       "description": "Inspects a repository, asks focused questions about missing or conflicting guidance, then updates its root AGENTS.md.",
       "files": [
         {
-          "from": "packages/system-update-repository-agents/1.0.0/definition.json",
+          "from": "packages/system-update-repository-agents/1.0.2/definition.json",
           "to": ".s_e_e/workflows/definitions/system-update-repository-agents.json"
         }
       ],
@@ -2656,6 +2701,11 @@
           "date": "2026-09-29",
           "note": "Command-neutral agent steps use the project default command.",
           "version": "1.0.1"
+        },
+        {
+          "date": "2026-11-28",
+          "note": "Use registered working folder IDs and target-project bindings.",
+          "version": "1.0.2"
         }
       ],
       "requires": [],
@@ -2667,7 +2717,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "1.0.1"
+      "version": "1.0.2"
     },
     {
       "author": "garunski",
@@ -2681,7 +2731,7 @@
       "description": "Fetches every story in a board swimlane (status column), then runs a Cursor CLI agent (auto mode, composer-2.5[fast=false]) executing the /work skill on each story in a loop.",
       "files": [
         {
-          "from": "packages/system-work-swimlane-stories/1.0.2/definition.json",
+          "from": "packages/system-work-swimlane-stories/1.0.3/definition.json",
           "to": ".s_e_e/workflows/definitions/system-work-swimlane-stories.json"
         }
       ],
@@ -2708,6 +2758,11 @@
           "date": "2026-10-20",
           "note": "Omit spoke_root so runs use the project default folder, and use the project default agent command.",
           "version": "1.0.2"
+        },
+        {
+          "date": "2026-11-28",
+          "note": "Use registered working folder IDs and target-project bindings.",
+          "version": "1.0.3"
         }
       ],
       "requires": [
@@ -2720,7 +2775,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "1.0.2"
+      "version": "1.0.3"
     }
   ],
   "schema": "see.library/v2",
@@ -2885,5 +2940,5 @@
       "name": "Cursor"
     }
   ],
-  "updated": "2026-11-19T16:37:40.659Z"
+  "updated": "2026-11-28T14:20:13.075Z"
 }

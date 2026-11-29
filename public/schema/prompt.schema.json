@@ -24,6 +24,23 @@
     "content": {
       "type": "string"
     },
+    "mcp_arguments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string" },
+          "description": { "type": "string", "default": "" },
+          "required": { "type": "boolean", "default": false },
+          "working_folder": {
+            "type": "boolean",
+            "default": false,
+            "description": "Accepts a registered folder ID from the selected project and expands the argument token to the current folder path."
+          }
+        }
+      }
+    },
     "created_at": {
       "type": "string",
       "format": "date-time"

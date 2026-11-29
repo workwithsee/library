@@ -10,7 +10,6 @@ use crate::package_meta::{
 };
 use crate::payload_meta::{extract_payload_meta, presentation_for_entry};
 use crate::validate::{read_catalog, run_catalog};
-use s_e_e_library_ops::library_portability::spoke_root_is_portable;
 
 const VERSION: &str = "1.0.0";
 const AUTHOR: &str = "garunski";
@@ -389,26 +388,14 @@ fn workflow_entry(root: &Path, hub: &Path, stem: &str) -> Result<BuiltEntry, Str
 }
 
 pub(crate) fn portable_workflow_json(raw: &str) -> Result<String, String> {
-    let mut value: Value = serde_json::from_str(raw).map_err(|e| e.to_string())?;
-    let has_tasks = value.get("tasks").is_some();
-    let target = if has_tasks {
-        value.as_object_mut()
-    } else {
-        value.get_mut("content").and_then(Value::as_object_mut)
-    };
-    if let Some(workflow) = target {
-        let pinned = workflow
-            .get("spoke_root")
-            .and_then(Value::as_str)
-            .is_some_and(|root| !spoke_root_is_portable(root));
-        if pinned {
-            workflow.remove("spoke_root");
-        }
-    }
+    let value: Value = serde_json::from_str(raw).map_err(|error| error.to_string())?;
+    let workflow = value.get("content").unwrap_or(&value);
+    s_e_e_shapes::workflow_folder::WorkflowFolders::read(workflow, true)?;
     serde_json::to_string_pretty(&value)
         .map(|text| format!("{text}\n"))
-        .map_err(|e| e.to_string())
+        .map_err(|error| error.to_string())
 }
+
 
 fn library_only_workflow_entry(root: &Path, stem: &str) -> Result<BuiltEntry, String> {
     let from = format!("packages/{stem}/{VERSION}/definition.json");

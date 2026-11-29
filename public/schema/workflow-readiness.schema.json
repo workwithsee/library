@@ -1,0 +1,217 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://workwithsee.github.io/library/schema/workflow-readiness.schema.json",
+  "title": "Workflow readiness",
+  "description": "Read-only validation for a workflow in the selected project. Project workflow responses carry it at readiness, scoped reads at definition.readiness, and workflow write responses and configuration errors at readiness. Parse evaluates the candidate without saving and adds readiness to its result. A machine definition without a target project receives authored validation. Launch rechecks the saved configuration and validates supplied run inputs.",
+  "readOnly": true,
+  "oneOf": [
+    {
+      "type": "object",
+      "required": ["status"],
+      "properties": { "status": { "const": "checking" } }
+    },
+    {
+      "type": "object",
+      "required": ["status", "inputs_to_collect"],
+      "properties": {
+        "status": { "const": "ready" },
+        "inputs_to_collect": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/runtime_input" }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": ["status", "finding"],
+      "properties": {
+        "status": { "enum": ["blocked", "unavailable"] },
+        "finding": { "$ref": "#/$defs/finding" }
+      }
+    }
+  ],
+  "$defs": {
+    "runtime_input": {
+      "type": "object",
+      "required": ["key", "input_type"],
+      "properties": {
+        "key": { "type": "string" },
+        "label": { "type": ["string", "null"] },
+        "input_type": { "enum": ["string", "number", "boolean", "string_array", "multiline_string"] },
+        "required": { "type": "boolean" },
+        "default": {}
+      }
+    },
+    "reference": {
+      "type": "object",
+      "required": ["kind", "home", "id"],
+      "properties": {
+        "kind": { "enum": ["command", "prompt", "workflow"] },
+        "home": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": ["scope"],
+              "properties": { "scope": { "const": "machine" } }
+            },
+            {
+              "type": "object",
+              "required": ["scope", "project_id"],
+              "properties": {
+                "scope": { "const": "project" },
+                "project_id": { "type": "string" }
+              }
+            }
+          ]
+        },
+        "id": { "type": "string" }
+      }
+    },
+    "workflow_task": {
+      "type": "object",
+      "required": ["kind", "reference", "task_id"],
+      "properties": {
+        "kind": { "const": "workflow_task" },
+        "reference": { "$ref": "#/$defs/reference" },
+        "task_id": { "type": "string" }
+      }
+    },
+    "workflow_json_field": {
+      "type": "object",
+      "required": ["kind", "reference", "pointer"],
+      "properties": {
+        "kind": { "const": "workflow_json_field" },
+        "reference": { "$ref": "#/$defs/reference" },
+        "pointer": { "type": "string", "description": "JSON Pointer within the authored workflow content. An empty pointer identifies the whole document." }
+      }
+    },
+    "subject": {
+      "oneOf": [
+        { "$ref": "#/$defs/workflow_task" },
+        { "$ref": "#/$defs/workflow_json_field" },
+        {
+          "type": "object",
+          "required": ["kind", "reference"],
+          "properties": {
+            "kind": { "enum": ["workflow", "dependency"] },
+            "reference": { "$ref": "#/$defs/reference" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["kind"],
+          "properties": {
+            "kind": { "const": "working_folder" },
+            "task_id": { "type": ["string", "null"] },
+            "folder_id": { "type": ["string", "null"], "format": "uuid" }
+          }
+        }
+      ]
+    },
+    "repair": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "required": ["kind", "project_id"],
+          "properties": {
+            "kind": { "enum": ["application_commands", "project_experimental_features"] },
+            "project_id": { "type": "string" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["kind", "project_id", "schedule_id"],
+          "properties": {
+            "kind": { "const": "schedule_inputs" },
+            "project_id": { "type": "string" },
+            "schedule_id": { "type": "string" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["kind", "project_id", "cycle_id", "stage_key"],
+          "properties": {
+            "kind": { "const": "cycle_stage" },
+            "project_id": { "type": "string" },
+            "cycle_id": { "type": "string" },
+            "stage_key": { "type": "string" }
+          }
+        },
+        { "$ref": "#/$defs/workflow_task" },
+        { "$ref": "#/$defs/workflow_json_field" },
+        {
+          "type": "object",
+          "required": ["kind", "reference"],
+          "properties": {
+            "kind": { "enum": ["workflow_definition", "dependency_definition"] },
+            "reference": { "$ref": "#/$defs/reference" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["kind", "project_id", "workflow"],
+          "properties": {
+            "kind": { "const": "working_folder_binding" },
+            "project_id": { "type": "string" },
+            "workflow": { "$ref": "#/$defs/reference" },
+            "task_id": { "type": ["string", "null"] }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["kind", "project_id", "folder_id"],
+          "properties": {
+            "kind": { "const": "project_folder_path" },
+            "project_id": { "type": "string" },
+            "folder_id": { "type": "string", "format": "uuid" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["kind", "project_id", "workflow", "task_id"],
+          "properties": {
+            "kind": { "const": "workflow_task_command" },
+            "project_id": { "type": "string" },
+            "workflow": { "$ref": "#/$defs/reference" },
+            "task_id": { "type": "string" }
+          }
+        }
+      ]
+    },
+    "finding": {
+      "type": "object",
+      "required": ["code", "subject"],
+      "properties": {
+        "code": {
+          "enum": [
+            "invalid_schema",
+            "invalid_graph",
+            "workflow_input_limit_exceeded",
+            "task_handler_unavailable",
+            "feature_disabled",
+            "command_binary_disallowed",
+            "runner_executable_missing",
+            "command_credential_missing",
+            "runner_observation_unavailable",
+            "missing_folder_binding",
+            "unregistered_folder",
+            "folder_directory_unavailable",
+            "folder_observation_unavailable",
+            "invalid_folder_input",
+            "invalid_launch_input",
+            "invalid_dependency_reference",
+            "missing_dependency",
+            "dependency_observation_unavailable",
+            "access_denied",
+            "saved_definition_unavailable",
+            "timed_out"
+          ]
+        },
+        "subject": { "$ref": "#/$defs/subject" },
+        "repair": { "$ref": "#/$defs/repair" },
+        "stale_path": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

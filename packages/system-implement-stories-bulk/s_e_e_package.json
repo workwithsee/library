@@ -27,6 +27,11 @@
       "version": "1.0.2",
       "date": "2026-10-20",
       "note": "Omit spoke_root so runs use the project default folder, and use the project default agent command."
+    },
+    {
+      "version": "1.0.3",
+      "date": "2026-11-28",
+      "note": "Use registered working folder IDs and target-project bindings."
     }
   ],
   "usageContexts": [

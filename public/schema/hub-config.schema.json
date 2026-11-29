@@ -39,18 +39,25 @@
         "id": {
           "type": "string"
         },
-        "admin_spoke": {
-          "type": "string"
+        "admin_spoke_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$"
         },
         "spokes": {
           "type": "array",
           "items": {
             "type": "object",
             "required": [
+              "id",
               "name",
               "path"
             ],
             "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
               "name": {
                 "type": "string"
               },

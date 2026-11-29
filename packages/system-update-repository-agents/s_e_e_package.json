@@ -23,6 +23,11 @@
       "version": "1.0.1",
       "date": "2026-09-29",
       "note": "Command-neutral agent steps use the project default command."
+    },
+    {
+      "version": "1.0.2",
+      "date": "2026-11-28",
+      "note": "Use registered working folder IDs and target-project bindings."
     }
   ],
   "usageContexts": [

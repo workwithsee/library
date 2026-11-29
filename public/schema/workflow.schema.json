@@ -1,10 +1,13 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://workwithsee.github.io/library/schema/workflow.schema.json",
+  "$id": "https://see.workflow/schema/v1.0.0",
   "title": "Workflow Schema",
   "description": "Schema for workflow definitions with tasks and dependencies",
   "version": "1.0.6",
   "type": "object",
+  "not": {
+    "required": ["spoke_root"]
+  },
   "required": [
     "id",
     "name",
@@ -36,10 +39,17 @@
       "minLength": 1,
       "description": "Knowledge root (`.s_e_e/knowledge/` with docs/, decisions/); optional; defaults next to stories_root"
     },
-    "spoke_root": {
-      "type": "string",
-      "minLength": 1,
-      "description": "Optional workspace root for command tasks with cwd spoke and git actions without a per-task spoke. Omit it to use the project default: the project's code folder for story implementation and code knowledge workflows, and the project home folder for every other workflow. An exact {{runtime.KEY}} reference to a string input resolves before execution and resume; an explicit value must be an existing absolute directory. Library packages omit it or use a {{runtime.KEY}} reference. Machine-home workflow content must omit spoke_root entirely; its target project is selected at launch"
+    "working_folder": {
+      "description": "Working folder selection. Shared definitions may declare a target-project binding or a runtime input.",
+      "oneOf": [
+        { "$ref": "#/definitions/WorkingFolderSelection" },
+        {
+          "type": "object",
+          "required": ["kind"],
+          "properties": { "kind": { "const": "required" } },
+          "additionalProperties": false
+        }
+      ]
     },
     "spoke_lock_policy": {
       "type": "string",
@@ -61,7 +71,7 @@
     "default_command_id": {
       "type": "string",
       "minLength": 1,
-      "description": "Optional command id stored on the workflow for command tasks that omit command_id; machine:<id> and project:<id> select an explicit home; bare ids are project-only"
+      "description": "Optional command id stored on the workflow for command tasks that omit command_id"
     },
     "evidence_contract": {
       "type": "array",
@@ -85,6 +95,31 @@
     }
   },
   "definitions": {
+    "WorkingFolderSelection": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["kind", "id"],
+          "properties": {
+            "kind": { "const": "registered" },
+            "id": {
+              "type": "string",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["kind", "key"],
+          "properties": {
+            "kind": { "const": "runtime" },
+            "key": { "type": "string", "pattern": "^[^.]+$" }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
     "RuntimeInputDeclaration": {
       "type": "object",
       "required": [
@@ -280,6 +315,12 @@
         },
         {
           "$ref": "#/definitions/PlanningReadyFunction"
+        },
+        {
+          "$ref": "#/definitions/PlanningCoverageFunction"
+        },
+        {
+          "$ref": "#/definitions/PlanningReapFunction"
         }
       ]
     },
@@ -426,14 +467,13 @@
         },
         "input": {
           "type": "object",
+          "not": { "required": ["spoke"] },
           "required": [
             "action"
           ],
           "properties": {
-            "spoke": {
-              "type": "string",
-              "minLength": 1,
-              "description": "Spoke repo root; workflow spoke_root applies when omitted"
+            "working_folder": {
+              "$ref": "#/definitions/WorkingFolderSelection"
             },
             "action": {
               "type": "string",
@@ -702,11 +742,10 @@
         },
         "input": {
           "type": "object",
+          "not": { "required": ["spoke"] },
           "properties": {
-            "spoke": {
-              "type": "string",
-              "minLength": 1,
-              "description": "Spoke root path; defaults to workflow spoke_root"
+            "working_folder": {
+              "$ref": "#/definitions/WorkingFolderSelection"
             },
             "baseline_task_id": {
               "type": "string",
@@ -802,23 +841,15 @@
           },
           "anyOf": [
             {
-              "required": [
-                "manifest_runtime_key"
-              ],
+              "required": ["manifest_runtime_key"],
               "properties": {
-                "manifest_runtime_key": {
-                  "minLength": 1
-                }
+                "manifest_runtime_key": { "minLength": 1 }
               }
             },
             {
-              "required": [
-                "manifest_draft_task_id"
-              ],
+              "required": ["manifest_draft_task_id"],
               "properties": {
-                "manifest_draft_task_id": {
-                  "minLength": 1
-                }
+                "manifest_draft_task_id": { "minLength": 1 }
               }
             }
           ]
@@ -851,6 +882,58 @@
         }
       }
     },
+    "PlanningReapFunction": {
+      "type": "object",
+      "description": "Guard and resume completed story and milestone reaping after verified coverage and receipts",
+      "required": [
+        "name",
+        "input"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "const": "planning_reap"
+        },
+        "input": {
+          "type": "object",
+          "required": [
+            "operation"
+          ],
+          "properties": {
+            "operation": {
+              "type": "string",
+              "enum": ["story", "milestone", "recovery"]
+            }
+          }
+        }
+      }
+    },
+    "PlanningCoverageFunction": {
+      "type": "object",
+      "description": "Project verified Knowledge coverage for bound planning implementations",
+      "required": [
+        "name",
+        "input"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "const": "planning_coverage"
+        },
+        "input": {
+          "type": "object",
+          "required": [
+            "operation"
+          ],
+          "properties": {
+            "operation": {
+              "type": "string",
+              "enum": ["event", "recovery"]
+            }
+          }
+        }
+      }
+    },
     "PlanningObserveFunction": {
       "type": "object",
       "description": "Observe objectives and open planning cases without authoring milestones",
@@ -871,10 +954,7 @@
           "properties": {
             "operation": {
               "type": "string",
-              "enum": [
-                "event",
-                "recovery"
-              ]
+              "enum": ["event", "recovery"]
             }
           }
         }
@@ -902,12 +982,7 @@
           "properties": {
             "operation": {
               "type": "string",
-              "enum": [
-                "scope",
-                "decompose",
-                "review",
-                "learn"
-              ]
+              "enum": ["scope", "decompose", "review", "learn"]
             },
             "manifest_runtime_key": {
               "type": "string",

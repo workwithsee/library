@@ -42,6 +42,11 @@
       "version": "1.0.3",
       "date": "2026-11-19",
       "note": "Use the workwithsee Library schema addresses."
+    },
+    {
+      "version": "1.0.4",
+      "date": "2026-11-28",
+      "note": "Use registered working folder IDs and target-project bindings."
     }
   ]
 }

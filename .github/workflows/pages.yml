@@ -32,7 +32,7 @@ jobs:
         with:
           repository: workwithsee/app
           ref: main
-          path: s_e_e
+          path: app
           ssh-key: ${{ secrets.SEE_CHECKOUT_KEY }}
 
       - name: Install Rust toolchain

@@ -28,7 +28,30 @@ cleanup() {
 }
 trap cleanup EXIT
 ln -s "$staging" "$mount/library"
-busybox httpd -f -p "127.0.0.1:${port}" -h "$mount" &
+if command -v busybox >/dev/null 2>&1; then
+  busybox httpd -f -p "127.0.0.1:${port}" -h "$mount" &
+elif [[ $(uname -s) == Darwin && -x /usr/sbin/httpd ]]; then
+  cat > "$mount/httpd.conf" <<EOF
+ServerRoot "$mount"
+ServerName localhost
+DefaultRuntimeDir "$mount"
+PidFile "$mount/httpd.pid"
+Listen 127.0.0.1:${port}
+LoadModule mpm_event_module /usr/libexec/apache2/mod_mpm_event.so
+LoadModule authz_core_module /usr/libexec/apache2/mod_authz_core.so
+LoadModule unixd_module /usr/libexec/apache2/mod_unixd.so
+DocumentRoot "$mount"
+ErrorLog "/dev/stderr"
+<Directory "$mount">
+    Options FollowSymLinks
+    Require all granted
+</Directory>
+EOF
+  /usr/sbin/httpd -f "$mount/httpd.conf" -X &
+else
+  echo 'site-smoke-pages: install BusyBox with httpd support' >&2
+  exit 1
+fi
 httpd_pid=$!
 base="http://127.0.0.1:${port}/library"
 

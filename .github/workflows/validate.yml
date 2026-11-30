@@ -23,7 +23,7 @@ jobs:
         with:
           repository: workwithsee/app
           ref: main
-          path: s_e_e
+          path: app
           ssh-key: ${{ secrets.SEE_CHECKOUT_KEY }}
 
       - name: Install Rust toolchain
@@ -40,4 +40,4 @@ jobs:
         run: cargo run -p see_library_catalog_tool -- validate
 
       - name: Test catalog tool
-        run: cargo test -p see_library_catalog_tool
+        run: cargo test --locked --workspace

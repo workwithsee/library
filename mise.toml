@@ -34,7 +34,8 @@ run = "bash scripts/site-package-pages.sh"
 
 [tasks.quality]
 description = "Baseline quality gate (read by the spoke baseline service)"
-run = "cargo test -p see_library_catalog_tool && mise run build && mise run site-smoke-pages"
+env = { CARGO_INCREMENTAL = "0" }
+run = "cargo test --locked --workspace && mise run build && mise run site-smoke-pages"
 
 [tasks.clean]
 description = "Clean Library build and Pages artifact output"

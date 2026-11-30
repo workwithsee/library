@@ -10,9 +10,9 @@ name = "see-library-catalog"
 path = "src/main.rs"
 
 [dependencies]
-s_e_e_core = { path = "../../s_e_e/core" }
-s_e_e_shapes = { path = "../../s_e_e/shapes" }
-s_e_e_library_ops = { path = "../../s_e_e/library_ops" }
+s_e_e_core = { path = "../../app/core" }
+s_e_e_shapes = { path = "../../app/shapes" }
+s_e_e_library_ops = { path = "../../app/library_ops" }
 serde.workspace = true
 serde_json.workspace = true
 chrono.workspace = true

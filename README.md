@@ -24,7 +24,8 @@ Package manifests continue to use portable, relative file destinations.
 ## Local development
 
 Use [mise](https://mise.jdx.dev/) to install Rust 1.96.0. The catalog tool
-uses application crates from a sibling `../s_e_e` checkout.
+uses application crates from a sibling `../app` checkout. For routine checks
+across repositories, use the [workspace verifier](../project/docs/verification.md).
 
 ```sh
 mise run validate          # Read-only catalog and payload validation

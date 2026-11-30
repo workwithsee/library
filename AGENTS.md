@@ -1,10 +1,10 @@
 # S.E.E. Library
 
-Read `/home/fang/code/s_e_e_project/s_e_e_project/AGENTS.md` for shared rules. For Rust tests, follow the application spoke's rules.
+Read [the hub AGENTS.md](../project/AGENTS.md) for shared rules, including workflow-owned verification. For Rust test structure, follow [the application AGENTS.md](../app/AGENTS.md).
 
 - Keep `packages/` and `catalog.json` in sync. Packaged authoring skills follow the stored procedures and store-assigned IDs.
 - For contract changes, sync the JSON schemas in `public/schema/` and overlapping S.E.E. Help. Record an explicit follow-up for any deferred update.
-- Use `mise run validate` for catalog checks and `mise run build` to stage the catalog and payloads for Pages.
+- Use the shared verifier from the app spoke for routine verification outside the story workflow. It runs Library quality, including catalog tests, catalog validation, Pages staging, and the HTTP smoke check.
 
 <!-- s-e-e:begin -->
 ## S.E.E. project

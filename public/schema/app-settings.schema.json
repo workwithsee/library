@@ -62,8 +62,7 @@
       "type": "boolean"
     },
     "mcp_auth_enabled": {
-      "type": "boolean",
-      "description": "Requires an MCP bearer grant when server sign-in is also enabled."
+      "type": "boolean"
     },
     "session_ttl_hours": {
       "type": [

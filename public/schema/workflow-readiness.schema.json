@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://workwithsee.github.io/library/schema/workflow-readiness.schema.json",
   "title": "Workflow readiness",
-  "description": "Read-only validation for a workflow in the selected project. Project workflow responses carry it at readiness, scoped reads at definition.readiness, and workflow write responses and configuration errors at readiness. Parse evaluates the candidate without saving and adds readiness to its result. A machine definition without a target project receives authored validation. Launch rechecks the saved configuration and validates supplied run inputs.",
+  "description": "Read-only validation for a workflow in the selected project. Project workflow responses carry it at readiness, scoped reads at definition.readiness, and workflow write responses and configuration errors at readiness. Parse evaluates the candidate without saving and adds readiness to its result. With audit=true, parse instead returns the workflow-audit.schema.json issue list for the editor. A machine definition without a target project receives authored validation. Launch rechecks the saved configuration and validates supplied run inputs.",
   "readOnly": true,
   "oneOf": [
     {
@@ -115,7 +115,16 @@
           "type": "object",
           "required": ["kind", "project_id"],
           "properties": {
-            "kind": { "enum": ["application_commands", "project_experimental_features"] },
+            "kind": { "const": "application_commands" },
+            "project_id": { "type": "string" },
+            "binary": { "type": ["string", "null"] }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["kind", "project_id"],
+          "properties": {
+            "kind": { "const": "project_experimental_features" },
             "project_id": { "type": "string" }
           }
         },

@@ -1,5 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://workwithsee.github.io/library/schema/application-update-status.schema.json",
   "title": "Application update check status",
   "type": "object",
   "required": ["track", "last_checked", "outcome"],

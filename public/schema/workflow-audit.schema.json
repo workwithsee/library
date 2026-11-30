@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://workwithsee.github.io/library/schema/workflow-audit.schema.json",
+  "title": "Workflow editor audit",
+  "description": "Read-only editor diagnostics returned by project or machine workflow parse with audit=true. An optional workflow_id query parameter identifies the stored workflow for repair links while content remains the candidate JSON. Collects all detectable issues in the candidate without saving or changing launch validation. Runner checks require a target project. Each issue includes a repair target when the caller can make that change.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["finding", "message"],
+    "properties": {
+      "finding": { "$ref": "workflow-readiness.schema.json#/$defs/finding" },
+      "message": { "type": "string" }
+    },
+    "additionalProperties": false
+  }
+}

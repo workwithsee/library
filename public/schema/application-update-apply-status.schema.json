@@ -1,5 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://workwithsee.github.io/library/schema/application-update-apply-status.schema.json",
   "title": "S.E.E. update application status",
   "type": "object",
   "required": ["phase", "can_update", "received", "total"],

@@ -69,8 +69,7 @@ if [[ "${ready}" != "1" ]]; then
   exit 1
 fi
 
-cargo run -q --manifest-path "${root}/Cargo.toml" -p see_library_catalog_tool -- \
-  --root "${root}" smoke-pages --staging "${staging}" --base-url "$base"
+bash "$root/scripts/catalog-tool.sh" smoke-pages --staging "$staging" --base-url "$base"
 
 status=$(curl --connect-timeout 1 --max-time 2 -s -o /dev/null -w '%{http_code}' "$base/library/catalog.json")
 [[ "$status" == 404 ]] || { echo 'site-smoke-pages: doubled Library prefix must be absent' >&2; exit 1; }

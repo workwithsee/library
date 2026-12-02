@@ -1,6 +1,9 @@
 # **RUNNER POLICY: MACOS PACKAGING ONLY. WINDOWS REQUIRES AN EXPLICIT WINDOWS-ONLY REQUEST.**
 name: Validate catalog
 
+env:
+  SEE_LIBRARY_ROOT: ${{ github.workspace }}/s_e_e_library
+
 on:
   pull_request:
   push:
@@ -8,7 +11,7 @@ on:
 
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     defaults:
       run:
         working-directory: s_e_e_library
@@ -34,10 +37,20 @@ jobs:
       - name: Cache Rust dependencies
         uses: Swatinem/rust-cache@v2
         with:
-          workspaces: s_e_e_library -> target
+          workspaces: app -> target
+
+      - name: Install canonical test runner
+        uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-nextest@0.9.152
+
+      - name: Install application workspace build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev libxdo-dev pkg-config mold ripgrep jq
 
       - name: Validate catalog
-        run: cargo run -p see_library_catalog_tool -- validate
+        run: bash scripts/catalog-tool.sh validate
 
       - name: Test catalog tool
-        run: cargo test --locked --workspace
+        run: cd ../app && bash .mise/scripts/tailwind-setup.sh --exec cargo nextest run --cargo-profile test --workspace --profile default -E 'package(see_library_catalog_tool)' --status-level fail --final-status-level fail

@@ -4,7 +4,7 @@ Read [the hub AGENTS.md](../project/AGENTS.md) for shared rules, including workf
 
 - Keep `packages/` and `catalog.json` in sync. Packaged authoring skills follow the stored procedures and store-assigned IDs.
 - For contract changes, sync the JSON schemas in `public/schema/` and overlapping S.E.E. Help. Record an explicit follow-up for any deferred update.
-- Use the shared verifier from the app spoke for routine verification outside the story workflow. It runs Library quality, including catalog tests, catalog validation, Pages staging, and the HTTP smoke check.
+- Choose the Library checks required by the change: catalog tests from the canonical application workspace, catalog validation, Pages staging, and the HTTP smoke check. Record the commands and outcomes. The workflow owns the final full-quality stage; do not add a shell verification dispatcher.
 
 <!-- s-e-e:begin -->
 ## S.E.E. project

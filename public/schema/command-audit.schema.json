@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://workwithsee.github.io/library/schema/command-audit.schema.json",
+  "title": "Command audit",
+  "description": "Read-only command diagnostics returned by POST /api/projects/{project}/commands/audit or /api/machine/commands/audit. The request body is candidate command JSON. The project route accepts machine=true to audit a machine command in that project runner. Checks the definition, result contract, executable, command allowlist and required credential presence without saving or executing it. A field is a JSON pointer into the command definition. An empty list means no issue was detected by these checks; it does not establish external tool authentication or a successful run. Settings findings are withheld when the caller cannot inspect application settings.",
+  "readOnly": true,
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["code", "field", "message"],
+    "properties": {
+      "code": { "$ref": "workflow-readiness.schema.json#/$defs/finding/properties/code" },
+      "field": { "type": "string" },
+      "message": { "type": "string" }
+    },
+    "additionalProperties": false
+  }
+}

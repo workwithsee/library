@@ -36,8 +36,6 @@ remove_tree() {
 target="$root/target"
 before="$(dir_bytes "$target")"
 printf 'library before: %s\n' "$(fmt_bytes "$before")"
-printf 'processing: cargo clean --manifest-path %s\n' "$root/Cargo.toml"
-cargo clean --manifest-path "$root/Cargo.toml"
 remove_tree "$target"
 after="$(dir_bytes "$root/target")"
 cleaned=$((before - after))

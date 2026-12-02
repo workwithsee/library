@@ -5,19 +5,19 @@ rust = "1.96.0"
 
 [tasks.validate]
 description = "Validate the package catalog"
-run = "cargo run -p see_library_catalog_tool -- validate"
+run = "bash scripts/catalog-tool.sh validate"
 
 [tasks.catalog]
 description = "Regenerate catalog.json from packages"
-run = "cargo run -p see_library_catalog_tool -- catalog"
+run = "bash scripts/catalog-tool.sh catalog"
 
 [tasks.harvest]
 description = "Copy hub payloads into packages and regenerate catalog"
-run = "cargo run -p see_library_catalog_tool -- harvest"
+run = "bash scripts/catalog-tool.sh harvest"
 
 [tasks.discover-bundles]
 description = "Report bundle ids and member edges from packages"
-run = "cargo run -p see_library_catalog_tool -- discover-bundles"
+run = "bash scripts/catalog-tool.sh discover-bundles"
 
 [tasks.site-package-pages]
 description = "Stage the catalog and package payloads for GitHub Pages"
@@ -34,8 +34,11 @@ run = "bash scripts/site-package-pages.sh"
 
 [tasks.quality]
 description = "Baseline quality gate (read by the spoke baseline service)"
-env = { CARGO_INCREMENTAL = "0" }
-run = "cargo test --locked --workspace && mise run build && mise run site-smoke-pages"
+run = "bash scripts/quality.sh"
+
+[tasks.quality-content]
+description = "Validate, stage and smoke test Library content"
+run = "mise run build && mise run site-smoke-pages"
 
 [tasks.clean]
 description = "Clean Library build and Pages artifact output"

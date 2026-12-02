@@ -17,15 +17,16 @@ Package manifests continue to use portable, relative file destinations.
 - `catalog.json` contains the package entries and their install maps.
 - `packages/` holds versioned payloads and package metadata.
 - `public/schema/` holds the JSON schemas used by published packages and schema references.
-- `catalog_tool/` validates and generates the catalog, harvests hub payloads,
-  and checks the Pages artifact.
+- `../app/library_catalog_tool/` validates and generates the catalog, harvests hub
+  payloads, and checks the Pages artifact in the application Cargo workspace.
 - `scripts/stacks.json` and `scripts/bundles.json` hold marketplace and bundle data.
 
 ## Local development
 
-Use [mise](https://mise.jdx.dev/) to install Rust 1.96.0. The catalog tool
-uses application crates from a sibling `../app` checkout. For routine checks
-across repositories, use the [workspace verifier](../project/docs/verification.md).
+Use the pinned Rust and Nextest tools from the sibling `../app` checkout.
+Library commands reuse its shared test profile build and pass this repository as
+the content root. For routine checks across repositories, use the
+[workspace verifier](../project/docs/verification.md).
 
 ```sh
 mise run validate          # Read-only catalog and payload validation

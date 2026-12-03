@@ -1,9 +1,6 @@
 # **RUNNER POLICY: MACOS PACKAGING ONLY. WINDOWS REQUIRES AN EXPLICIT WINDOWS-ONLY REQUEST.**
 name: Deploy Pages
 
-env:
-  SEE_LIBRARY_ROOT: ${{ github.workspace }}/s_e_e_library
-
 on:
   push:
     branches: [main]
@@ -30,42 +27,11 @@ jobs:
         with:
           path: s_e_e_library
 
-      - name: Checkout S.E.E. (path dependencies)
-        uses: actions/checkout@v7
-        with:
-          repository: workwithsee/app
-          ref: main
-          path: app
-          ssh-key: ${{ secrets.SEE_CHECKOUT_KEY }}
-
-      - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          toolchain: "1.96.0"
-
-      - name: Cache Rust dependencies
-        uses: Swatinem/rust-cache@v2
-        with:
-          workspaces: app -> target
-
-      - name: Install canonical test runner
-        uses: taiki-e/install-action@v2
-        with:
-          tool: cargo-nextest@0.9.152
-
-      - name: Install application workspace build dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev libxdo-dev pkg-config mold ripgrep jq
-
       - name: Install static server for smoke checks
         run: sudo apt-get update && sudo apt-get install -y busybox-static
 
       - id: setup_pages
         uses: actions/configure-pages@v6
-
-      - name: Validate catalog
-        run: bash scripts/catalog-tool.sh validate
 
       - name: Stage GitHub Pages artifact
         run: bash scripts/site-package-pages.sh

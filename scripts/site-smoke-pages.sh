@@ -69,9 +69,24 @@ if [[ "${ready}" != "1" ]]; then
   exit 1
 fi
 
-bash "$root/scripts/catalog-tool.sh" smoke-pages --staging "$staging" --base-url "$base"
+cmp "$root/catalog.json" "$staging/catalog.json"
+cmp "$root/LICENSE" "$staging/LICENSE"
+diff -r "$root/packages" "$staging/packages"
+diff -r "$root/public/schema" "$staging/schema"
+jq -r '.packages[].files[].from' "$staging/catalog.json" | sort -u >"$mount/payloads"
+{
+  printf '%s\n' catalog.json LICENSE
+  cat "$mount/payloads"
+  (cd "$staging" && find schema -type f -print)
+} >"$mount/http-files"
+while IFS= read -r file; do
+  curl --fail --silent --show-error --connect-timeout 2 --max-time 10 "$base/$file" -o "$mount/download"
+  cmp "$staging/$file" "$mount/download"
+done <"$mount/http-files"
 
-status=$(curl --connect-timeout 1 --max-time 2 -s -o /dev/null -w '%{http_code}' "$base/library/catalog.json")
-[[ "$status" == 404 ]] || { echo 'site-smoke-pages: doubled Library prefix must be absent' >&2; exit 1; }
+for path in / /llms.txt /authoring/ /authoring/research/ /schema/ /docs/ /library/catalog.json; do
+  status=$(curl --connect-timeout 2 --max-time 5 -sS -o /dev/null -w '%{http_code}' "$base$path")
+  [[ $status == 404 ]] || { printf 'Unexpected HTTP %s for %s\n' "$status" "$path" >&2; exit 1; }
+done
 
 echo "site-smoke-pages: /library/ prefix and exact bytes verified; doubled prefix absent"

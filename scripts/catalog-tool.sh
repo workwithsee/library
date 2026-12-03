@@ -5,12 +5,11 @@ app_root="$(cd "$library_root/../app" && pwd -P)"
 metadata="$(mktemp)"
 trap 'rm -f "$metadata"' EXIT
 cd "$app_root"
-bash .mise/scripts/tailwind-setup.sh --exec cargo nextest list --cargo-profile test --workspace --list-type binaries-only --message-format json > "$metadata"
+bash .mise/scripts/tailwind-setup.sh --exec cargo build --locked --workspace --message-format json > "$metadata"
 bash .mise/scripts/sweep.sh true >&2
-binary="$(jq -er '
-  ."rust-build-meta" as $build |
-  [$build."non-test-binaries"[][] | select(.name == "see-library-catalog" and .kind == "bin-exe")] |
+binary="$(jq -ers '
+  [.[] | select(.reason == "compiler-artifact" and .target.name == "see-library-catalog") | .executable | strings] |
   if length != 1 then error("Expected one canonical Library tool binary")
-  else $build."target-directory" + "/" + .[0].path end
+  else .[0] end
 ' "$metadata")"
 "$binary" --root "$library_root" "$@"

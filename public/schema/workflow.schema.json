@@ -5,9 +5,6 @@
   "description": "Schema for workflow definitions with tasks and dependencies",
   "version": "1.0.6",
   "type": "object",
-  "not": {
-    "required": ["spoke_root"]
-  },
   "required": [
     "id",
     "name",
@@ -24,10 +21,10 @@
       "minLength": 1,
       "description": "Human-readable workflow name"
     },
-    "hub_root": {
+    "storage_folder_root": {
       "type": "string",
       "minLength": 1,
-      "description": "Hub workspace root (contains .s_e_e); optional, injected for hub-scoped runs"
+      "description": "Project storage folder containing .s_e_e. Optional and supplied for project runs."
     },
     "stories_root": {
       "type": "string",
@@ -42,23 +39,31 @@
     "working_folder": {
       "description": "Working folder selection. Shared definitions may declare a target-project binding or a runtime input.",
       "oneOf": [
-        { "$ref": "#/definitions/WorkingFolderSelection" },
+        {
+          "$ref": "#/definitions/WorkingFolderSelection"
+        },
         {
           "type": "object",
-          "required": ["kind"],
-          "properties": { "kind": { "const": "required" } },
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "required"
+            }
+          },
           "additionalProperties": false
         }
       ]
     },
-    "spoke_lock_policy": {
+    "folder_lock_policy": {
       "type": "string",
       "enum": [
         "fail_fast",
         "wait",
         "force"
       ],
-      "description": "Default per-spoke mutex policy for command tasks in this workflow"
+      "description": "Default per-folder mutex policy for command tasks in this workflow"
     },
     "runtime_inputs": {
       "type": "array",
@@ -99,9 +104,14 @@
       "oneOf": [
         {
           "type": "object",
-          "required": ["kind", "id"],
+          "required": [
+            "kind",
+            "id"
+          ],
           "properties": {
-            "kind": { "const": "registered" },
+            "kind": {
+              "const": "registered"
+            },
             "id": {
               "type": "string",
               "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
@@ -111,10 +121,18 @@
         },
         {
           "type": "object",
-          "required": ["kind", "key"],
+          "required": [
+            "kind",
+            "key"
+          ],
           "properties": {
-            "kind": { "const": "runtime" },
-            "key": { "type": "string", "pattern": "^[^.]+$" }
+            "kind": {
+              "const": "runtime"
+            },
+            "key": {
+              "type": "string",
+              "pattern": "^[^.]+$"
+            }
           },
           "additionalProperties": false
         }
@@ -296,7 +314,7 @@
           "$ref": "#/definitions/RepairLoopFunction"
         },
         {
-          "$ref": "#/definitions/SpokeDiffReviewFunction"
+          "$ref": "#/definitions/FolderDiffReviewFunction"
         },
         {
           "$ref": "#/definitions/DeliberateFunction"
@@ -467,7 +485,6 @@
         },
         "input": {
           "type": "object",
-          "not": { "required": ["spoke"] },
           "required": [
             "action"
           ],
@@ -728,9 +745,9 @@
         }
       }
     },
-    "SpokeDiffReviewFunction": {
+    "FolderDiffReviewFunction": {
       "type": "object",
-      "description": "Pause for operator review of a spoke working tree diff before continuing",
+      "description": "Pause for operator review of a folder working tree diff before continuing",
       "required": [
         "name",
         "input"
@@ -738,11 +755,10 @@
       "properties": {
         "name": {
           "type": "string",
-          "const": "spoke_diff_review"
+          "const": "folder_diff_review"
         },
         "input": {
           "type": "object",
-          "not": { "required": ["spoke"] },
           "properties": {
             "working_folder": {
               "$ref": "#/definitions/WorkingFolderSelection"
@@ -841,15 +857,23 @@
           },
           "anyOf": [
             {
-              "required": ["manifest_runtime_key"],
+              "required": [
+                "manifest_runtime_key"
+              ],
               "properties": {
-                "manifest_runtime_key": { "minLength": 1 }
+                "manifest_runtime_key": {
+                  "minLength": 1
+                }
               }
             },
             {
-              "required": ["manifest_draft_task_id"],
+              "required": [
+                "manifest_draft_task_id"
+              ],
               "properties": {
-                "manifest_draft_task_id": { "minLength": 1 }
+                "manifest_draft_task_id": {
+                  "minLength": 1
+                }
               }
             }
           ]
@@ -902,7 +926,11 @@
           "properties": {
             "operation": {
               "type": "string",
-              "enum": ["story", "milestone", "recovery"]
+              "enum": [
+                "story",
+                "milestone",
+                "recovery"
+              ]
             }
           }
         }
@@ -928,7 +956,10 @@
           "properties": {
             "operation": {
               "type": "string",
-              "enum": ["event", "recovery"]
+              "enum": [
+                "event",
+                "recovery"
+              ]
             }
           }
         }
@@ -954,7 +985,10 @@
           "properties": {
             "operation": {
               "type": "string",
-              "enum": ["event", "recovery"]
+              "enum": [
+                "event",
+                "recovery"
+              ]
             }
           }
         }
@@ -982,7 +1016,12 @@
           "properties": {
             "operation": {
               "type": "string",
-              "enum": ["scope", "decompose", "review", "learn"]
+              "enum": [
+                "scope",
+                "decompose",
+                "review",
+                "learn"
+              ]
             },
             "manifest_runtime_key": {
               "type": "string",

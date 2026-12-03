@@ -23,6 +23,11 @@
       "version": "1.0.0",
       "date": "2026-09-01",
       "note": "Initial catalog release."
+    },
+    {
+      "version": "1.0.1",
+      "date": "2026-12-02",
+      "note": "Use the canonical folders store contract."
     }
   ]
 }

@@ -12,7 +12,7 @@ description = "Regenerate catalog.json from packages"
 run = "bash scripts/catalog-tool.sh catalog"
 
 [tasks.harvest]
-description = "Copy hub payloads into packages and regenerate catalog"
+description = "Copy project payloads into packages and regenerate catalog"
 run = "bash scripts/catalog-tool.sh harvest"
 
 [tasks.discover-bundles]
@@ -33,7 +33,7 @@ depends = ["validate"]
 run = "bash scripts/site-package-pages.sh"
 
 [tasks.quality]
-description = "Baseline quality gate (read by the spoke baseline service)"
+description = "Baseline quality gate (read by the folder baseline service)"
 run = "bash scripts/quality.sh"
 
 [tasks.quality-content]

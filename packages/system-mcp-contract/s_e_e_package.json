@@ -18,7 +18,7 @@
     {
       "version": "1.0.1",
       "date": "2026-10-20",
-      "note": "Generic store contract without hub-specific references."
+      "note": "Generic store contract without project-specific references."
     },
     {
       "version": "1.0.2",

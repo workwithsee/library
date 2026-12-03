@@ -148,8 +148,7 @@
         "task",
         "launch",
         "workflow_default",
-        "project_default",
-        "legacy_explicit"
+        "project_default"
       ],
       "type": "string"
     },
@@ -362,7 +361,7 @@
         "execution",
         "schedule",
         "rule",
-        "spoke",
+        "folder",
         "objective",
         "proposal",
         "component",
@@ -975,7 +974,7 @@
           },
           "type": "array"
         },
-        "hub_event_sequence": {
+        "project_event_sequence": {
           "format": "uint64",
           "minimum": 0,
           "type": "integer"
@@ -1003,7 +1002,7 @@
         }
       },
       "required": [
-        "hub_event_sequence",
+        "project_event_sequence",
         "target",
         "assembly_cost"
       ],
@@ -1112,7 +1111,7 @@
         "path": {
           "type": "string"
         },
-        "spoke": {
+        "folder_label": {
           "type": [
             "string",
             "null"
@@ -1625,5 +1624,10 @@
     "errors"
   ],
   "title": "WorkflowExecution",
-  "type": "object"
+  "type": "object",
+  "definitions": {
+    "ResolvedFilePath": {
+      "additionalProperties": false
+    }
+  }
 }

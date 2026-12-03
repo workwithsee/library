@@ -23,7 +23,7 @@
     {
       "version": "1.0.2",
       "date": "2026-10-20",
-      "note": "Drop hub-specific decision references."
+      "note": "Drop project-specific decision references."
     }
   ],
   "usageContexts": [

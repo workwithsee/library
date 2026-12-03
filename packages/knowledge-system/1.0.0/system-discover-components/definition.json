@@ -1,14 +1,14 @@
 {
   "id": "system-discover-components",
   "name": "Discover project components",
-  "description": "For the current Knowledge Cycle project, inspect its registered spokes, write each component record, then delete obsolete records.",
+  "description": "For the current Knowledge Cycle project, inspect its registered folders, write each component record, then delete obsolete records.",
   "labels": [
     "knowledge"
   ],
   "content": {
     "id": "discover-project-components",
     "name": "Discover project components",
-    "spoke_root": "/tmp/see-embedded-discover-components-template",
+    "working_folder_path": "/tmp/see-embedded-discover-components-template",
     "runtime_inputs": [],
     "tasks": [
       {

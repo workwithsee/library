@@ -26,10 +26,10 @@
         "label": "Knowledge component id"
       },
       {
-        "key": "hub_event_sequence",
+        "key": "project_event_sequence",
         "input_type": "number",
         "required": false,
-        "label": "Hub event sequence"
+        "label": "Project event sequence"
       }
     ],
     "tasks": [

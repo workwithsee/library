@@ -32,9 +32,9 @@
     }
   },
   "execution": {
-    "cwd": "spoke",
+    "cwd": "working_folder",
     "lock": {
-      "scope": "spoke",
+      "scope": "working_folder",
       "default_policy": "fail_fast"
     },
     "stream": {

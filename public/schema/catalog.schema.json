@@ -1,13 +1,14 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://workwithsee.github.io/library/schema/catalog.schema.json",
-  "title": "S.E.E. Library catalog manifest",
+  "title": "Library catalog manifest",
   "type": "object",
   "required": [
     "schema",
     "name",
     "packages"
   ],
+  "additionalProperties": true,
   "properties": {
     "schema": {
       "enum": [
@@ -20,25 +21,24 @@
       "minLength": 1
     },
     "updated": {
-      "type": "string",
-      "format": "date-time"
+      "type": "string"
     },
     "packages": {
       "type": "array",
       "items": {
-        "$ref": "#/$defs/package"
+        "$ref": "#/definitions/package"
       }
     },
     "tools": {
       "type": "array",
       "items": {
-        "$ref": "#/$defs/tool"
+        "$ref": "#/definitions/tool"
       }
     },
     "stacks": {
       "type": "array",
       "items": {
-        "$ref": "#/$defs/stack"
+        "$ref": "#/definitions/stack"
       }
     },
     "featuredStackId": {
@@ -46,7 +46,7 @@
       "minLength": 1
     }
   },
-  "$defs": {
+  "definitions": {
     "package": {
       "type": "object",
       "required": [
@@ -61,6 +61,7 @@
         "dependencies",
         "files"
       ],
+      "additionalProperties": true,
       "properties": {
         "id": {
           "type": "string",
@@ -104,21 +105,13 @@
         "dependencies": {
           "type": "array",
           "items": {
-            "type": "string",
-            "minLength": 1
+            "type": "string"
           }
         },
-        "name": {
-          "type": "string"
-        },
-        "description": {
-          "type": "string"
-        },
-        "labels": {
+        "files": {
           "type": "array",
           "items": {
-            "type": "string",
-            "minLength": 1
+            "$ref": "#/definitions/file"
           }
         },
         "toolIds": {
@@ -126,6 +119,12 @@
           "items": {
             "type": "string",
             "minLength": 1
+          }
+        },
+        "labels": {
+          "type": "array",
+          "items": {
+            "type": "string"
           }
         },
         "usageContexts": {
@@ -139,19 +138,12 @@
           }
         },
         "cliScope": {
-          "$ref": "#/$defs/cliScope"
+          "$ref": "#/definitions/cliScope"
         },
         "releases": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/release"
-          }
-        },
-        "files": {
-          "type": "array",
-          "minItems": 1,
-          "items": {
-            "$ref": "#/$defs/file"
+            "$ref": "#/definitions/release"
           }
         }
       }
@@ -162,10 +154,11 @@
         "to",
         "from"
       ],
+      "additionalProperties": true,
       "properties": {
         "to": {
           "type": "string",
-          "pattern": "^(\\.s_e_e/|\\.agents/|\\.cursor/|templates/)[^\\\\]*$"
+          "minLength": 1
         },
         "from": {
           "type": "string",
@@ -179,6 +172,7 @@
         "id",
         "name"
       ],
+      "additionalProperties": true,
       "properties": {
         "id": {
           "type": "string",
@@ -237,6 +231,7 @@
         "date",
         "note"
       ],
+      "additionalProperties": true,
       "properties": {
         "version": {
           "type": "string",
@@ -257,6 +252,7 @@
         "name",
         "sharedPackageIds"
       ],
+      "additionalProperties": true,
       "properties": {
         "id": {
           "type": "string",
@@ -279,7 +275,7 @@
         "variants": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/variant"
+            "$ref": "#/definitions/variant"
           }
         }
       }
@@ -290,6 +286,7 @@
         "toolId",
         "packageIds"
       ],
+      "additionalProperties": true,
       "properties": {
         "toolId": {
           "type": "string",

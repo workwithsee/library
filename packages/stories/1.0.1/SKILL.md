@@ -8,14 +8,14 @@ description: >-
 ---
 ## Roots
 
-Hub store paths use `<hub>/.s_e_e/...`. Code spoke paths use `<spoke:s_e_e>/...`. Root tokens: **`doc-1`** (`<hub>/.s_e_e/knowledge/docs/overview/projects/doc-1 - Workspace Layout and Path Resolution.md`).
+Project storage paths use `<storage-folder>/.s_e_e/...`. Code folder paths use `<folder:s_e_e>/...`. Root tokens: **`doc-1`** (`<storage-folder>/.s_e_e/knowledge/docs/overview/projects/doc-1 - Workspace Layout and Path Resolution.md`).
 
 ## Languages: Rust and shell only (VERY IMPORTANT)
 
-Hard ban, no exceptions. Full contract: **`decision-15`** (`<hub>/.s_e_e/knowledge/decisions/decision-15 - Keep the workspace to Rust and shell.md`).
+Hard ban, no exceptions. Full contract: **`decision-15`** (`<storage-folder>/.s_e_e/knowledge/decisions/decision-15 - Keep the workspace to Rust and shell.md`).
 
-- Application code is Rust. Infrastructure code is bash under `<spoke:s_e_e>/.mise/scripts/*.sh`, using only bash and the pinned text tools (`awk`, `sed`, `grep`, `rg`, `sort`, `cut`, `jq`, `cargo`).
-- TypeScript only in `<spoke:s_e_e_library>`, the documentation site, and only the minimum that site needs.
+- Application code is Rust. Infrastructure code is bash under `<folder:s_e_e>/.mise/scripts/*.sh`, using only bash and the pinned text tools (`awk`, `sed`, `grep`, `rg`, `sort`, `cut`, `jq`, `cargo`).
+- TypeScript only in `<folder:s_e_e_library>`, the documentation site, and only the minimum that site needs.
 - NO PYTHON, anywhere, for anything. No `.py` files, no `python` or `python3` invocation, no `python -c`, no Python heredoc inside a shell script, no `__pycache__`. This includes throwaway work inside a single turn: never reach for Python to check a number, parse a file, or verify your own output.
 - No other language anywhere: no Go, Ruby, Perl, Lua, or Node scripts.
 - A shell script whose body launches another interpreter is a violation of this rule, not a way to satisfy it.
@@ -79,11 +79,11 @@ Add a `milestone_progress` criterion targeting the new milestone id with `min_co
 
 Before setting Done, reconcile expected scope against actual membership; verify each member story's own acceptance criteria and Done status; inspect all milestone criterion results and manual evidence; and fill the final summary. The store rejects Done when a criterion is unmet, but it cannot detect an omitted member or vague outcome. When a member is added or removed, a new surface is discovered, or the target changes, revise the cut, criteria, and membership together before making the completion claim.
 
-**Statuses** - Valid values live in `see:/projects/{project}/stories/config` (backed by the `stories` section of `<hub>/.s_e_e/config.json`). Read that resource before `story_set_status`; do not restate or invent status names in authored content.
+**Statuses** - Valid values live in `see:/projects/{project}/stories/config` (backed by the `stories` section of `<storage-folder>/.s_e_e/config.json`). Read that resource before `story_set_status`; do not restate or invent status names in authored content.
 
 **Declared cross-references** - `related_docs` and `related_decisions` are optional frontmatter list fields. Each entry is a `doc-<n>` or `decision-<n>` id the story declares in the link graph (distinct from `labels` such as `doc-<n>` used for board filtering). The serializer writes them; `story_get` returns them on the wire. No dedicated MCP setter ships yet.
 
-**Frontmatter shape (reference)** - The store owns frontmatter. Tool calls allocate ids and filenames; do not hand-author YAML or section markers. On disk, fields appear in this order (`<spoke:s_e_e>/stories/src/serializer/story.rs`):
+**Frontmatter shape (reference)** - The store owns frontmatter. Tool calls allocate ids and filenames; do not hand-author YAML or section markers. On disk, fields appear in this order (`<folder:s_e_e>/stories/src/serializer/story.rs`):
 
 ```yaml
 id: story-<n>
@@ -101,7 +101,7 @@ parent_story_id: story-<n>
 sub_stories: []
 ordinal: 1
 implementation_order: 1
-spoke: s_e_e
+folder: s_e_e
 related_docs:
 - doc-<n>
 related_decisions:
@@ -217,5 +217,5 @@ These eight rules come from reading agent runs against real stories. Each one ex
 
 - Story implementation flow: [../work/SKILL.md](../work/SKILL.md)
 - Knowledge docs and decisions: [../doc/SKILL.md](../doc/SKILL.md)
-- Stories pillar: `<hub>/.s_e_e/knowledge/decisions/decision-16 - Stories-as-a-first-class-pillar.md`
-- Routes and board: `<hub>/.s_e_e/knowledge/docs/reference/gui-pages/doc-16 - GUI Pages and Routes.md`
+- Stories pillar: `<storage-folder>/.s_e_e/knowledge/decisions/decision-16 - Stories-as-a-first-class-pillar.md`
+- Routes and board: `<storage-folder>/.s_e_e/knowledge/docs/reference/gui-pages/doc-16 - GUI Pages and Routes.md`

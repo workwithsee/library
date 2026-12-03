@@ -236,7 +236,7 @@ Two crates and two stores:
 ## Consequences
 
 - Two narrow crates with separate APIs.
-- Separate Stories and Knowledge hubs in the GUI (doc-2).
+- Separate Stories and Knowledge projects in the GUI (doc-2).
 - A doc or decision that cites a story or a milestone is forbidden.
 
 ## References

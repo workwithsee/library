@@ -17,7 +17,7 @@ Package manifests continue to use portable, relative file destinations.
 - `catalog.json` contains the package entries and their install maps.
 - `packages/` holds versioned payloads and package metadata.
 - `public/schema/` holds the JSON schemas used by published packages and schema references.
-- `../app/library_catalog_tool/` validates and generates the catalog, harvests hub
+- `../app/library_catalog_tool/` validates and generates the catalog, harvests project
   payloads, and checks the Pages artifact in the application Cargo workspace.
 - `scripts/stacks.json` and `scripts/bundles.json` hold marketplace and bundle data.
 
@@ -31,7 +31,7 @@ the content root. For routine checks across repositories, use the
 ```sh
 mise run validate          # Read-only catalog and payload validation
 mise run catalog           # Regenerate catalog.json
-mise run harvest           # Import payloads from ../s_e_e_project
+mise run harvest           # Import payloads from ../project
 mise run discover-bundles  # Print bundle IDs and member edges
 mise run build             # Validate and stage the Pages artifact
 mise run site-smoke-pages  # Check staged catalog and package URLs

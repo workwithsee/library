@@ -388,7 +388,7 @@
           "to": ".s_e_e/prompts/system-discover-components-projects.json"
         },
         {
-          "from": "packages/knowledge-system/1.0.1/workflow-select-obsolete-components/command.json",
+          "from": "packages/knowledge-system/1.0.3/workflow-select-obsolete-components/command.json",
           "to": ".s_e_e/commands/workflow-select-obsolete-components.json"
         },
         {
@@ -474,6 +474,11 @@
           "date": "2026-11-28",
           "note": "Use registered working folder IDs and target-project bindings.",
           "version": "1.0.2"
+        },
+        {
+          "date": "2026-12-02",
+          "note": "Use canonical Working folder and Project storage command contracts.",
+          "version": "1.0.3"
         }
       ],
       "requires": [
@@ -487,7 +492,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "1.0.2"
+      "version": "1.0.3"
     },
     {
       "author": "garunski",
@@ -604,7 +609,7 @@
           "to": ".s_e_e/prompts/work-story-retry-guidance.json"
         },
         {
-          "from": "packages/work-milestone-stories/1.1.0/workflow-repository-quality/command.json",
+          "from": "packages/work-milestone-stories/1.1.2/workflow-repository-quality/command.json",
           "to": ".s_e_e/commands/workflow-repository-quality.json"
         }
       ],
@@ -636,6 +641,11 @@
           "date": "2026-11-28",
           "note": "Use registered working folder IDs and target-project bindings.",
           "version": "1.1.1"
+        },
+        {
+          "date": "2026-12-02",
+          "note": "Use canonical Working folder and Project storage command contracts.",
+          "version": "1.1.2"
         }
       ],
       "requires": [
@@ -648,7 +658,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "1.1.1"
+      "version": "1.1.2"
     },
     {
       "author": "garunski",
@@ -733,10 +743,10 @@
         "scope": "specific"
       },
       "dependencies": [],
-      "description": "Anthropic Claude Code agent CLI run against a spoke workspace.",
+      "description": "Anthropic Claude Code agent CLI run against a folder workspace.",
       "files": [
         {
-          "from": "packages/claude-code/1.0.0/command.json",
+          "from": "packages/claude-code/1.0.1/command.json",
           "to": ".s_e_e/commands/claude-code.json"
         }
       ],
@@ -751,6 +761,11 @@
           "date": "2026-09-01",
           "note": "Initial catalog release.",
           "version": "1.0.0"
+        },
+        {
+          "date": "2026-12-02",
+          "note": "Use canonical Working folder and Project storage command contracts.",
+          "version": "1.0.1"
         }
       ],
       "requires": [],
@@ -762,7 +777,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "author": "garunski",
@@ -776,7 +791,7 @@
       "dependencies": [],
       "files": [
         {
-          "from": "packages/cursor-agent/1.0.0/command.json",
+          "from": "packages/cursor-agent/1.0.1/command.json",
           "to": ".s_e_e/commands/cursor-agent.json"
         }
       ],
@@ -791,6 +806,11 @@
           "date": "2026-09-01",
           "note": "Initial catalog release.",
           "version": "1.0.0"
+        },
+        {
+          "date": "2026-12-02",
+          "note": "Use canonical Working folder and Project storage command contracts.",
+          "version": "1.0.1"
         }
       ],
       "requires": [],
@@ -802,7 +822,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "author": "garunski",
@@ -816,7 +836,7 @@
       "description": "The seven-stage knowledge loop as a cycle document for the knowledge host.",
       "files": [
         {
-          "from": "packages/cycle-knowledge-default/1.0.0/cycle.json",
+          "from": "packages/cycle-knowledge-default/1.0.1/cycle.json",
           "to": ".s_e_e/cycles/cycle-knowledge-default.json"
         }
       ],
@@ -832,6 +852,11 @@
           "date": "2026-09-01",
           "note": "Initial catalog release.",
           "version": "1.0.0"
+        },
+        {
+          "date": "2026-12-02",
+          "note": "Use the canonical folders store contract.",
+          "version": "1.0.1"
         }
       ],
       "requires": [],
@@ -841,7 +866,7 @@
         "cycle"
       ],
       "verified": true,
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "author": "garunski",
@@ -994,7 +1019,7 @@
         "scope": "specific"
       },
       "dependencies": [],
-      "description": "How Claude Code receives hub MCP config.",
+      "description": "How Claude Code receives S.E.E. MCP configuration.",
       "files": [
         {
           "from": "packages/system-mcp-claude-delivery/1.0.1/prompt.json",
@@ -1058,7 +1083,7 @@
         },
         {
           "date": "2026-10-20",
-          "note": "Generic store contract without hub-specific references.",
+          "note": "Generic store contract without project-specific references.",
           "version": "1.0.1"
         },
         {
@@ -1132,7 +1157,7 @@
         "scope": "specific"
       },
       "dependencies": [],
-      "description": "How Cursor Agent receives hub MCP config.",
+      "description": "How Cursor Agent receives S.E.E. MCP configuration.",
       "files": [
         {
           "from": "packages/system-mcp-cursor-delivery/1.0.1/prompt.json",
@@ -1206,7 +1231,7 @@
         },
         {
           "date": "2026-10-20",
-          "note": "Drop hub-specific decision references.",
+          "note": "Drop project-specific decision references.",
           "version": "1.0.3"
         }
       ],
@@ -1271,7 +1296,7 @@
         "prompt-system-mcp-cursor-caveats",
         "prompt-system-mcp-cursor-delivery"
       ],
-      "description": "Chat agent preamble loaded from the hub prompt store.",
+      "description": "Chat agent preamble loaded from the project prompt store.",
       "files": [
         {
           "from": "packages/system-orchestrator-chat/1.0.2/prompt.json",
@@ -1317,7 +1342,7 @@
         "scope": "any"
       },
       "dependencies": [],
-      "description": "Durable notes preamble loaded from the hub prompt store.",
+      "description": "Durable notes preamble loaded from the project prompt store.",
       "files": [
         {
           "from": "packages/system-orchestrator-learning/1.0.0/prompt.json",
@@ -1458,7 +1483,7 @@
         },
         {
           "date": "2026-10-20",
-          "note": "Drop hub-specific decision references.",
+          "note": "Drop project-specific decision references.",
           "version": "1.0.2"
         }
       ],
@@ -1552,7 +1577,7 @@
         },
         {
           "date": "2026-10-20",
-          "note": "Omit spoke_root by default and drop hub-specific references.",
+          "note": "Omit working_folder_path by default and drop project-specific references.",
           "version": "1.0.2"
         },
         {
@@ -1776,7 +1801,7 @@
         },
         {
           "date": "2026-10-20",
-          "note": "Omit spoke_root by default and drop path tokens.",
+          "note": "Omit working_folder_path by default and drop path tokens.",
           "version": "1.0.2"
         },
         {
@@ -1838,7 +1863,7 @@
         },
         {
           "date": "2026-10-20",
-          "note": "Omit spoke_root so runs use the project default folder, and use the project default agent command.",
+          "note": "Omit working_folder_path so runs use the project default folder, and use the project default agent command.",
           "version": "1.0.2"
         }
       ],
@@ -1940,7 +1965,7 @@
         },
         {
           "date": "2026-10-20",
-          "note": "Omit spoke_root so runs use the project default folder, and use the project default agent command.",
+          "note": "Omit working_folder_path so runs use the project default folder, and use the project default agent command.",
           "version": "1.0.2"
         }
       ],
@@ -2031,7 +2056,7 @@
         },
         {
           "date": "2026-10-20",
-          "note": "Omit spoke_root so runs use the project default folder, and use the project default agent command.",
+          "note": "Omit working_folder_path so runs use the project default folder, and use the project default agent command.",
           "version": "1.0.2"
         }
       ],
@@ -2080,7 +2105,7 @@
         },
         {
           "date": "2026-10-20",
-          "note": "Omit spoke_root so runs use the project default folder, and use the project default agent command.",
+          "note": "Omit working_folder_path so runs use the project default folder, and use the project default agent command.",
           "version": "1.0.2"
         },
         {
@@ -2136,7 +2161,7 @@
         },
         {
           "date": "2026-10-20",
-          "note": "Omit spoke_root so runs use the project default folder, and use the project default agent command.",
+          "note": "Omit working_folder_path so runs use the project default folder, and use the project default agent command.",
           "version": "1.0.2"
         },
         {
@@ -2612,7 +2637,7 @@
         },
         {
           "date": "2026-10-20",
-          "note": "Omit spoke_root so runs use the project default folder, and use the project default agent command.",
+          "note": "Omit working_folder_path so runs use the project default folder, and use the project default agent command.",
           "version": "1.0.2"
         }
       ],
@@ -2756,7 +2781,7 @@
         },
         {
           "date": "2026-10-20",
-          "note": "Omit spoke_root so runs use the project default folder, and use the project default agent command.",
+          "note": "Omit working_folder_path so runs use the project default folder, and use the project default agent command.",
           "version": "1.0.2"
         },
         {
@@ -2881,7 +2906,7 @@
       ]
     },
     {
-      "description": "Hub MCP contract plus the delivery notes for one agent CLI.",
+      "description": "S.E.E. MCP contract plus the delivery notes for one agent CLI.",
       "id": "stack-mcp",
       "name": "MCP delivery",
       "sharedPackageIds": [
@@ -2940,5 +2965,5 @@
       "name": "Cursor"
     }
   ],
-  "updated": "2026-11-28T14:20:13.075Z"
+  "updated": "2026-12-03T12:07:39.762Z"
 }

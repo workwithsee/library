@@ -1,7 +1,7 @@
 {
   "id": "system-publish-documentation",
   "name": "Publish documentation",
-  "description": "Assembles human-facing architecture and workflow docs from current component documents and change records without reading spoke source.",
+  "description": "Assembles human-facing architecture and workflow docs from current component documents and change records without reading folder source.",
   "labels": [
     "system"
   ],

@@ -8,7 +8,7 @@
   "content": {
     "id": "fix-broken-links",
     "name": "Fix broken links",
-    "spoke_root": "/tmp/see-embedded-fix-broken-links-template",
+    "working_folder_path": "/tmp/see-embedded-fix-broken-links-template",
     "tasks": [
       {
         "id": "list_dangling",

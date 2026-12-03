@@ -1,7 +1,7 @@
 {
   "id": "system-audit-system",
   "name": "Audit component documents",
-  "description": "Compares component notes with live spoke heads, follows cross-spoke flows, repairs missing relationships, and writes an audit report without publishing docs.",
+  "description": "Compares component notes with live folder heads, follows cross-folder flows, repairs missing relationships, and writes an audit report without publishing docs.",
   "labels": [
     "system"
   ],
@@ -60,7 +60,7 @@
             "next_tasks": [
               {
                 "id": "read_head",
-                "name": "Read spoke head",
+                "name": "Read folder head",
                 "capture_output": true,
                 "function": {
                   "name": "cli_command",
@@ -94,7 +94,7 @@
                     "next_tasks": [
                       {
                         "id": "inspect_flows",
-                        "name": "Inspect cross-spoke flows",
+                        "name": "Inspect cross-folder flows",
                         "capture_output": true,
                         "function": {
                           "name": "command",

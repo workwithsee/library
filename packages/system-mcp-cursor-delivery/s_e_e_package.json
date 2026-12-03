@@ -3,7 +3,7 @@
   "slug": "system-mcp-cursor-delivery",
   "category": "prompt",
   "name": "MCP delivery (Cursor)",
-  "description": "How Cursor Agent receives hub MCP config.",
+  "description": "How Cursor Agent receives S.E.E. MCP configuration.",
   "labels": [
     "prompt"
   ],

@@ -11,7 +11,7 @@
   "content": {
     "id": "set-milestone-stories-status",
     "name": "Set milestone stories status",
-    "spoke_root": "/tmp/see-embedded-set-milestone-stories-status-template",
+    "working_folder_path": "/tmp/see-embedded-set-milestone-stories-status-template",
     "runtime_inputs": [
       {
         "key": "milestone_id",

@@ -5,7 +5,7 @@
   "content": {
     "id": "update-repository-agents",
     "name": "Update repository AGENTS.md",
-    "spoke_root": "{{runtime.repository_root}}",
+    "working_folder_path": "{{runtime.repository_root}}",
     "runtime_inputs": [
       {
         "key": "repository_root",

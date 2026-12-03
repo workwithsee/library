@@ -29,7 +29,7 @@
         "required": true
       }
     ],
-    "spoke_root": "/home/fang/code/s_e_e_project/s_e_e_project",
+    "working_folder_path": "/home/fang/code/s_e_e_project/s_e_e_project",
     "tasks": [
       {
         "function": {

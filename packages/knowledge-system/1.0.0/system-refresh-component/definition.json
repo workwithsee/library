@@ -1,7 +1,7 @@
 {
   "id": "system-refresh-component",
   "name": "Refresh component",
-  "description": "Combines pending change records for one component, inspects it at spoke heads, and writes one component document with verified SHAs.",
+  "description": "Combines pending change records for one component, inspects it at folder heads, and writes one component document with verified SHAs.",
   "labels": [
     "system"
   ],
@@ -12,7 +12,7 @@
   "content": {
     "id": "refresh-component",
     "name": "Refresh component",
-    "spoke_root": "/tmp/see-embedded-refresh-component-template",
+    "working_folder_path": "/tmp/see-embedded-refresh-component-template",
     "runtime_inputs": [
       {
         "key": "component",
@@ -21,8 +21,8 @@
         "required": true
       },
       {
-        "key": "spoke_sha_set",
-        "label": "Spoke SHA set at run start",
+        "key": "folder_sha_set",
+        "label": "Folder SHA set at run start",
         "input_type": "string_array",
         "required": true
       }
@@ -64,7 +64,7 @@
             "next_tasks": [
               {
                 "id": "resolve_live_heads",
-                "name": "Resolve live spoke heads",
+                "name": "Resolve live folder heads",
                 "capture_output": true,
                 "function": {
                   "name": "s_e_e_action",
@@ -75,7 +75,7 @@
                       "kind": "knowledge_component",
                       "action": "knowledge_component_refresh_resolve_sha",
                       "arguments": {
-                        "verified_against": "{{task.claim_queue.output.spoke_sha_set}}"
+                        "verified_against": "{{task.claim_queue.output.folder_sha_set}}"
                       }
                     }
                   }
@@ -99,8 +99,8 @@
                             "consumed_by": "{{task.inspect_component.output.consumed_by}}",
                             "body": "{{task.inspect_component.output.body}}",
                             "inputs": "{{task.claim_queue.output.change_record_ids}}",
-                            "verified_against": "{{task.claim_queue.output.spoke_sha_set}}",
-                            "live_spoke_sha_set": "{{task.resolve_live_heads.output.spoke_sha_set}}"
+                            "verified_against": "{{task.claim_queue.output.folder_sha_set}}",
+                            "live_folder_sha_set": "{{task.resolve_live_heads.output.folder_sha_set}}"
                           }
                         }
                       }

@@ -5,7 +5,6 @@
   "description": "Schema for workflow definitions with tasks and dependencies",
   "version": "1.0.6",
   "type": "object",
-  "not": { "required": ["spoke_root"] },
   "required": [
     "id",
     "name",
@@ -22,10 +21,10 @@
       "minLength": 1,
       "description": "Human-readable workflow name"
     },
-    "hub_root": {
+    "storage_folder_root": {
       "type": "string",
       "minLength": 1,
-      "description": "Hub workspace root (contains .s_e_e); optional, injected for hub-scoped runs"
+      "description": "Project storage folder containing .s_e_e. Optional and supplied for project runs."
     },
     "stories_root": {
       "type": "string",
@@ -40,23 +39,31 @@
     "working_folder": {
       "description": "Working folder selection. Shared definitions may declare a target-project binding or a runtime input.",
       "oneOf": [
-        { "$ref": "#/definitions/WorkingFolderSelection" },
+        {
+          "$ref": "#/definitions/WorkingFolderSelection"
+        },
         {
           "type": "object",
-          "required": ["kind"],
-          "properties": { "kind": { "const": "required" } },
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "required"
+            }
+          },
           "additionalProperties": false
         }
       ]
     },
-    "spoke_lock_policy": {
+    "folder_lock_policy": {
       "type": "string",
       "enum": [
         "fail_fast",
         "wait",
         "force"
       ],
-      "description": "Default per-spoke mutex policy for command tasks in this workflow"
+      "description": "Default per-folder mutex policy for command tasks in this workflow"
     },
     "runtime_inputs": {
       "type": "array",
@@ -97,9 +104,14 @@
       "oneOf": [
         {
           "type": "object",
-          "required": ["kind", "id"],
+          "required": [
+            "kind",
+            "id"
+          ],
           "properties": {
-            "kind": { "const": "registered" },
+            "kind": {
+              "const": "registered"
+            },
             "id": {
               "type": "string",
               "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
@@ -109,10 +121,18 @@
         },
         {
           "type": "object",
-          "required": ["kind", "key"],
+          "required": [
+            "kind",
+            "key"
+          ],
           "properties": {
-            "kind": { "const": "runtime" },
-            "key": { "type": "string", "pattern": "^[^.]+$" }
+            "kind": {
+              "const": "runtime"
+            },
+            "key": {
+              "type": "string",
+              "pattern": "^[^.]+$"
+            }
           },
           "additionalProperties": false
         }
@@ -294,7 +314,7 @@
           "$ref": "#/definitions/RepairLoopFunction"
         },
         {
-          "$ref": "#/definitions/SpokeDiffReviewFunction"
+          "$ref": "#/definitions/FolderDiffReviewFunction"
         },
         {
           "$ref": "#/definitions/DeliberateFunction"
@@ -307,6 +327,18 @@
         },
         {
           "$ref": "#/definitions/PlanningSuiteFunction"
+        },
+        {
+          "$ref": "#/definitions/PlanningObserveFunction"
+        },
+        {
+          "$ref": "#/definitions/PlanningReadyFunction"
+        },
+        {
+          "$ref": "#/definitions/PlanningCoverageFunction"
+        },
+        {
+          "$ref": "#/definitions/PlanningReapFunction"
         }
       ]
     },
@@ -453,7 +485,6 @@
         },
         "input": {
           "type": "object",
-          "not": { "required": ["spoke"] },
           "required": [
             "action"
           ],
@@ -617,7 +648,7 @@
     },
     "ForeachFunction": {
       "type": "object",
-      "description": "Repeat next_tasks once per element of a string array. The array comes from a string_array runtime input (collection_runtime_key) or from the captured output of an earlier task (collection_task_id). next_tasks must be exactly one task, and that body must be one chain with a single leaf. A later branch is rejected. Nested foreach is allowed when each body is still one chain.",
+      "description": "Repeat next_tasks once per element of a string array. The array comes from a string_array runtime input (collection_runtime_key) or from the captured output of an earlier task (collection_task_id). next_tasks must be exactly one task, and that body must be one chain with a single leaf. A later branch is rejected. Nested foreach is allowed when each body is still one chain. A repair_loop body and its verifier form one logical chain; each item retains its own runtime values, outputs, feedback and retry budget.",
       "required": [
         "name",
         "input"
@@ -702,7 +733,7 @@
             "wall_clock_ms": {
               "type": "integer",
               "minimum": 0,
-              "description": "Wall clock budget in milliseconds across all attempts"
+              "description": "Retry budget in milliseconds across all attempts, starting when this loop's first body task starts, independently for each foreach item"
             },
             "verifier_feedback_runtime_key": {
               "type": "string",
@@ -714,9 +745,9 @@
         }
       }
     },
-    "SpokeDiffReviewFunction": {
+    "FolderDiffReviewFunction": {
       "type": "object",
-      "description": "Pause for operator review of a spoke working tree diff before continuing",
+      "description": "Pause for operator review of a folder working tree diff before continuing",
       "required": [
         "name",
         "input"
@@ -724,11 +755,10 @@
       "properties": {
         "name": {
           "type": "string",
-          "const": "spoke_diff_review"
+          "const": "folder_diff_review"
         },
         "input": {
           "type": "object",
-          "not": { "required": ["spoke"] },
           "properties": {
             "working_folder": {
               "$ref": "#/definitions/WorkingFolderSelection"
@@ -814,14 +844,151 @@
         },
         "input": {
           "type": "object",
-          "required": [
-            "manifest_runtime_key"
-          ],
           "properties": {
             "manifest_runtime_key": {
               "type": "string",
+              "description": "Runtime input key whose value is intake manifest JSON when no draft task output is configured"
+            },
+            "manifest_draft_task_id": {
+              "type": "string",
               "minLength": 1,
-              "description": "Runtime input key whose value is the planning manifest JSON"
+              "description": "Captured command task id whose output is the reviewed manifest JSON"
+            }
+          },
+          "anyOf": [
+            {
+              "required": [
+                "manifest_runtime_key"
+              ],
+              "properties": {
+                "manifest_runtime_key": {
+                  "minLength": 1
+                }
+              }
+            },
+            {
+              "required": [
+                "manifest_draft_task_id"
+              ],
+              "properties": {
+                "manifest_draft_task_id": {
+                  "minLength": 1
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "PlanningReadyFunction": {
+      "type": "object",
+      "description": "Publish evidence-backed planning readiness for a stored case",
+      "required": [
+        "name",
+        "input"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "const": "planning_ready"
+        },
+        "input": {
+          "type": "object",
+          "required": [
+            "case_runtime_key"
+          ],
+          "properties": {
+            "case_runtime_key": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "PlanningReapFunction": {
+      "type": "object",
+      "description": "Guard and resume completed story and milestone reaping after verified coverage and receipts",
+      "required": [
+        "name",
+        "input"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "const": "planning_reap"
+        },
+        "input": {
+          "type": "object",
+          "required": [
+            "operation"
+          ],
+          "properties": {
+            "operation": {
+              "type": "string",
+              "enum": [
+                "story",
+                "milestone",
+                "recovery"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "PlanningCoverageFunction": {
+      "type": "object",
+      "description": "Project verified Knowledge coverage for bound planning implementations",
+      "required": [
+        "name",
+        "input"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "const": "planning_coverage"
+        },
+        "input": {
+          "type": "object",
+          "required": [
+            "operation"
+          ],
+          "properties": {
+            "operation": {
+              "type": "string",
+              "enum": [
+                "event",
+                "recovery"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "PlanningObserveFunction": {
+      "type": "object",
+      "description": "Observe objectives and open planning cases without authoring milestones",
+      "required": [
+        "name",
+        "input"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "const": "planning_observe"
+        },
+        "input": {
+          "type": "object",
+          "required": [
+            "operation"
+          ],
+          "properties": {
+            "operation": {
+              "type": "string",
+              "enum": [
+                "event",
+                "recovery"
+              ]
             }
           }
         }
@@ -849,11 +1016,16 @@
           "properties": {
             "operation": {
               "type": "string",
-              "enum": ["scope", "decompose", "review", "learn"]
+              "enum": [
+                "scope",
+                "decompose",
+                "review",
+                "learn"
+              ]
             },
             "manifest_runtime_key": {
               "type": "string",
-              "minLength": 1
+              "description": "Deprecated intake key; planning_suite reads the validated manifest from execution context"
             },
             "run_runtime_key": {
               "type": "string",

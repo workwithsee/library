@@ -100,7 +100,7 @@
     {
       "id": "stack-mcp",
       "name": "MCP delivery",
-      "description": "Hub MCP contract plus the delivery notes for one agent CLI.",
+      "description": "S.E.E. MCP contract plus the delivery notes for one agent CLI.",
       "sharedPackageIds": ["prompt-system-mcp-contract"],
       "variants": [
         {

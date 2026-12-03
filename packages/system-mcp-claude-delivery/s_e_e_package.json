@@ -3,7 +3,7 @@
   "slug": "system-mcp-claude-delivery",
   "category": "prompt",
   "name": "MCP delivery (Claude Code)",
-  "description": "How Claude Code receives hub MCP config.",
+  "description": "How Claude Code receives S.E.E. MCP configuration.",
   "labels": [
     "prompt"
   ],

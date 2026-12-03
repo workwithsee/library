@@ -29,6 +29,11 @@
       "version": "1.0.2",
       "date": "2026-11-28",
       "note": "Use registered working folder IDs and target-project bindings."
+    },
+    {
+      "version": "1.0.3",
+      "date": "2026-12-02",
+      "note": "Use canonical Working folder and Project storage command contracts."
     }
   ],
   "usageContexts": [

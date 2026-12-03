@@ -1,7 +1,7 @@
 ---
 name: workflow
 description: >-
-  Authors and edits S.E.E. workflow JSON definitions stored under the hub
+  Authors and edits S.E.E. workflow JSON definitions stored under project storage
   `.s_e_e/workflows/definitions/`. Validates against `workflow.schema.json`, the engine
   task handlers (cli_command, command, user_input, git_action,
   s_e_e_action, foreach, custom), and template expansion (`{{prompt.*}}`,
@@ -28,7 +28,7 @@ Do NOT use for: editing prompt bodies (use the prompt store), editing stories (`
 - **MUST** validate the JSON against `core/schema/workflow.schema.json` before declaring done.
 - **MUST** declare every `{{runtime.<key>}}` used by any task under `runtime_inputs`.
 - **MUST** ensure every `{{userinput.<task_id>.value}}` references a `user_input` task that runs **earlier** in the graph.
-- **MUST** set `spoke_root` on the workflow for command tasks with cwd spoke and for `git_action` tasks that omit per-task `spoke`.
+- **MUST** set `working_folder_path` on the workflow for command tasks with cwd folder and for `git_action` tasks that omit per-task `folder`.
 - **NEVER** put literal secrets, tokens, or API keys in workflow JSON.
 - **NEVER** use dots in `runtime_inputs[].key` (schema rejects them).
 - **NEVER** use a `function` object with more than one handler key - the schema is `oneOf`.
@@ -41,17 +41,17 @@ Read only the file relevant to the task:
 - Template expansion semantics (`{{prompt.*}}`, `{{runtime.*}}`, `{{userinput.*}}`): `.s_e_e/knowledge/docs/overview/workflow-engine/doc-13 - 13-Prompts-and-Workflow-Template-Expansion.md`
 - Canonical JSON schema: `core/schema/workflow.schema.json`
 - Copy-paste baseline with runtime and prompt placeholders: `packages/system-implement-story/1.0.0/definition.json`
-- Bundled **author from description** seed (`system-author-workflow`): `packages/system-author-workflow/1.0.0/definition.json` - run-start `multiline_string` (`workflow_description`) only; `spoke_root` is on the definition and Library install assigns the hub spoke (`packages/system-workflow-authoring/1.0.0/prompt.json` for `{{prompt.system-workflow-authoring}}`).
+- Bundled **author from description** seed (`system-author-workflow`): `packages/system-author-workflow/1.0.0/definition.json` - run-start `multiline_string` (`workflow_description`) only; `working_folder_path` is on the definition and Library install assigns storage folder (`packages/system-workflow-authoring/1.0.0/prompt.json` for `{{prompt.system-workflow-authoring}}`).
 
 ## File location
 
-Hub spoke (`.s_e_e/` under the hub spoke root):
+storage folder (`.s_e_e/` under storage folder root):
 
 - Workflow definitions: `.s_e_e/workflows/definitions/*.json`. The on-disk file name does NOT identify the workflow; the JSON `id` and inner `content.id` do.
 - Workflow schedules: `.s_e_e/workflows/schedules/*.json`
 - Schedule rule sets: `.s_e_e/workflows/schedule_rule_sets/*.json`
 - Packaged product defaults: Library packages under `packages/*/1.0.0/definition.json`. Use these as starting templates.
-- There is no workflow CLI. Edit JSON directly and save; the hub watcher / API picks up the change.
+- There is no workflow CLI. Edit JSON directly and save; project storage watcher / API picks up the change.
 
 ## Minimal valid workflow (copy and modify)
 
@@ -64,13 +64,13 @@ Hub spoke (`.s_e_e/` under the hub spoke root):
   "content": {
     "id": "hello-workflow",
     "name": "Hello workflow",
-    "spoke_root": "{{runtime.spoke_root}}",
+    "working_folder_path": "{{runtime.working_folder_path}}",
     "runtime_inputs": [
       {
-        "key": "spoke_root",
+        "key": "working_folder_path",
         "input_type": "string",
         "required": true,
-        "label": "Spoke repo root"
+        "label": "Folder repo root"
       }
     ],
     "tasks": [
@@ -111,7 +111,7 @@ Required:
 Optional:
 
 - `runtime_inputs` (array of declarations).
-- `spoke_root`, `hub_root`, `stories_root`, `knowledge_root` (template-expandable strings).
+- `working_folder_path`, `storage_folder_root`, `stories_root`, `knowledge_root` (template-expandable strings).
 
 Each task:
 
@@ -149,7 +149,7 @@ Schema constraint: exactly one handler key per `function` object (`oneOf`).
 
 Three placeholder kinds (expanded at task ready-to-execute time):
 
-- `{{prompt.<namespace>-<id>}}` - injects stored prompt content (e.g. `{{prompt.system-implement-story}}`). The prompt id must already exist in the hub, or be created in the same change.
+- `{{prompt.<namespace>-<id>}}` - injects stored prompt content (e.g. `{{prompt.system-implement-story}}`). The prompt id must already exist in project storage, or be created in the same change.
 - `{{runtime.<key>}}` - value supplied at run start. Every key must be declared in `runtime_inputs`. Keys cannot contain dots.
 - `{{userinput.<task_id>.value}}` - value collected by a `user_input` task with that exact `id`. Must appear in a task that runs **after** the producing `user_input` task.
 
@@ -178,15 +178,15 @@ Workflow author checklist:
 - [ ] schema validation passes (workflow.schema.json)
 - [ ] every {{runtime.*}} key declared in runtime_inputs
 - [ ] every {{userinput.*}} references an earlier user_input task id
-- [ ] every {{prompt.*}} id exists in the hub prompt store
-- [ ] spoke_root set for command/git_action tasks that need a spoke cwd
+- [ ] every {{prompt.*}} id exists in project storage prompt store
+- [ ] working_folder_path set for command/git_action tasks that need a folder cwd
 - [ ] no secrets in JSON
 - [ ] dry-run from Automation succeeds with minimal runtime inputs
 ```
 
 ## Anti-patterns
 
-- Using `command` tasks with cwd spoke without workflow `spoke_root`. Execution fails at run time.
+- Using `command` tasks with cwd folder without workflow `working_folder_path`. Execution fails at run time.
 - Referencing `{{userinput.foo.value}}` from a task that runs before or in parallel with task `foo`.
 - Misspelled `userinput` task id (silent miss-expansion).
 - Dots in `runtime_inputs[].key`.
@@ -201,7 +201,7 @@ Workflow author checklist:
 2. Copy `packages/system-implement-story/1.0.0/definition.json`, `system-author-workflow`, or the closest existing Library package as the baseline.
 3. Edit ids, names, `runtime_inputs`, tasks, handlers, and placeholders.
 4. Validate against `core/schema/workflow.schema.json` (IDE schema association or `jsonschema` CLI if available).
-5. Save under `.s_e_e/workflows/definitions/` on the hub (or use the GUI Workflow editor; keep JSON in sync).
+5. Save under `.s_e_e/workflows/definitions/` on project storage (or use the GUI Workflow editor; keep JSON in sync).
 6. Dry-run from Automation with minimum `runtime_inputs`. Fix any engine validation error and repeat.
 
 ## Related skills

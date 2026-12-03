@@ -3,7 +3,7 @@
   "slug": "system-orchestrator-learning",
   "category": "prompt",
   "name": "Orchestrator learning",
-  "description": "Durable notes preamble loaded from the hub prompt store.",
+  "description": "Durable notes preamble loaded from the project prompt store.",
   "labels": [
     "prompt"
   ],

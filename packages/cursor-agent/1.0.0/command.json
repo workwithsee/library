@@ -91,9 +91,9 @@
     }
   },
   "execution": {
-    "cwd": "spoke",
+    "cwd": "working_folder",
     "lock": {
-      "scope": "spoke",
+      "scope": "working_folder",
       "default_policy": "force"
     },
     "stream": {

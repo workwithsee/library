@@ -25,7 +25,7 @@
     {
       "version": "1.0.2",
       "date": "2026-10-20",
-      "note": "Omit spoke_root so runs use the project default folder, and use the project default agent command."
+      "note": "Omit working_folder_path so runs use the project default folder, and use the project default agent command."
     },
     {
       "version": "1.0.3",

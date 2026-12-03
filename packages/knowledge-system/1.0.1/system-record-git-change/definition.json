@@ -1,7 +1,7 @@
 {
   "id": "system-record-git-change",
   "name": "Record git range change",
-  "description": "Captures git diff for a spoke range, summarizes behavioral changes with an agent, and writes one immutable change record without rewriting docs.",
+  "description": "Captures git diff for a folder range, summarizes behavioral changes with an agent, and writes one immutable change record without rewriting docs.",
   "labels": [
     "system"
   ],
@@ -11,7 +11,7 @@
     "runtime_inputs": [
       {
         "key": "repository",
-        "label": "Repository spoke name",
+        "label": "Repository folder name",
         "input_type": "string",
         "required": true
       },

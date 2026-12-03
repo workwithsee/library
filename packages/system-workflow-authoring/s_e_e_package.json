@@ -25,7 +25,7 @@
     {
       "version": "1.0.2",
       "date": "2026-10-20",
-      "note": "Omit spoke_root by default and drop hub-specific references."
+      "note": "Omit working_folder_path by default and drop project-specific references."
     },
     {
       "version": "1.0.3",

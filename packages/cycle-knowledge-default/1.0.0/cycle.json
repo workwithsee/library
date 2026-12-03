@@ -4,7 +4,7 @@
   "host": "knowledge",
   "schema_version": 2,
   "stores": [
-    "spokes",
+    "folders",
     "changes",
     "components",
     "impacts",
@@ -20,7 +20,7 @@
       "workflow_definition_id": "system-discover-components",
       "trigger": "manual",
       "reads": [
-        "spokes"
+        "folders"
       ],
       "writes": [
         "components"
@@ -32,7 +32,7 @@
       "workflow_definition_id": "system-record-git-change",
       "trigger": "manual",
       "reads": [
-        "spokes"
+        "folders"
       ],
       "writes": [
         "changes"

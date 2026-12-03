@@ -3,7 +3,7 @@
   "name": "Claude Code",
   "icon": "sparkles",
   "tone": "violet",
-  "description": "Anthropic Claude Code agent CLI run against a spoke workspace.",
+  "description": "Anthropic Claude Code agent CLI run against a folder workspace.",
   "binary": "claude",
   "base_args": [
     "-p",
@@ -68,9 +68,9 @@
     }
   },
   "execution": {
-    "cwd": "spoke",
+    "cwd": "working_folder",
     "lock": {
-      "scope": "spoke",
+      "scope": "working_folder",
       "default_policy": "force"
     },
     "stream": {

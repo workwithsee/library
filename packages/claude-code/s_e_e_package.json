@@ -3,7 +3,7 @@
   "slug": "claude-code",
   "category": "command",
   "name": "Claude Code",
-  "description": "Anthropic Claude Code agent CLI run against a spoke workspace.",
+  "description": "Anthropic Claude Code agent CLI run against a folder workspace.",
   "labels": [
     "command"
   ],
@@ -25,6 +25,11 @@
       "version": "1.0.0",
       "date": "2026-09-01",
       "note": "Initial catalog release."
+    },
+    {
+      "version": "1.0.1",
+      "date": "2026-12-02",
+      "note": "Use canonical Working folder and Project storage command contracts."
     }
   ]
 }

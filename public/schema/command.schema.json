@@ -84,12 +84,27 @@
       "properties": {
         "cwd": {
           "enum": [
-            "spoke",
-            "hub"
+            "working_folder",
+            "project_storage"
           ]
         },
         "lock": {
-          "type": "object"
+          "type": "object",
+          "properties": {
+            "scope": {
+              "enum": [
+                "working_folder",
+                "project_storage"
+              ]
+            },
+            "default_policy": {
+              "enum": [
+                "fail_fast",
+                "wait",
+                "force"
+              ]
+            }
+          }
         },
         "stream": {
           "type": "object"

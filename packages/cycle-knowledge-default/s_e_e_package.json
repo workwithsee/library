@@ -28,6 +28,11 @@
       "version": "1.0.1",
       "date": "2026-12-02",
       "note": "Use the canonical folders store contract."
+    },
+    {
+      "version": "1.0.2",
+      "date": "2026-12-04",
+      "note": "Declare the refresh trigger after the record stage completes."
     }
   ]
 }

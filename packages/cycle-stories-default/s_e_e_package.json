@@ -36,6 +36,11 @@
       "version": "2.0.0",
       "date": "2026-10-08",
       "note": "Adds Ready, Observe, Coverage, Reap, and hourly recovery stages with declared cross-cycle reads and event predicates. See knowledge doc doc-2 for Planning Cycle ownership."
+    },
+    {
+      "version": "2.0.1",
+      "date": "2026-12-04",
+      "note": "Declare the hourly Planning recovery interval in the Cycle definition."
     }
   ]
 }

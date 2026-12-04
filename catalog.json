@@ -1082,7 +1082,7 @@
       "description": "The seven-stage knowledge loop as a cycle document for the knowledge host.",
       "files": [
         {
-          "from": "packages/cycle-knowledge-default/1.0.1/cycle.json",
+          "from": "packages/cycle-knowledge-default/1.0.2/cycle.json",
           "to": ".s_e_e/cycles/cycle-knowledge-default.json"
         }
       ],
@@ -1103,6 +1103,11 @@
           "date": "2026-12-02",
           "note": "Use the canonical folders store contract.",
           "version": "1.0.1"
+        },
+        {
+          "date": "2026-12-04",
+          "note": "Declare the refresh trigger after the record stage completes.",
+          "version": "1.0.2"
         }
       ],
       "requires": [],
@@ -1112,7 +1117,7 @@
         "cycle"
       ],
       "verified": true,
-      "version": "1.0.1"
+      "version": "1.0.2"
     },
     {
       "author": "garunski",
@@ -1176,7 +1181,7 @@
       "description": "Stories planning cycle with Observe, Coverage, Reap, recovery, Scope, Decompose, Review, Ready, and Learn.",
       "files": [
         {
-          "from": "packages/cycle-stories-default/1.0.0/cycle.json",
+          "from": "packages/cycle-stories-default/2.0.1/cycle.json",
           "to": ".s_e_e/cycles/cycle-stories-default.json"
         }
       ],
@@ -1197,6 +1202,11 @@
           "date": "2026-10-08",
           "note": "Adds Ready, Observe, Coverage, Reap, and hourly recovery stages with declared cross-cycle reads and event predicates. See knowledge doc doc-2 for Planning Cycle ownership.",
           "version": "2.0.0"
+        },
+        {
+          "date": "2026-12-04",
+          "note": "Declare the hourly Planning recovery interval in the Cycle definition.",
+          "version": "2.0.1"
         }
       ],
       "requires": [],
@@ -1206,7 +1216,7 @@
         "cycle"
       ],
       "verified": true,
-      "version": "2.0.0"
+      "version": "2.0.1"
     },
     {
       "author": "garunski",
@@ -3419,5 +3429,5 @@
       "name": "Cursor"
     }
   ],
-  "updated": "2026-12-04T22:23:41.060Z"
+  "updated": "2026-12-04T22:00:54.446Z"
 }

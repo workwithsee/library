@@ -18,6 +18,11 @@ This repository belongs to the S.E.E. project `S-E-E` (project id `s-e-e`). Its 
 - Pass the `conflict_token` from your latest read on every write. After a conflict, read again and retry.
 - Read valid story statuses from the `see:/projects/s-e-e/stories/config` resource instead of guessing them.
 - If the `see` server is unavailable, stop and report it. Do not fall back to editing store files.
-- S.E.E. task skills are installed under `../project/.agents/skills/`: `work` implements a story, `stories` writes stories and milestones, `doc` writes knowledge docs and decisions, and `workflow` writes S.E.E. workflows. Read the matching `SKILL.md` before that kind of task.
-- Registered source locator for the work skill: `<folder:a11d1837-82cc-4046-b3ad-3f049ec215a5>/.agents/skills/work/SKILL.md`. Resolve the folder ID in the project workspace layout.
+- Read the matching installed skill before starting a task.
+  - `../project/.agents/skills/doc/SKILL.md`
+  - `../project/.agents/skills/gui/SKILL.md`
+  - `../project/.agents/skills/stories/SKILL.md`
+  - `../project/.agents/skills/work/SKILL.md`
+  - `../project/.agents/skills/workflow/SKILL.md`
+- Registered source locator for the work skill: `<folder:b8c1a05a-a5c5-4142-8a25-3c6bf4e2e5ff>/.agents/skills/work/SKILL.md`. Resolve the folder ID in the project workspace layout.
 <!-- s-e-e:end -->

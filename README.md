@@ -12,6 +12,18 @@ Project Library API clients can send a registered project folder UUID in
 the installation folder. Use that ID for updates, reinstalls, and removal.
 Package manifests continue to use portable, relative file destinations.
 
+## Agent commands
+
+The starter command packages use `codex`, `claude`, and `agent`. Install the CLI on
+the machine running S.E.E. and put its directory on the server process's PATH.
+In **Application Settings**, under **Command execution**, add its exact executable
+name to **Allowed binaries** if it is missing.
+
+These commands use the CLI's configured model and permissions. Set up S.E.E.
+MCP in the CLI before running workflows that ask the agent to use store tools.
+To override the model for a run, pass `["--model", "<model>"]` in `extra_args`. When updating an
+existing command, move any `model` or `cursor_model` overrides to that field.
+
 ## Repository layout
 
 - `catalog.json` contains the package entries and their install maps.

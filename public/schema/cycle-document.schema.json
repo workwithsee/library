@@ -67,6 +67,28 @@
             "type": "string",
             "enum": ["objective_content_change"]
           },
+          "schedule": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["kind", "every_seconds"],
+                "properties": {
+                  "kind": { "const": "interval" },
+                  "every_seconds": { "type": "integer", "minimum": 1, "maximum": 9223372036854775807 }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["kind", "stage_key"],
+                "properties": {
+                  "kind": { "const": "after_stage" },
+                  "stage_key": { "type": "string", "minLength": 1 }
+                }
+              }
+            ]
+          },
           "command_id": { "type": "string", "minLength": 1 }
         }
       }

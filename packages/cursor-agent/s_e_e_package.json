@@ -3,7 +3,7 @@
   "slug": "cursor-agent",
   "category": "command",
   "name": "Cursor Agent",
-  "description": "",
+  "description": "Run Cursor Agent in the working folder. Requires agent on the S.E.E. server's PATH.",
   "labels": [
     "command"
   ],
@@ -30,6 +30,11 @@
       "version": "1.0.1",
       "date": "2026-12-02",
       "note": "Use canonical Working folder and Project storage command contracts."
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-12-04",
+      "note": "Use the standalone agent executable and its model and permission settings. Supply CLI overrides through extra_args."
     }
   ]
 }

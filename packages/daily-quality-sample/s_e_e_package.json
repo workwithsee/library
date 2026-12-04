@@ -1,0 +1,31 @@
+{
+  "id": "bundle-daily-quality-sample",
+  "slug": "daily-quality-sample",
+  "category": "bundle",
+  "name": "Daily quality (sample)",
+  "description": "A disabled daily schedule. Choose a story before enabling it.",
+  "labels": [
+    "schedules",
+    "story"
+  ],
+  "toolIds": [],
+  "dependencies": [
+    "bundle-default-story-policies"
+  ],
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-04",
+      "note": "Initial catalog release."
+    }
+  ],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  },
+  "memberPackageIds": [
+    "wf-system-implement-story"
+  ]
+}

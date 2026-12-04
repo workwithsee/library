@@ -1,0 +1,26 @@
+{
+  "id": "bundle-default-story-policies",
+  "slug": "default-story-policies",
+  "category": "bundle",
+  "name": "Default story policies",
+  "description": "Schedule rules for stories with acceptance criteria, New status, and no open dependencies.",
+  "labels": [
+    "schedules",
+    "story"
+  ],
+  "toolIds": [],
+  "dependencies": [],
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-04",
+      "note": "Initial catalog release."
+    }
+  ],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  }
+}

@@ -3,7 +3,7 @@
   "slug": "system-author-stories-from-doc",
   "category": "workflow",
   "name": "Author stories from doc",
-  "description": "Runs a Cursor agent (auto mode) with the stories-from-doc prompt. Reads a knowledge doc by id and creates many atomic story files under `.s_e_e/planning/stories/`.",
+  "description": "Turn a Knowledge doc into stories with the selected agent command.",
   "labels": [
     "knowledge",
     "story"

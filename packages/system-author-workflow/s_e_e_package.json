@@ -3,7 +3,7 @@
   "slug": "system-author-workflow",
   "category": "workflow",
   "name": "Author workflow",
-  "description": "Runs a Cursor agent with the workflow-authoring prompt and your description. Produce valid workflow JSON under `.s_e_e/workflows/definitions/`.",
+  "description": "Create a workflow from a description with the selected agent command.",
   "labels": [
     "workflow"
   ],

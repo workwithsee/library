@@ -9,7 +9,7 @@
         "scope": "any"
       },
       "dependencies": [],
-      "description": "Packages linked by template references: workflows, prompts, skills, commands.",
+      "description": "Packages linked by template references: workflows, prompts, and skills.",
       "files": [
         {
           "from": "packages/doc/1.0.2/SKILL.md",
@@ -89,7 +89,7 @@
         "scope": "any"
       },
       "dependencies": [],
-      "description": "Packages linked by template references: workflows, prompts, skills, commands.",
+      "description": "Packages linked by template references: workflows, prompts, and skills.",
       "files": [
         {
           "from": "packages/stories/1.0.3/SKILL.md",
@@ -169,7 +169,7 @@
         "scope": "any"
       },
       "dependencies": [],
-      "description": "Packages linked by template references: workflows, prompts, commands.",
+      "description": "Packages linked by template references: workflows and prompts.",
       "files": [
         {
           "from": "packages/workflow/1.0.4/SKILL.md",
@@ -244,6 +244,85 @@
       "cliScope": {
         "scope": "any"
       },
+      "dependencies": [
+        "bundle-default-story-policies"
+      ],
+      "description": "A disabled daily schedule. Choose a story before enabling it.",
+      "files": [
+        {
+          "from": "packages/daily-quality-sample/1.0.0/schedule.json",
+          "to": ".s_e_e/workflows/schedules/system-sample-daily-quality.json"
+        }
+      ],
+      "id": "bundle-daily-quality-sample",
+      "labels": [
+        "schedules",
+        "story"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "memberPackageIds": [
+        "wf-system-implement-story"
+      ],
+      "name": "Daily quality (sample)",
+      "releases": [
+        {
+          "date": "2026-12-04",
+          "note": "Initial catalog release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "daily-quality-sample",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "bundle",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [],
+      "description": "Schedule rules for stories with acceptance criteria, New status, and no open dependencies.",
+      "files": [
+        {
+          "from": "packages/default-story-policies/1.0.0/rule-set.json",
+          "to": ".s_e_e/workflows/schedule_rule_sets/system-default-story-policies.json"
+        }
+      ],
+      "id": "bundle-default-story-policies",
+      "labels": [
+        "schedules",
+        "story"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Default story policies",
+      "releases": [
+        {
+          "date": "2026-12-04",
+          "note": "Initial catalog release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "default-story-policies",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "bundle",
+      "cliScope": {
+        "scope": "any"
+      },
       "dependencies": [],
       "description": "Workflow and prompt that draft a knowledge doc from a milestone's stories.",
       "files": [
@@ -275,9 +354,7 @@
           "version": "1.0.1"
         }
       ],
-      "requires": [
-        "cursor-agent"
-      ],
+      "requires": [],
       "slug": "generate-milestone-summary",
       "toolIds": [],
       "usageContexts": [
@@ -293,7 +370,7 @@
         "scope": "any"
       },
       "dependencies": [],
-      "description": "Packages linked by template references: workflows, prompts, skills, commands.",
+      "description": "Packages linked by template references: workflows, prompts, and skills.",
       "files": [
         {
           "from": "packages/work/1.0.2/SKILL.md",
@@ -408,7 +485,7 @@
           "to": ".s_e_e/prompts/system-trace-contract.json"
         },
         {
-          "from": "packages/knowledge-system/1.0.2/system-audit-system/definition.json",
+          "from": "packages/knowledge-system/1.0.4/system-audit-system/definition.json",
           "to": ".s_e_e/workflows/definitions/system-audit-system.json"
         },
         {
@@ -479,10 +556,14 @@
           "date": "2026-12-02",
           "note": "Use canonical Working folder and Project storage command contracts.",
           "version": "1.0.3"
+        },
+        {
+          "date": "2026-12-04",
+          "note": "Run system audits with the agent command selected at launch or configured for the project.",
+          "version": "1.0.4"
         }
       ],
       "requires": [
-        "cursor-agent",
         "git",
         "jq"
       ],
@@ -492,7 +573,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "1.0.3"
+      "version": "1.0.4"
     },
     {
       "author": "garunski",
@@ -566,6 +647,47 @@
       ],
       "verified": true,
       "version": "1.0.1"
+    },
+    {
+      "author": "garunski",
+      "category": "bundle",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [],
+      "description": "Install the chat and learning prompts for experimental Orchestrator chat.",
+      "files": [
+        {
+          "from": "packages/system-orchestrator-chat/1.0.3/prompt.json",
+          "to": ".s_e_e/prompts/system-orchestrator-chat.json"
+        },
+        {
+          "from": "packages/system-orchestrator-learning/1.0.0/prompt.json",
+          "to": ".s_e_e/prompts/system-orchestrator-learning.json"
+        }
+      ],
+      "id": "bundle-orchestrator-chat",
+      "labels": [
+        "orchestrator",
+        "prompt"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Orchestrator Chat",
+      "releases": [
+        {
+          "date": "2026-12-04",
+          "note": "Initial catalog release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "orchestrator-chat",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
     },
     {
       "author": "garunski",
@@ -667,7 +789,7 @@
         "scope": "any"
       },
       "dependencies": [],
-      "description": "Packages linked by template references: workflows, prompts, skills, commands.",
+      "description": "Packages linked by template references: workflows, prompts, and skills.",
       "files": [
         {
           "from": "packages/work/1.0.2/SKILL.md",
@@ -737,16 +859,52 @@
       "author": "garunski",
       "category": "command",
       "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [],
+      "description": "Run a Bash script from stdin in the working folder. Requires bash on the S.E.E. server’s PATH.",
+      "files": [
+        {
+          "from": "packages/bash-runner/1.0.0/command.json",
+          "to": ".s_e_e/commands/bash-runner.json"
+        }
+      ],
+      "id": "cmd-bash-runner",
+      "labels": [
+        "command"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Bash Runner",
+      "releases": [
+        {
+          "date": "2026-12-04",
+          "note": "Move the editor preset into the Library with stdin script delivery.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "bash-runner",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "command",
+      "cliScope": {
         "cliIds": [
           "claude"
         ],
         "scope": "specific"
       },
       "dependencies": [],
-      "description": "Anthropic Claude Code agent CLI run against a folder workspace.",
+      "description": "Run Claude Code in the working folder. Requires claude on the S.E.E. server's PATH.",
       "files": [
         {
-          "from": "packages/claude-code/1.0.1/command.json",
+          "from": "packages/claude-code/1.1.0/command.json",
           "to": ".s_e_e/commands/claude-code.json"
         }
       ],
@@ -766,6 +924,11 @@
           "date": "2026-12-02",
           "note": "Use canonical Working folder and Project storage command contracts.",
           "version": "1.0.1"
+        },
+        {
+          "date": "2026-12-04",
+          "note": "Use the installed CLI's model and permission settings. Supply CLI overrides through extra_args.",
+          "version": "1.1.0"
         }
       ],
       "requires": [],
@@ -777,7 +940,48 @@
         "standalone"
       ],
       "verified": true,
-      "version": "1.0.1"
+      "version": "1.1.0"
+    },
+    {
+      "author": "garunski",
+      "category": "command",
+      "cliScope": {
+        "cliIds": [
+          "codex"
+        ],
+        "scope": "specific"
+      },
+      "dependencies": [],
+      "description": "Run Codex in the working folder. Requires codex on the S.E.E. server's PATH.",
+      "files": [
+        {
+          "from": "packages/codex/1.0.0/command.json",
+          "to": ".s_e_e/commands/codex.json"
+        }
+      ],
+      "id": "cmd-codex",
+      "labels": [
+        "command"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Codex",
+      "releases": [
+        {
+          "date": "2026-12-04",
+          "note": "Add a portable Codex command with JSON event output and stdin prompt delivery.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "codex",
+      "toolIds": [
+        "codex"
+      ],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
     },
     {
       "author": "garunski",
@@ -789,9 +993,10 @@
         "scope": "specific"
       },
       "dependencies": [],
+      "description": "Run Cursor Agent in the working folder. Requires agent on the S.E.E. server's PATH.",
       "files": [
         {
-          "from": "packages/cursor-agent/1.0.1/command.json",
+          "from": "packages/cursor-agent/1.1.0/command.json",
           "to": ".s_e_e/commands/cursor-agent.json"
         }
       ],
@@ -811,6 +1016,11 @@
           "date": "2026-12-02",
           "note": "Use canonical Working folder and Project storage command contracts.",
           "version": "1.0.1"
+        },
+        {
+          "date": "2026-12-04",
+          "note": "Use the standalone agent executable and its model and permission settings. Supply CLI overrides through extra_args.",
+          "version": "1.1.0"
         }
       ],
       "requires": [],
@@ -822,7 +1032,43 @@
         "standalone"
       ],
       "verified": true,
-      "version": "1.0.1"
+      "version": "1.1.0"
+    },
+    {
+      "author": "garunski",
+      "category": "command",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [],
+      "description": "Run a Python script from stdin in the working folder. Requires python3 on the S.E.E. server’s PATH.",
+      "files": [
+        {
+          "from": "packages/python-runner/1.0.0/command.json",
+          "to": ".s_e_e/commands/python-runner.json"
+        }
+      ],
+      "id": "cmd-python-runner",
+      "labels": [
+        "command"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Python Runner",
+      "releases": [
+        {
+          "date": "2026-12-04",
+          "note": "Move the editor preset into the Library with stdin script delivery.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "python-runner",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
     },
     {
       "author": "garunski",
@@ -961,6 +1207,192 @@
       ],
       "verified": true,
       "version": "2.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "prompt",
+      "dependencies": [],
+      "description": "Author knowledge records through the project’s S.E.E. MCP tools.",
+      "files": [
+        {
+          "from": "packages/mcp-knowledge-authoring/1.0.0/prompt.json",
+          "to": ".s_e_e/prompts/mcp-knowledge-authoring.json"
+        }
+      ],
+      "id": "prompt-mcp-knowledge-authoring",
+      "labels": [
+        "authoring",
+        "prompt"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Author knowledge docs",
+      "releases": [
+        {
+          "date": "2026-12-04",
+          "note": "Move the MCP authoring prompt from the application into the Library.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "mcp-knowledge-authoring",
+      "toolIds": [],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "prompt",
+      "dependencies": [],
+      "description": "Author milestone records through the project’s S.E.E. MCP tools.",
+      "files": [
+        {
+          "from": "packages/mcp-milestone-authoring/1.0.0/prompt.json",
+          "to": ".s_e_e/prompts/mcp-milestone-authoring.json"
+        }
+      ],
+      "id": "prompt-mcp-milestone-authoring",
+      "labels": [
+        "authoring",
+        "prompt"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Author a milestone via MCP",
+      "releases": [
+        {
+          "date": "2026-12-04",
+          "note": "Move the MCP authoring prompt from the application into the Library.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "mcp-milestone-authoring",
+      "toolIds": [],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "prompt",
+      "dependencies": [],
+      "description": "Author objective records through the project’s S.E.E. MCP tools.",
+      "files": [
+        {
+          "from": "packages/mcp-objective-authoring/1.0.0/prompt.json",
+          "to": ".s_e_e/prompts/mcp-objective-authoring.json"
+        }
+      ],
+      "id": "prompt-mcp-objective-authoring",
+      "labels": [
+        "authoring",
+        "prompt"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Author an objective via MCP",
+      "releases": [
+        {
+          "date": "2026-12-04",
+          "note": "Move the MCP authoring prompt from the application into the Library.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "mcp-objective-authoring",
+      "toolIds": [],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "prompt",
+      "dependencies": [],
+      "description": "Author research records through the project’s S.E.E. MCP tools.",
+      "files": [
+        {
+          "from": "packages/mcp-research-authoring/1.0.0/prompt.json",
+          "to": ".s_e_e/prompts/mcp-research-authoring.json"
+        }
+      ],
+      "id": "prompt-mcp-research-authoring",
+      "labels": [
+        "authoring",
+        "prompt"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Author research",
+      "releases": [
+        {
+          "date": "2026-12-04",
+          "note": "Move the MCP authoring prompt from the application into the Library.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "mcp-research-authoring",
+      "toolIds": [],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "prompt",
+      "dependencies": [],
+      "description": "Author story records through the project’s S.E.E. MCP tools.",
+      "files": [
+        {
+          "from": "packages/mcp-story-authoring/1.0.0/prompt.json",
+          "to": ".s_e_e/prompts/mcp-story-authoring.json"
+        }
+      ],
+      "id": "prompt-mcp-story-authoring",
+      "labels": [
+        "authoring",
+        "prompt"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Author a story via MCP",
+      "releases": [
+        {
+          "date": "2026-12-04",
+          "note": "Move the MCP authoring prompt from the application into the Library.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "mcp-story-authoring",
+      "toolIds": [],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "prompt",
+      "dependencies": [],
+      "description": "Author workflow records through the project’s S.E.E. MCP tools.",
+      "files": [
+        {
+          "from": "packages/mcp-workflow-authoring/1.0.0/prompt.json",
+          "to": ".s_e_e/prompts/mcp-workflow-authoring.json"
+        }
+      ],
+      "id": "prompt-mcp-workflow-authoring",
+      "labels": [
+        "authoring",
+        "prompt"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Author a workflow via MCP",
+      "releases": [
+        {
+          "date": "2026-12-04",
+          "note": "Move the MCP authoring prompt from the application into the Library.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "mcp-workflow-authoring",
+      "toolIds": [],
+      "verified": true,
+      "version": "1.0.0"
     },
     {
       "author": "garunski",
@@ -1291,15 +1723,11 @@
       "cliScope": {
         "scope": "any"
       },
-      "dependencies": [
-        "prompt-system-mcp-contract",
-        "prompt-system-mcp-cursor-caveats",
-        "prompt-system-mcp-cursor-delivery"
-      ],
+      "dependencies": [],
       "description": "Chat agent preamble loaded from the project prompt store.",
       "files": [
         {
-          "from": "packages/system-orchestrator-chat/1.0.2/prompt.json",
+          "from": "packages/system-orchestrator-chat/1.0.3/prompt.json",
           "to": ".s_e_e/prompts/system-orchestrator-chat.json"
         }
       ],
@@ -1324,6 +1752,11 @@
           "date": "2026-11-11",
           "note": "Search all Knowledge Drafts with no archive filter.",
           "version": "1.0.2"
+        },
+        {
+          "date": "2026-12-04",
+          "note": "Use agent-neutral chat instructions without nested tool-specific prompts.",
+          "version": "1.0.3"
         }
       ],
       "requires": [],
@@ -1333,7 +1766,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "1.0.2"
+      "version": "1.0.3"
     },
     {
       "author": "garunski",
@@ -1836,7 +2269,7 @@
       "dependencies": [
         "prompt-system-stories-from-doc-authoring"
       ],
-      "description": "Runs a Cursor agent (auto mode) with the stories-from-doc prompt. Reads a knowledge doc by id and creates many atomic story files under `.s_e_e/planning/stories/`.",
+      "description": "Turn a Knowledge doc into stories with the selected agent command.",
       "files": [
         {
           "from": "packages/system-author-stories-from-doc/1.0.2/definition.json",
@@ -1939,7 +2372,7 @@
       "dependencies": [
         "prompt-system-workflow-authoring"
       ],
-      "description": "Runs a Cursor agent with the workflow-authoring prompt and your description. Produce valid workflow JSON under `.s_e_e/workflows/definitions/`.",
+      "description": "Create a workflow from a description with the selected agent command.",
       "files": [
         {
           "from": "packages/system-author-workflow/1.0.2/definition.json",
@@ -1980,6 +2413,42 @@
       ],
       "verified": true,
       "version": "1.0.2"
+    },
+    {
+      "author": "garunski",
+      "category": "workflow",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [],
+      "description": "Project verified Knowledge coverage for bound planning implementations without writing Knowledge records.",
+      "files": [
+        {
+          "from": "packages/system-check-planning-coverage/1.0.0/definition.json",
+          "to": ".s_e_e/workflows/definitions/system-check-planning-coverage.json"
+        }
+      ],
+      "id": "wf-system-check-planning-coverage",
+      "labels": [
+        "story"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Check planning Knowledge coverage",
+      "releases": [
+        {
+          "date": "2026-10-08",
+          "note": "Coverage stage matches ChangeRecord and current ComponentDocument verification for bound stories.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "system-check-planning-coverage",
+      "toolIds": [],
+      "usageContexts": [
+        "cycle"
+      ],
+      "verified": true,
+      "version": "1.0.0"
     },
     {
       "author": "garunski",
@@ -2078,7 +2547,7 @@
       "dependencies": [
         "prompt-system-implement-story"
       ],
-      "description": "Runs a Cursor CLI agent (auto mode, composer-2.5[fast=false]) on each story id from board column bulk selection.",
+      "description": "Implement each selected story with the agent command chosen for the run.",
       "files": [
         {
           "from": "packages/system-implement-stories-bulk/1.0.3/definition.json",
@@ -2135,7 +2604,7 @@
       "dependencies": [
         "prompt-system-implement-story"
       ],
-      "description": "Runs a Cursor CLI agent (auto mode, composer-2.5[fast=false]) to implement a single story; requires story id at run start.",
+      "description": "Implement a single story with the selected agent command. Supply a story ID at launch.",
       "files": [
         {
           "from": "packages/system-implement-story/1.0.3/definition.json",
@@ -2308,39 +2777,34 @@
         "scope": "any"
       },
       "dependencies": [],
-      "description": "Scores every capability against its bound subjects. Weights, confidence floor, failure threshold, and deprioritize penalty are inputs.",
+      "description": "Observe objective content fingerprints and open or refresh planning cases without authoring milestones.",
       "files": [
         {
-          "from": "packages/system-rank-candidates/1.0.0/definition.json",
-          "to": ".s_e_e/workflows/definitions/system-rank-candidates.json"
+          "from": "packages/system-planning-observe/1.0.0/definition.json",
+          "to": ".s_e_e/workflows/definitions/system-planning-observe.json"
         }
       ],
-      "id": "wf-system-rank-candidates",
+      "id": "wf-system-planning-observe",
       "labels": [
-        "system"
+        "story"
       ],
       "license": "LicenseRef-SEE-Proprietary",
-      "name": "Rank candidate actions",
+      "name": "Observe planning objectives",
       "releases": [
         {
-          "date": "2026-09-01",
-          "note": "Initial catalog release.",
+          "date": "2026-10-08",
+          "note": "Observe stage records planning cases on objective fingerprint changes.",
           "version": "1.0.0"
-        },
-        {
-          "date": "2026-09-29",
-          "note": "Command-neutral agent steps use the project default command.",
-          "version": "1.0.1"
         }
       ],
       "requires": [],
-      "slug": "system-rank-candidates",
+      "slug": "system-planning-observe",
       "toolIds": [],
       "usageContexts": [
         "cycle"
       ],
       "verified": true,
-      "version": "1.0.1"
+      "version": "1.0.0"
     },
     {
       "author": "garunski",
@@ -2349,31 +2813,28 @@
         "scope": "any"
       },
       "dependencies": [],
-      "description": "Compares stored milestones and stories with the validated manifest, repairs omissions, and returns links to the records.",
+      "description": "Hourly recovery sweep that observes objectives only when the stored fingerprint is stale.",
       "files": [
         {
-          "from": "packages/system-review-planning/1.0.0/definition.json",
-          "to": ".s_e_e/workflows/definitions/system-review-planning.json"
+          "from": "packages/system-planning-recovery/1.0.0/definition.json",
+          "to": ".s_e_e/workflows/definitions/system-planning-recovery.json"
         }
       ],
-      "id": "wf-system-review-planning",
+      "id": "wf-system-planning-recovery",
       "labels": [
         "story"
       ],
       "license": "LicenseRef-SEE-Proprietary",
-      "name": "Review planning suite",
+      "name": "Recover planning observation",
       "releases": [
         {
-          "date": "2026-10-07",
-          "note": "Review stage reports gaps and repairs them through the journal.",
+          "date": "2026-10-08",
+          "note": "Recovery stage no-ops when every objective fingerprint is already observed.",
           "version": "1.0.0"
         }
       ],
-      "requires": [
-        "mise",
-        "git"
-      ],
-      "slug": "system-review-planning",
+      "requires": [],
+      "slug": "system-planning-recovery",
       "toolIds": [],
       "usageContexts": [
         "cycle"
@@ -2427,70 +2888,39 @@
         "scope": "any"
       },
       "dependencies": [],
-      "description": "Observe objective content fingerprints and open or refresh planning cases without authoring milestones.",
+      "description": "Scores every capability against its bound subjects. Weights, confidence floor, failure threshold, and deprioritize penalty are inputs.",
       "files": [
         {
-          "from": "packages/system-planning-observe/1.0.0/definition.json",
-          "to": ".s_e_e/workflows/definitions/system-planning-observe.json"
+          "from": "packages/system-rank-candidates/1.0.0/definition.json",
+          "to": ".s_e_e/workflows/definitions/system-rank-candidates.json"
         }
       ],
-      "id": "wf-system-planning-observe",
+      "id": "wf-system-rank-candidates",
       "labels": [
-        "story"
+        "system"
       ],
       "license": "LicenseRef-SEE-Proprietary",
-      "name": "Observe planning objectives",
+      "name": "Rank candidate actions",
       "releases": [
         {
-          "date": "2026-10-08",
-          "note": "Observe stage records planning cases on objective fingerprint changes.",
+          "date": "2026-09-01",
+          "note": "Initial catalog release.",
           "version": "1.0.0"
+        },
+        {
+          "date": "2026-09-29",
+          "note": "Command-neutral agent steps use the project default command.",
+          "version": "1.0.1"
         }
       ],
       "requires": [],
-      "slug": "system-planning-observe",
+      "slug": "system-rank-candidates",
       "toolIds": [],
       "usageContexts": [
         "cycle"
       ],
       "verified": true,
-      "version": "1.0.0"
-    },
-    {
-      "author": "garunski",
-      "category": "workflow",
-      "cliScope": {
-        "scope": "any"
-      },
-      "dependencies": [],
-      "description": "Project verified Knowledge coverage for bound planning implementations without writing Knowledge records.",
-      "files": [
-        {
-          "from": "packages/system-check-planning-coverage/1.0.0/definition.json",
-          "to": ".s_e_e/workflows/definitions/system-check-planning-coverage.json"
-        }
-      ],
-      "id": "wf-system-check-planning-coverage",
-      "labels": [
-        "story"
-      ],
-      "license": "LicenseRef-SEE-Proprietary",
-      "name": "Check planning Knowledge coverage",
-      "releases": [
-        {
-          "date": "2026-10-08",
-          "note": "Coverage stage matches ChangeRecord and current ComponentDocument verification for bound stories.",
-          "version": "1.0.0"
-        }
-      ],
-      "requires": [],
-      "slug": "system-check-planning-coverage",
-      "toolIds": [],
-      "usageContexts": [
-        "cycle"
-      ],
-      "verified": true,
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "author": "garunski",
@@ -2535,28 +2965,31 @@
         "scope": "any"
       },
       "dependencies": [],
-      "description": "Hourly recovery sweep that observes objectives only when the stored fingerprint is stale.",
+      "description": "Compares stored milestones and stories with the validated manifest, repairs omissions, and returns links to the records.",
       "files": [
         {
-          "from": "packages/system-planning-recovery/1.0.0/definition.json",
-          "to": ".s_e_e/workflows/definitions/system-planning-recovery.json"
+          "from": "packages/system-review-planning/1.0.0/definition.json",
+          "to": ".s_e_e/workflows/definitions/system-review-planning.json"
         }
       ],
-      "id": "wf-system-planning-recovery",
+      "id": "wf-system-review-planning",
       "labels": [
         "story"
       ],
       "license": "LicenseRef-SEE-Proprietary",
-      "name": "Recover planning observation",
+      "name": "Review planning suite",
       "releases": [
         {
-          "date": "2026-10-08",
-          "note": "Recovery stage no-ops when every objective fingerprint is already observed.",
+          "date": "2026-10-07",
+          "note": "Review stage reports gaps and repairs them through the journal.",
           "version": "1.0.0"
         }
       ],
-      "requires": [],
-      "slug": "system-planning-recovery",
+      "requires": [
+        "mise",
+        "git"
+      ],
+      "slug": "system-review-planning",
       "toolIds": [],
       "usageContexts": [
         "cycle"
@@ -2695,18 +3128,13 @@
       "author": "garunski",
       "category": "workflow",
       "cliScope": {
-        "cliIds": [
-          "cursor"
-        ],
-        "scope": "specific"
+        "scope": "any"
       },
-      "dependencies": [
-        "cmd-cursor-agent"
-      ],
+      "dependencies": [],
       "description": "Inspects a repository, asks focused questions about missing or conflicting guidance, then updates its root AGENTS.md.",
       "files": [
         {
-          "from": "packages/system-update-repository-agents/1.0.2/definition.json",
+          "from": "packages/system-update-repository-agents/1.0.3/definition.json",
           "to": ".s_e_e/workflows/definitions/system-update-repository-agents.json"
         }
       ],
@@ -2731,18 +3159,21 @@
           "date": "2026-11-28",
           "note": "Use registered working folder IDs and target-project bindings.",
           "version": "1.0.2"
+        },
+        {
+          "date": "2026-12-04",
+          "note": "Use the selected agent command for repository inspection and updates.",
+          "version": "1.0.3"
         }
       ],
       "requires": [],
       "slug": "system-update-repository-agents",
-      "toolIds": [
-        "cursor"
-      ],
+      "toolIds": [],
       "usageContexts": [
         "standalone"
       ],
       "verified": true,
-      "version": "1.0.2"
+      "version": "1.0.3"
     },
     {
       "author": "garunski",
@@ -2753,7 +3184,7 @@
       "dependencies": [
         "prompt-system-work-story"
       ],
-      "description": "Fetches every story in a board swimlane (status column), then runs a Cursor CLI agent (auto mode, composer-2.5[fast=false]) executing the /work skill on each story in a loop.",
+      "description": "Use the selected agent command to work every story in a board swimlane.",
       "files": [
         {
           "from": "packages/system-work-swimlane-stories/1.0.3/definition.json",
@@ -2806,7 +3237,25 @@
   "schema": "see.library/v2",
   "stacks": [
     {
-      "description": "Turn a knowledge doc into stories, with a Cursor or Claude Code command.",
+      "description": "S.E.E. task skills and MCP authoring prompts for stories, milestones, objectives, Knowledge, Research, and workflows.",
+      "id": "see-standard",
+      "name": "Complete S.E.E. starter",
+      "sharedPackageIds": [
+        "skill-work",
+        "skill-stories",
+        "skill-doc",
+        "skill-workflow",
+        "prompt-mcp-story-authoring",
+        "prompt-mcp-milestone-authoring",
+        "prompt-mcp-objective-authoring",
+        "prompt-mcp-knowledge-authoring",
+        "prompt-mcp-research-authoring",
+        "prompt-mcp-workflow-authoring"
+      ],
+      "variants": []
+    },
+    {
+      "description": "Turn a Knowledge doc into stories with the agent command you choose.",
       "id": "stack-author-stories-from-doc",
       "name": "Author stories from doc",
       "sharedPackageIds": [
@@ -2832,7 +3281,7 @@
       ]
     },
     {
-      "description": "Author one story from a description, with a Cursor or Claude Code command.",
+      "description": "Author a story from a description with the agent command you choose.",
       "id": "stack-author-story",
       "name": "Author story",
       "sharedPackageIds": [
@@ -2857,7 +3306,7 @@
       ]
     },
     {
-      "description": "Author a workflow definition, with a Cursor or Claude Code command.",
+      "description": "Author a workflow definition with the agent command you choose.",
       "id": "stack-author-workflow",
       "name": "Author workflow",
       "sharedPackageIds": [
@@ -2881,7 +3330,7 @@
       ]
     },
     {
-      "description": "Implement one story or a bulk set, with a Cursor or Claude Code command.",
+      "description": "Implement one story or a bulk set with the agent command you choose.",
       "id": "stack-implement-story",
       "name": "Implement story",
       "sharedPackageIds": [
@@ -2929,7 +3378,7 @@
       ]
     },
     {
-      "description": "Work every story in a swimlane, with a Cursor or Claude Code command.",
+      "description": "Work every story in a swimlane with the agent command you choose.",
       "id": "stack-work-swimlane",
       "name": "Work swimlane stories",
       "sharedPackageIds": [
@@ -2960,10 +3409,15 @@
       "name": "Claude Code"
     },
     {
+      "description": "OpenAI Codex CLI.",
+      "id": "codex",
+      "name": "Codex"
+    },
+    {
       "description": "Cursor agent CLI.",
       "id": "cursor",
       "name": "Cursor"
     }
   ],
-  "updated": "2026-12-03T12:07:39.762Z"
+  "updated": "2026-12-04T22:23:41.060Z"
 }

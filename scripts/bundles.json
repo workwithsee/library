@@ -2,9 +2,8 @@
   {
     "slug": "author-stories-from-doc",
     "name": "Author stories from doc",
-    "description": "Packages linked by template references: workflows, prompts, skills, commands.",
+    "description": "Packages linked by template references: workflows, prompts, skills.",
     "members": [
-      "cmd-cursor-agent",
       "prompt-system-stories-from-doc-authoring",
       "skill-doc",
       "skill-stories",
@@ -19,9 +18,8 @@
   {
     "slug": "author-story",
     "name": "Author story from description",
-    "description": "Packages linked by template references: workflows, prompts, skills, commands.",
+    "description": "Packages linked by template references: workflows, prompts, skills.",
     "members": [
-      "cmd-cursor-agent",
       "prompt-system-story-authoring",
       "skill-stories",
       "skill-work",
@@ -34,9 +32,8 @@
   {
     "slug": "author-workflow",
     "name": "Author workflow",
-    "description": "Packages linked by template references: workflows, prompts, commands.",
+    "description": "Packages linked by template references: workflows and prompts.",
     "members": [
-      "cmd-cursor-agent",
       "prompt-system-workflow-authoring",
       "wf-system-author-workflow"
     ],
@@ -45,9 +42,8 @@
   {
     "slug": "implement-story",
     "name": "Implement Story workflows",
-    "description": "Packages linked by template references: workflows, prompts, skills, commands.",
+    "description": "Packages linked by template references: workflows, prompts, skills.",
     "members": [
-      "cmd-cursor-agent",
       "prompt-system-implement-story",
       "skill-work",
       "wf-system-implement-stories-bulk",
@@ -61,9 +57,8 @@
   {
     "slug": "work-swimlane-stories",
     "name": "Work swimlane stories",
-    "description": "Packages linked by template references: workflows, prompts, skills, commands.",
+    "description": "Packages linked by template references: workflows, prompts, skills.",
     "members": [
-      "cmd-cursor-agent",
       "prompt-system-work-story",
       "skill-work",
       "wf-system-work-swimlane-stories"

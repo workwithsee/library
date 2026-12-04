@@ -6,6 +6,11 @@
       "description": "Anthropic Claude Code agent CLI."
     },
     {
+      "id": "codex",
+      "name": "Codex",
+      "description": "OpenAI Codex CLI."
+    },
+    {
       "id": "cursor",
       "name": "Cursor",
       "description": "Cursor agent CLI."
@@ -14,9 +19,21 @@
   "featuredStackId": "stack-implement-story",
   "stacks": [
     {
+      "id": "see-standard",
+      "name": "Complete S.E.E. starter",
+      "description": "S.E.E. task skills and MCP authoring prompts for stories, milestones, objectives, Knowledge, Research, and workflows.",
+      "sharedPackageIds": [
+        "skill-work", "skill-stories", "skill-doc", "skill-workflow",
+        "prompt-mcp-story-authoring", "prompt-mcp-milestone-authoring",
+        "prompt-mcp-objective-authoring", "prompt-mcp-knowledge-authoring",
+        "prompt-mcp-research-authoring", "prompt-mcp-workflow-authoring"
+      ],
+      "variants": []
+    },
+    {
       "id": "stack-author-stories-from-doc",
       "name": "Author stories from doc",
-      "description": "Turn a knowledge doc into stories, with a Cursor or Claude Code command.",
+      "description": "Turn a Knowledge doc into stories with the agent command you choose.",
       "sharedPackageIds": [
         "wf-system-author-stories-from-doc",
         "prompt-system-stories-from-doc-authoring",
@@ -38,7 +55,7 @@
     {
       "id": "stack-author-story",
       "name": "Author story",
-      "description": "Author one story from a description, with a Cursor or Claude Code command.",
+      "description": "Author a story from a description with the agent command you choose.",
       "sharedPackageIds": [
         "wf-system-author-story",
         "prompt-system-story-authoring",
@@ -59,7 +76,7 @@
     {
       "id": "stack-author-workflow",
       "name": "Author workflow",
-      "description": "Author a workflow definition, with a Cursor or Claude Code command.",
+      "description": "Author a workflow definition with the agent command you choose.",
       "sharedPackageIds": [
         "wf-system-author-workflow",
         "prompt-system-workflow-authoring",
@@ -79,7 +96,7 @@
     {
       "id": "stack-implement-story",
       "name": "Implement story",
-      "description": "Implement one story or a bulk set, with a Cursor or Claude Code command.",
+      "description": "Implement one story or a bulk set with the agent command you choose.",
       "sharedPackageIds": [
         "wf-system-implement-story",
         "wf-system-implement-stories-bulk",
@@ -119,7 +136,7 @@
     {
       "id": "stack-work-swimlane",
       "name": "Work swimlane stories",
-      "description": "Work every story in a swimlane, with a Cursor or Claude Code command.",
+      "description": "Work every story in a swimlane with the agent command you choose.",
       "sharedPackageIds": [
         "wf-system-work-swimlane-stories",
         "prompt-system-work-story",

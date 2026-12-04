@@ -7,11 +7,7 @@
   "labels": [
     "prompt"
   ],
-  "dependencies": [
-    "prompt-system-mcp-contract",
-    "prompt-system-mcp-cursor-delivery",
-    "prompt-system-mcp-cursor-caveats"
-  ],
+  "dependencies": [],
   "toolIds": [],
   "releases": [
     {
@@ -28,6 +24,11 @@
       "version": "1.0.2",
       "date": "2026-11-11",
       "note": "Search all Knowledge Drafts with no archive filter."
+    },
+    {
+      "version": "1.0.3",
+      "date": "2026-12-04",
+      "note": "Use agent-neutral chat instructions without nested tool-specific prompts."
     }
   ],
   "usageContexts": [

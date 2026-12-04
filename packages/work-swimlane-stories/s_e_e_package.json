@@ -3,7 +3,7 @@
   "slug": "work-swimlane-stories",
   "category": "bundle",
   "name": "Work swimlane stories",
-  "description": "Packages linked by template references: workflows, prompts, skills, commands.",
+  "description": "Packages linked by template references: workflows, prompts, and skills.",
   "labels": [
     "bulk",
     "story",

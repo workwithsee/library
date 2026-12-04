@@ -1,0 +1,30 @@
+{
+  "id": "cmd-codex",
+  "slug": "codex",
+  "category": "command",
+  "name": "Codex",
+  "labels": [
+    "command"
+  ],
+  "dependencies": [],
+  "toolIds": [
+    "codex"
+  ],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "specific",
+    "cliIds": [
+      "codex"
+    ]
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-04",
+      "note": "Add a portable Codex command with JSON event output and stdin prompt delivery."
+    }
+  ],
+  "description": "Run Codex in the working folder. Requires codex on the S.E.E. server's PATH."
+}

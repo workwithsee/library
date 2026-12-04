@@ -34,6 +34,11 @@
       "version": "1.0.3",
       "date": "2026-12-02",
       "note": "Use canonical Working folder and Project storage command contracts."
+    },
+    {
+      "version": "1.0.4",
+      "date": "2026-12-04",
+      "note": "Run system audits with the agent command selected at launch or configured for the project."
     }
   ],
   "usageContexts": [

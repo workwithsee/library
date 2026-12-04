@@ -1,0 +1,26 @@
+{
+  "id": "prompt-mcp-milestone-authoring",
+  "slug": "mcp-milestone-authoring",
+  "category": "prompt",
+  "name": "Author a milestone via MCP",
+  "description": "Author milestone records through the project’s S.E.E. MCP tools.",
+  "labels": [
+    "prompt",
+    "authoring"
+  ],
+  "dependencies": [],
+  "toolIds": [],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-04",
+      "note": "Move the MCP authoring prompt from the application into the Library."
+    }
+  ]
+}

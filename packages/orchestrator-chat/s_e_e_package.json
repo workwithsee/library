@@ -1,0 +1,26 @@
+{
+  "id": "bundle-orchestrator-chat",
+  "slug": "orchestrator-chat",
+  "category": "bundle",
+  "name": "Orchestrator Chat",
+  "description": "Install the chat and learning prompts for experimental Orchestrator chat.",
+  "labels": [
+    "prompt",
+    "orchestrator"
+  ],
+  "toolIds": [],
+  "dependencies": [],
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-04",
+      "note": "Initial catalog release."
+    }
+  ],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  }
+}

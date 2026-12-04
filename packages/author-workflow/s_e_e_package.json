@@ -3,7 +3,7 @@
   "slug": "author-workflow",
   "category": "bundle",
   "name": "Author workflow",
-  "description": "Packages linked by template references: workflows, prompts, commands.",
+  "description": "Packages linked by template references: workflows and prompts.",
   "labels": [
     "bundle"
   ],

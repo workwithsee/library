@@ -3,7 +3,7 @@
   "slug": "author-story",
   "category": "bundle",
   "name": "Author story from description",
-  "description": "Packages linked by template references: workflows, prompts, skills, commands.",
+  "description": "Packages linked by template references: workflows, prompts, and skills.",
   "labels": [
     "story"
   ],

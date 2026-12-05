@@ -3365,7 +3365,7 @@
       ]
     },
     {
-      "description": "S.E.E. MCP contract plus the delivery notes for one agent CLI.",
+      "description": "Use the S.E.E. MCP contract in agent prompts.",
       "id": "stack-mcp",
       "name": "MCP delivery",
       "sharedPackageIds": [

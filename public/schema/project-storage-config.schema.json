@@ -33,6 +33,10 @@
             "global_chat": {
               "type": "boolean",
               "default": false
+            },
+            "library_publishing": {
+              "type": "boolean",
+              "default": false
             }
           }
         },

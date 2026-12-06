@@ -10,6 +10,11 @@
       "type": "object",
       "additionalProperties": true,
       "properties": {
+        "shared_numeric_ids": {
+          "type": "boolean",
+          "default": false,
+          "description": "Reserve numeric Planning and Knowledge IDs, including Research, changes, impacts, and audits, from the serving S.E.E. instance's durable machine ledger before publishing. Shared clients must use the same authority. False or omitted retains standalone local allocation. Reservation failure returns HTTP 503 with SHARED_ID_RESERVATION_UNAVAILABLE and publishes no record."
+        },
         "experimental_features": {
           "type": "object",
           "additionalProperties": false,

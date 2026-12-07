@@ -11,7 +11,7 @@ Read [project storage AGENTS.md](../project/AGENTS.md) for shared rules, includi
 
 S.E.E. maintains this section and rewrites it when S.E.E. starts or the project changes. Keep repository rules outside it.
 
-This repository belongs to the S.E.E. project `s-e-e` (project id `s-e-e`). Its stories, milestones, knowledge docs, decisions, and workflows live in the S.E.E. store.
+This repository belongs to the S.E.E. project `S-E-E` (project id `s-e-e`). Its stories, milestones, knowledge docs, decisions, and workflows live in the S.E.E. store.
 
 - Use the `see` MCP server configured for this repository. Pass `project` `s-e-e` on every tool call.
 - Read and change S.E.E. records only through `see` tools: `item_fetch` and `item_call`, or named tools such as `story_get`, `story_update`, `story_check_criterion`, `story_set_status`, and `knowledge_doc_get`. Never edit files under `../project/.s_e_e/` directly.

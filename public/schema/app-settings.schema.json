@@ -38,7 +38,9 @@
       "type": "string"
     },
     "cors_origins": {
-      "type": "string"
+      "type": "string",
+      "default": "",
+      "description": "Comma or newline separated exact HTTP or HTTPS website origins. Empty permits local same-origin access only and grants no website access. Runtime validation rejects wildcards, null/opaque origins, credentials, paths (including trailing slash), query, fragment and malformed ports. Host case and default ports are normalized; duplicate origins are ignored. IPv6 requires brackets. Explicit remote HTTP is supported; use HTTPS in production. Invalid legacy entries remain repairable but are excluded from effective policy. Invalid saves are rejected before persistence or live publication. MCP browser origins are independent."
     },
     "mcp_allowed_browser_origins": {
       "type": "string"
@@ -57,7 +59,14 @@
       ],
       "minimum": 0
     },
-    "experimental_authentication": { "type": "boolean", "default": false, "examples": [false, true] },
+    "experimental_authentication": {
+      "type": "boolean",
+      "default": false,
+      "examples": [
+        false,
+        true
+      ]
+    },
     "auth_enabled": {
       "type": "boolean"
     },
@@ -125,6 +134,43 @@
     },
     "llm_content_capture_enabled": {
       "type": "boolean"
+    },
+    "website_clients": {
+      "type": "array",
+      "default": [],
+      "description": "OS-user-local public website client trust registrations, independent of API origin access and experimental authentication visibility. Manage through local /api/settings/website-clients routes or settings PUT. IDs are stable and unique; no client secrets. Runtime validation requires an origin approved in cors_origins and exact same-origin redirect URIs without credentials or fragments. HTTPS is required except explicitly enabled loopback HTTP development. Changes and deletion invalidate associated authorization codes and sessions; consumers must bind to the current registration and revoke on change.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "client_id",
+          "origin",
+          "redirect_uris"
+        ],
+        "properties": {
+          "client_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "origin": {
+            "type": "string"
+          },
+          "redirect_uris": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          },
+          "loopback_development": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      }
     }
   }
 }

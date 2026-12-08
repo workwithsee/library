@@ -37,8 +37,7 @@ existing command, move any `model` or `cursor_model` overrides to that field.
 
 Use the pinned Rust and Nextest tools from the sibling `../app` checkout.
 Library commands reuse its shared test profile build and pass this repository as
-the content root. For routine checks across repositories, use the
-[workspace verifier](../project/docs/verification.md).
+the content root.
 
 ```sh
 mise run validate          # Read-only catalog and payload validation

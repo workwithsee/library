@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://workwithsee.github.io/library/schema/website-auth.schema.json",
+  "title": "S.E.E. website authentication contracts",
+  "description": "Select a named $defs schema for each wire shape. Authorization request, decision, token request and registration reject unknown fields. Nullable context fields are serialized as null. Tokens are opaque Bearer credentials; never put them in URLs. Semantic origin, callback, state and PKCE validation is performed by S.E.E.",
+  "$defs": {
+    "WebsiteAuthorizationRequest": {
+      "type": "object", "additionalProperties": false,
+      "required": ["client_id", "redirect_uri", "state", "code_challenge", "code_challenge_method"],
+      "properties": {"client_id":{"type":"string"},"redirect_uri":{"type":"string"},"state":{"type":"string"},"code_challenge":{"type":"string"},"code_challenge_method":{"type":"string"}}
+    },
+    "WebsiteAuthorizationContext": {
+      "type":"object", "required":["website_origin","auth_required"],
+      "properties":{"website_origin":{"type":"string"},"auth_required":{"type":"boolean"},"csrf_token":{"type":["string","null"]},"redirect_uri":{"type":["string","null"]}}
+    },
+    "WebsiteAuthorizationDecision": {
+      "type":"object", "additionalProperties":false, "required":["csrf_token","consent"],
+      "properties":{"csrf_token":{"type":"string"},"consent":{"type":"boolean"}}
+    },
+    "WebsiteAuthorizationCallback": {
+      "type":"object", "required":["redirect_uri"], "properties":{"redirect_uri":{"type":"string"}}
+    },
+    "WebsiteTokenRequest": {
+      "type":"object", "additionalProperties":false, "required":["client_id","redirect_uri","code","code_verifier"],
+      "properties":{"client_id":{"type":"string"},"redirect_uri":{"type":"string"},"code":{"type":"string"},"code_verifier":{"type":"string"}}
+    },
+    "WebsiteTokenResponse": {
+      "type":"object", "required":["access_token","token_type"],
+      "properties":{"access_token":{"type":"string"},"token_type":{"type":"string"}}
+    },
+    "WebsiteSessionSummary": {
+      "type":"object", "required":["id","user_id","client_id","origin","expires_at"],
+      "properties":{"id":{"type":"string"},"user_id":{"type":"string"},"client_id":{"type":"string"},"origin":{"type":"string"},"expires_at":{"type":"string","format":"date-time"}}
+    }
+  }
+}

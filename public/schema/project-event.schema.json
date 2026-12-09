@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://workwithsee.github.io/library/schema/project-event.schema.json",
+  "title": "S.E.E. project event",
+  "description": "GET /api/projects/{project_id}/events emits project SSE frames. SSE id equals cursor. Resume with Last-Event-ID or after. Missing, invalid or unavailable cursors reset the project snapshot. This feed has its own bounded replay history, independent of application events. Filesystem paths are relative to project storage and store_keys identify reads to invalidate. Story version is an index version, not a cursor.",
+  "examples": [
+    { "project_id": "alpha", "cursor": "00000000-0000-0000-0000-000000000002:0", "kind": "reset" },
+    { "project_id": "alpha", "cursor": "00000000-0000-0000-0000-000000000002:1", "kind": "filesystem", "event": { "path": "config.json", "kind": "modify", "store_keys": ["health:project:alpha"] } },
+    { "project_id": "alpha", "cursor": "00000000-0000-0000-0000-000000000002:2", "kind": "execution_saved", "execution_id": "run-1" },
+    { "project_id": "alpha", "cursor": "00000000-0000-0000-0000-000000000002:3", "kind": "stories", "version": 7, "upsert_summaries": [], "remove_ids": ["story-2"], "config_changed": false }
+  ],
+  "type": "object",
+  "required": ["project_id", "cursor", "kind"],
+  "properties": {
+    "project_id": { "type": "string", "minLength": 1 },
+    "cursor": { "type": "string", "pattern": "^[0-9a-fA-F-]{36}:[0-9]+$" },
+    "kind": { "enum": ["reset", "filesystem", "execution_saved", "stories"] },
+    "event": {
+      "type": "object",
+      "required": ["path", "kind"],
+      "properties": {
+        "path": { "type": "string" },
+        "kind": { "enum": ["modify", "create", "remove", "rename"] },
+        "store_keys": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "execution_id": { "type": "string" },
+    "version": { "type": "integer", "minimum": 0 },
+    "upsert_summaries": { "type": "array", "items": { "type": "object", "description": "Current serialized StorySummary projection." } },
+    "remove_ids": { "type": "array", "items": { "type": "string" } },
+    "config_changed": { "type": "boolean" }
+  },
+  "oneOf": [
+    { "properties": { "kind": { "const": "reset" } }, "not": { "anyOf": [{ "required": ["event"] }, { "required": ["execution_id"] }, { "required": ["version"] }, { "required": ["upsert_summaries"] }, { "required": ["remove_ids"] }, { "required": ["config_changed"] }] } },
+    { "properties": { "kind": { "const": "filesystem" } }, "required": ["event"], "not": { "anyOf": [{ "required": ["execution_id"] }, { "required": ["version"] }, { "required": ["upsert_summaries"] }, { "required": ["remove_ids"] }, { "required": ["config_changed"] }] } },
+    { "properties": { "kind": { "const": "execution_saved" } }, "required": ["execution_id"], "not": { "anyOf": [{ "required": ["event"] }, { "required": ["version"] }, { "required": ["upsert_summaries"] }, { "required": ["remove_ids"] }, { "required": ["config_changed"] }] } },
+    { "properties": { "kind": { "const": "stories" } }, "required": ["version", "upsert_summaries", "remove_ids", "config_changed"], "not": { "anyOf": [{ "required": ["event"] }, { "required": ["execution_id"] }] } }
+  ],
+  "additionalProperties": false
+}

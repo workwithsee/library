@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://workwithsee.github.io/library/schema/application-event.schema.json",
+  "title": "S.E.E. application invalidation event",
+  "description": "GET /api/application/events emits application SSE frames with matching id and cursor. Local-management origins are required. When authentication is enabled, a valid application session is also required. A missing, expired, foreign or unavailable cursor yields reset; consumers refetch authoritative application snapshots. Events contain invalidations, never credentials or filesystem paths.",
+  "examples": [
+    { "cursor": "00000000-0000-0000-0000-000000000001:0", "kind": "reset" },
+    { "cursor": "00000000-0000-0000-0000-000000000001:1", "kind": "registry" },
+    { "cursor": "00000000-0000-0000-0000-000000000001:2", "kind": "commands", "project_id": null },
+    { "cursor": "00000000-0000-0000-0000-000000000001:3", "kind": "commands", "project_id": "alpha" },
+    { "cursor": "00000000-0000-0000-0000-000000000001:4", "kind": "machine_installed" }
+  ],
+  "type": "object",
+  "required": ["cursor", "kind"],
+  "properties": {
+    "cursor": { "type": "string", "pattern": "^[0-9a-fA-F-]{36}:[0-9]+$" },
+    "kind": { "enum": ["reset", "registry", "commands", "machine_installed"] },
+    "project_id": { "type": ["string", "null"], "description": "Registered project owning the changed command catalog; null means machine commands.", "pattern": "^[a-z0-9][a-z0-9-]*$" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "kind": { "const": "commands" } } },
+      "then": { "required": ["project_id"] },
+      "else": { "not": { "required": ["project_id"] } }
+    }
+  ],
+  "additionalProperties": false
+}

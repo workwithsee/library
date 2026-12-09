@@ -40,7 +40,7 @@
     "cors_origins": {
       "type": "string",
       "default": "",
-      "description": "Comma or newline separated exact HTTP or HTTPS website origins. Empty permits local same-origin access only and grants no website access. Runtime validation rejects wildcards, null/opaque origins, credentials, paths (including trailing slash), query, fragment and malformed ports. Host case and default ports are normalized; duplicate origins are ignored. IPv6 requires brackets. Explicit remote HTTP is supported; use HTTPS in production. Invalid legacy entries remain repairable but are excluded from effective policy. Invalid saves are rejected before persistence or live publication. MCP browser origins are independent."
+      "description": "Comma or newline separated exact HTTP or HTTPS website origins. Empty permits local same-origin access only and grants no website access. Runtime validation rejects wildcards, null/opaque origins, credentials, paths (including trailing slash), query, fragment and malformed ports. Host case and default ports are normalized; duplicate origins are ignored. IPv6 requires brackets. Explicit remote HTTP is supported; use HTTPS in production. Invalid entries are rejected on load and before saving. MCP browser origins are independent."
     },
     "mcp_allowed_browser_origins": {
       "type": "string"
@@ -131,9 +131,6 @@
       "additionalProperties": {
         "type": "string"
       }
-    },
-    "llm_content_capture_enabled": {
-      "type": "boolean"
     },
     "website_clients": {
       "type": "array",

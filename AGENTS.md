@@ -9,7 +9,7 @@ Read [project storage AGENTS.md](../project/AGENTS.md) for shared rules, includi
 <!-- s-e-e:begin -->
 ## S.E.E. project
 
-Use the `see` MCP server for `S-E-E` with `project: "s-e-e"` on every tool call. Prefer named tools. Access records only through MCP and report a blocker if it is unavailable. Never edit `../project/.s_e_e/` directly.
+Use the `see` MCP server for `s-e-e` with `project: "s-e-e"` on every tool call. Prefer named tools. Access records only through MCP and report a blocker if it is unavailable. Never edit `../project/.s_e_e/` directly.
 For writes that require a `conflict_token`, use the latest token and re-read on conflict before retrying. Read back saved changes. Keep repository rules outside this generated section.
 
 - **Stories.** Plan one testable change per story and record evidence for each acceptance criterion before marking it complete using a status from `see:/projects/s-e-e/stories/config`.

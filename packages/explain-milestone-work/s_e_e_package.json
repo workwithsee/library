@@ -1,0 +1,27 @@
+{
+  "id": "prompt-explain-milestone-work",
+  "slug": "explain-milestone-work",
+  "category": "prompt",
+  "name": "Explain what remains in this milestone",
+  "description": "List the outstanding milestone criteria and the evidence needed to satisfy each one.",
+  "labels": [
+    "work"
+  ],
+  "dependencies": [
+    "skill-milestone-evidence"
+  ],
+  "toolIds": [],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-12",
+      "note": "Initial release."
+    }
+  ]
+}

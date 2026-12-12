@@ -1,0 +1,78 @@
+{
+  "id": "prepare-project-briefing",
+  "name": "Prepare a project briefing",
+  "description": "Report milestone progress, blockers or a handoff for a specified scope and time window.",
+  "content": {
+    "id": "prepare-project-briefing",
+    "name": "Prepare a project briefing",
+    "working_folder": {
+      "kind": "required"
+    },
+    "runtime_inputs": [
+      {
+        "key": "scope",
+        "label": "Selected project records, folder IDs or other boundaries",
+        "input_type": "string",
+        "required": true
+      },
+      {
+        "key": "from",
+        "label": "Inclusive start timestamp with time zone",
+        "input_type": "string",
+        "required": true
+      },
+      {
+        "key": "to",
+        "label": "Exclusive cutoff timestamp with time zone",
+        "input_type": "string",
+        "required": true
+      },
+      {
+        "key": "format",
+        "label": "Briefing type (milestone update, blockers or handoff)",
+        "input_type": "string",
+        "required": true
+      }
+    ],
+    "tasks": [
+      {
+        "id": "activity",
+        "name": "Read the first page of retained project activity",
+        "function": {
+          "name": "s_e_e_action",
+          "input": {
+            "tool": "project_activity_list",
+            "arguments": {
+              "from": "{{runtime.from}}",
+              "to": "{{runtime.to}}"
+            }
+          }
+        },
+        "capture_output": true,
+        "next_tasks": [
+          {
+            "id": "report",
+            "name": "Prepare a project briefing",
+            "function": {
+              "name": "command",
+              "input": {
+                "config": {},
+                "prompt": "Use project {{project.id}} and working folder {{project.working_folder_path}}. Use the installed project-briefing skill. Resolve it with folder_skill_get for the selected folder, or read .agents/skills/project-briefing/SKILL.md in its installation folder. Follow Prepare a briefing.\nSelected project records, folder IDs or other boundaries: {{runtime.scope}}\nInclusive start timestamp with time zone: {{runtime.from}}\nExclusive cutoff timestamp with time zone: {{runtime.to}}\nBriefing type (milestone update, blockers or handoff): {{runtime.format}}\nRead the first page of retained project activity: {{task.activity.output}}"
+              }
+            },
+            "capture_output": true,
+            "next_tasks": []
+          }
+        ]
+      }
+    ]
+  },
+  "version": 1,
+  "is_edited": false,
+  "subject_kinds": [],
+  "labels": [
+    "reporting"
+  ],
+  "created_at": "2026-12-12T00:00:00Z",
+  "updated_at": "2026-12-12T00:00:00Z"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "wf-test-agent-connection",
+  "slug": "test-agent-connection",
+  "category": "workflow",
+  "name": "Test agent connection",
+  "description": "Launch the selected agent and verify that it can read this project and folder through MCP.",
+  "labels": [
+    "setup"
+  ],
+  "dependencies": [
+    "prompt-verify-project-access"
+  ],
+  "toolIds": [],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-12",
+      "note": "Initial release."
+    }
+  ]
+}

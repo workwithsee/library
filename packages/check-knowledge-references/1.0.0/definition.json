@@ -1,0 +1,57 @@
+{
+  "id": "check-knowledge-references",
+  "name": "Check knowledge references",
+  "description": "Find missing record targets and review selected Research citations in context.",
+  "content": {
+    "id": "check-knowledge-references",
+    "name": "Check knowledge references",
+    "working_folder": {
+      "kind": "required"
+    },
+    "runtime_inputs": [
+      {
+        "key": "record_scope",
+        "label": "Record IDs or knowledge areas to check",
+        "input_type": "string",
+        "required": true
+      }
+    ],
+    "tasks": [
+      {
+        "id": "links",
+        "name": "Read broken project record links",
+        "function": {
+          "name": "s_e_e_action",
+          "input": {
+            "tool": "links_list_dangling",
+            "arguments": {}
+          }
+        },
+        "capture_output": true,
+        "next_tasks": [
+          {
+            "id": "report",
+            "name": "Check knowledge references",
+            "function": {
+              "name": "command",
+              "input": {
+                "config": {},
+                "prompt": "Use project {{project.id}} and working folder {{project.working_folder_path}}. Use the installed knowledge-maintenance skill. Resolve it with folder_skill_get for the selected folder, or read .agents/skills/knowledge-maintenance/SKILL.md in its installation folder. Follow Check references.\nRecord IDs or knowledge areas to check: {{runtime.record_scope}}\nRead broken project record links: {{task.links.output}}"
+              }
+            },
+            "capture_output": true,
+            "next_tasks": []
+          }
+        ]
+      }
+    ]
+  },
+  "version": 1,
+  "is_edited": false,
+  "subject_kinds": [],
+  "labels": [
+    "knowledge"
+  ],
+  "created_at": "2026-12-12T00:00:00Z",
+  "updated_at": "2026-12-12T00:00:00Z"
+}

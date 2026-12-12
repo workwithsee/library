@@ -1,0 +1,19 @@
+{
+  "id": "review-agent-setup",
+  "name": "Review my agent setup",
+  "version": 1,
+  "mcp_name": "review-agent-setup",
+  "mcp_arguments": [
+    {
+      "name": "folder_id",
+      "description": "Registered folder UUID",
+      "required": true
+    },
+    {
+      "name": "command_id",
+      "description": "Agent command ID or project default",
+      "required": false
+    }
+  ],
+  "content": "Use project {{project.id}}. Use the installed agent-readiness skill. Resolve it with folder_skill_get for the selected folder, or read .agents/skills/agent-readiness/SKILL.md in its installation folder. Follow Inspect the configuration. Return the result for the supplied selection.\n\nRegistered folder UUID\n{{arguments.folder_id}}\n\nAgent command ID or project default\n{{arguments.command_id}}"
+}

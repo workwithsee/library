@@ -1,0 +1,27 @@
+{
+  "id": "wf-repair-selected-failure",
+  "slug": "repair-selected-failure",
+  "category": "workflow",
+  "name": "Repair a selected failure",
+  "description": "Reproduce one selected failure, attempt one repair and verify the original project check.",
+  "labels": [
+    "quality"
+  ],
+  "dependencies": [
+    "skill-quality-triage"
+  ],
+  "toolIds": [],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-12",
+      "note": "Initial release."
+    }
+  ]
+}

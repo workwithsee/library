@@ -1,0 +1,27 @@
+{
+  "id": "prompt-review-milestone-plan",
+  "slug": "review-milestone-plan",
+  "category": "prompt",
+  "name": "Review this milestone plan",
+  "description": "Identify missing prerequisites, ownership conflicts and untestable milestone work.",
+  "labels": [
+    "planning"
+  ],
+  "dependencies": [
+    "skill-plan-review"
+  ],
+  "toolIds": [],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-12",
+      "note": "Initial release."
+    }
+  ]
+}

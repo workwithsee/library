@@ -1,0 +1,27 @@
+{
+  "id": "prompt-explain-failed-check",
+  "slug": "explain-failed-check",
+  "category": "prompt",
+  "name": "Explain this failed check",
+  "description": "Group failures by cause using a recorded quality execution and its task activity.",
+  "labels": [
+    "quality"
+  ],
+  "dependencies": [
+    "skill-quality-triage"
+  ],
+  "toolIds": [],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-12",
+      "note": "Initial release."
+    }
+  ]
+}

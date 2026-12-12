@@ -1,0 +1,14 @@
+{
+  "id": "explain-failed-check",
+  "name": "Explain this failed check",
+  "version": 1,
+  "mcp_name": "explain-failed-check",
+  "mcp_arguments": [
+    {
+      "name": "execution_id",
+      "description": "Workflow execution ID",
+      "required": true
+    }
+  ],
+  "content": "Use project {{project.id}}. Use the installed quality-triage skill. Resolve it with folder_skill_get for the selected folder, or read .agents/skills/quality-triage/SKILL.md in its installation folder. Follow Diagnose a stored run. Return the result for the supplied selection.\n\nWorkflow execution ID\n{{arguments.execution_id}}"
+}

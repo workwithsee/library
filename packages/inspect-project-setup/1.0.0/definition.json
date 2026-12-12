@@ -1,0 +1,66 @@
+{
+  "id": "inspect-project-setup",
+  "name": "Inspect project setup",
+  "description": "Inspect a folder's agent context and audit the selected command without launching an agent.",
+  "content": {
+    "id": "inspect-project-setup",
+    "name": "Inspect project setup",
+    "runtime_inputs": [
+      {
+        "key": "folder_id",
+        "label": "Registered folder UUID",
+        "input_type": "string",
+        "required": true
+      },
+      {
+        "key": "command_id",
+        "label": "Agent command ID or project default",
+        "input_type": "string",
+          "required": false,
+          "default": ""
+      }
+    ],
+    "tasks": [
+      {
+        "id": "folder",
+        "name": "Read folder instructions and skill sources",
+        "function": {
+          "name": "s_e_e_action",
+          "input": {
+            "tool": "folder_agent_context_get",
+            "arguments": {
+              "folder_id": "{{runtime.folder_id}}"
+            }
+          }
+        },
+        "capture_output": true,
+        "next_tasks": [
+          {
+            "id": "command",
+            "name": "Resolve and audit the selected command",
+            "function": {
+              "name": "s_e_e_action",
+              "input": {
+                "tool": "command_readiness_get",
+                "arguments": {
+                  "folder_id": "{{runtime.folder_id}}",
+                  "command_id": "{{runtime.command_id}}"
+                }
+              }
+            },
+            "capture_output": true,
+            "next_tasks": []
+          }
+        ]
+      }
+    ]
+  },
+  "version": 1,
+  "is_edited": false,
+  "subject_kinds": [],
+  "labels": [
+    "setup"
+  ],
+  "created_at": "2026-12-12T00:00:00Z",
+  "updated_at": "2026-12-12T00:00:00Z"
+}

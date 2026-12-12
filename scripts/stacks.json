@@ -43,6 +43,178 @@
         "cmd-cursor-agent"
       ],
       "variants": []
+    },
+    {
+      "id": "project-agent-setup",
+      "name": "Project & Agent Setup",
+      "description": "Inspect an agent configuration or test a live connection to a project.",
+      "sharedPackageIds": [
+        "wf-inspect-project-setup",
+        "wf-test-agent-connection",
+        "prompt-verify-project-access",
+        "skill-agent-readiness",
+        "prompt-review-agent-setup",
+        "cmd-codex",
+        "cmd-claude-code",
+        "cmd-cursor-agent"
+      ],
+      "variants": []
+    },
+    {
+      "id": "research-decisions",
+      "name": "Research & Decisions",
+      "description": "Frame research, evaluate evidence and turn selected findings into a decision.",
+      "sharedPackageIds": [
+        "prompt-mcp-research-authoring",
+        "skill-research",
+        "prompt-mcp-decision-authoring",
+        "skill-knowledge",
+        "prompt-frame-research-question",
+        "skill-evidence-review",
+        "prompt-compare-alternatives",
+        "wf-review-research-evidence",
+        "wf-prepare-decision"
+      ],
+      "variants": []
+    },
+    {
+      "id": "story-milestone-planning",
+      "name": "Story & Milestone Planning",
+      "description": "Create plans, review existing stories and apply selected repairs.",
+      "sharedPackageIds": [
+        "prompt-mcp-story-authoring",
+        "skill-planning",
+        "prompt-mcp-milestone-authoring",
+        "prompt-break-into-stories",
+        "skill-plan-review",
+        "prompt-review-milestone-plan",
+        "wf-plan-from-document",
+        "wf-review-saved-plan",
+        "wf-apply-planning-repairs"
+      ],
+      "variants": []
+    },
+    {
+      "id": "story-milestone-execution",
+      "name": "Story & Milestone Execution",
+      "description": "Run assigned work and assess the evidence remaining at milestone level.",
+      "sharedPackageIds": [
+        "wf-work-a-story",
+        "prompt-work-assigned-story",
+        "skill-work",
+        "wf-work-milestone-stories",
+        "wf-review-milestone-completion",
+        "skill-milestone-evidence",
+        "wf-run-project-check",
+        "cmd-project-quality",
+        "prompt-explain-milestone-work"
+      ],
+      "variants": []
+    },
+    {
+      "id": "cross-repository-change-review",
+      "name": "Cross-Repository Change Review",
+      "description": "Pin repository revisions and trace changes through producers and consumers.",
+      "sharedPackageIds": [
+        "wf-inspect-repository",
+        "cmd-git-revision",
+        "cmd-git-working-changes",
+        "wf-review-cross-repository-change",
+        "skill-cross-repository-review",
+        "prompt-trace-change-consumers",
+        "prompt-review-folder-compatibility"
+      ],
+      "variants": []
+    },
+    {
+      "id": "quality-triage-repair",
+      "name": "Quality Triage & Repair",
+      "description": "Run a project check, diagnose a recorded failure or repair one selected cause.",
+      "sharedPackageIds": [
+        "wf-run-project-check",
+        "cmd-project-quality",
+        "wf-triage-failed-check",
+        "skill-quality-triage",
+        "wf-repair-selected-failure",
+        "prompt-explain-failed-check",
+        "prompt-find-smallest-reproduction"
+      ],
+      "variants": []
+    },
+    {
+      "id": "workflow-authoring-debugging",
+      "name": "Workflow Authoring & Debugging",
+      "description": "Author workflows, inspect their bindings and diagnose recorded task failures.",
+      "sharedPackageIds": [
+        "prompt-mcp-workflow-authoring",
+        "skill-workflow-authoring",
+        "wf-check-workflow-definition",
+        "skill-run-diagnosis",
+        "wf-diagnose-workflow-run",
+        "prompt-explain-failed-task",
+        "prompt-assess-retry"
+      ],
+      "variants": []
+    },
+    {
+      "id": "knowledge-maintenance",
+      "name": "Knowledge Maintenance",
+      "description": "Review broken references and use source changes to propose and apply targeted updates.",
+      "sharedPackageIds": [
+        "wf-check-knowledge-references",
+        "skill-knowledge-maintenance",
+        "skill-knowledge",
+        "skill-evidence-review",
+        "skill-research",
+        "skill-cross-repository-review",
+        "cmd-git-working-changes",
+        "cmd-git-revision",
+        "wf-review-knowledge-impact",
+        "wf-apply-knowledge-edits",
+        "wf-review-research-evidence",
+        "wf-inspect-repository",
+        "prompt-mcp-knowledge-authoring",
+        "prompt-find-affected-docs",
+        "prompt-prepare-knowledge-updates"
+      ],
+      "variants": []
+    },
+    {
+      "id": "project-briefings-handoffs",
+      "name": "Project Briefings & Handoffs",
+      "description": "Prepare milestone updates, blocker reports and handoffs from time-bounded evidence.",
+      "sharedPackageIds": [
+        "wf-prepare-project-briefing",
+        "skill-project-briefing",
+        "skill-knowledge",
+        "cmd-git-history",
+        "cmd-git-revision",
+        "prompt-brief-milestone",
+        "prompt-show-blockers",
+        "prompt-prepare-handoff",
+        "prompt-mcp-knowledge-authoring"
+      ],
+      "variants": []
+    },
+    {
+      "id": "release-upgrade-verification",
+      "name": "Release & Upgrade Verification",
+      "description": "Check a candidate, its publication and a disposable upgrade against recorded evidence.",
+      "sharedPackageIds": [
+        "wf-verify-release-candidate",
+        "cmd-artifact-digest",
+        "skill-release-verification",
+        "cmd-git-revision",
+        "wf-verify-published-release",
+        "wf-verify-upgrade",
+        "wf-run-project-check",
+        "cmd-project-quality",
+        "wf-inspect-repository",
+        "cmd-git-working-changes",
+        "prompt-inspect-release-evidence",
+        "prompt-explain-upgrade-difference"
+      ],
+      "variants": []
     }
   ]
 }

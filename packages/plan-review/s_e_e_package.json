@@ -1,0 +1,27 @@
+{
+  "id": "skill-plan-review",
+  "slug": "plan-review",
+  "category": "skill",
+  "name": "Planning review",
+  "description": "Check story ownership, ordering and acceptance evidence before repairing selected records.",
+  "labels": [
+    "planning"
+  ],
+  "dependencies": [
+    "skill-planning"
+  ],
+  "toolIds": [],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-12",
+      "note": "Initial release."
+    }
+  ]
+}

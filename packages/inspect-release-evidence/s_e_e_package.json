@@ -1,0 +1,27 @@
+{
+  "id": "prompt-inspect-release-evidence",
+  "slug": "inspect-release-evidence",
+  "category": "prompt",
+  "name": "Inspect release evidence",
+  "description": "Check candidate identity, source revisions and the scope of the quality result.",
+  "labels": [
+    "release"
+  ],
+  "dependencies": [
+    "skill-release-verification"
+  ],
+  "toolIds": [],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-12",
+      "note": "Initial release."
+    }
+  ]
+}

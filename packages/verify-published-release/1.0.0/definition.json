@@ -1,0 +1,49 @@
+{
+  "id": "verify-published-release",
+  "name": "Verify a published release",
+  "description": "Resolve the requested manifest entry and compare the distributed bytes with the candidate.",
+  "content": {
+    "id": "verify-published-release",
+    "name": "Verify a published release",
+    "working_folder": {
+      "kind": "required"
+    },
+    "runtime_inputs": [
+      {
+        "key": "publication",
+        "label": "Manifest location, channel, platform and version",
+        "input_type": "string",
+        "required": true
+      },
+      {
+        "key": "evidence",
+        "label": "Candidate digest, source revisions and quality execution reference",
+        "input_type": "string",
+        "required": true
+      }
+    ],
+    "tasks": [
+      {
+        "id": "report",
+        "name": "Verify a published release",
+        "function": {
+          "name": "command",
+          "input": {
+            "config": {},
+            "prompt": "Use project {{project.id}} and working folder {{project.working_folder_path}}. Use the installed release-verification skill. Resolve it with folder_skill_get for the selected folder, or read .agents/skills/release-verification/SKILL.md in its installation folder. Follow Verify a publication, using Verify artifact identity on the downloaded file.\nManifest location, channel, platform and version: {{runtime.publication}}\nCandidate digest, source revisions and quality execution reference: {{runtime.evidence}}"
+          }
+        },
+        "capture_output": true,
+        "next_tasks": []
+      }
+    ]
+  },
+  "version": 1,
+  "is_edited": false,
+  "subject_kinds": [],
+  "labels": [
+    "release"
+  ],
+  "created_at": "2026-12-12T00:00:00Z",
+  "updated_at": "2026-12-12T00:00:00Z"
+}

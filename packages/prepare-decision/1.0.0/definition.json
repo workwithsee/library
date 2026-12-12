@@ -1,0 +1,65 @@
+{
+  "id": "prepare-decision",
+  "name": "Prepare a decision",
+  "description": "Draft a decision from selected research findings, alternatives and unresolved questions.",
+  "content": {
+    "id": "prepare-decision",
+    "name": "Prepare a decision",
+    "working_folder": {
+      "kind": "required"
+    },
+    "runtime_inputs": [
+      {
+        "key": "research_id",
+        "label": "Research document ID",
+        "input_type": "string",
+        "required": true
+      },
+      {
+        "key": "findings",
+        "label": "Selected page, section and finding references",
+        "input_type": "string",
+        "required": true
+      }
+    ],
+    "tasks": [
+      {
+        "id": "research",
+        "name": "Read the source research",
+        "function": {
+          "name": "s_e_e_action",
+          "input": {
+            "tool": "knowledge_research_get",
+            "arguments": {
+              "research_id": "{{runtime.research_id}}"
+            }
+          }
+        },
+        "capture_output": true,
+        "next_tasks": [
+          {
+            "id": "report",
+            "name": "Prepare a decision",
+            "function": {
+              "name": "command",
+              "input": {
+                "config": {},
+                "prompt": "Use project {{project.id}} and working folder {{project.working_folder_path}}. Use the installed evidence-review skill. Resolve it with folder_skill_get for the selected folder, or read .agents/skills/evidence-review/SKILL.md in its installation folder. Follow Prepare a decision.\nResearch document ID: {{runtime.research_id}}\nSelected page, section and finding references: {{runtime.findings}}"
+              }
+            },
+            "capture_output": true,
+            "next_tasks": []
+          }
+        ]
+      }
+    ]
+  },
+  "version": 1,
+  "is_edited": false,
+  "subject_kinds": [],
+  "labels": [
+    "research"
+  ],
+  "created_at": "2026-12-12T00:00:00Z",
+  "updated_at": "2026-12-12T00:00:00Z"
+}

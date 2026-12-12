@@ -1,0 +1,28 @@
+{
+  "id": "skill-cross-repository-review",
+  "slug": "cross-repository-review",
+  "category": "skill",
+  "name": "Cross-repository review",
+  "description": "Follow a changed contract through registered repository folders at identified revisions.",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    "cmd-git-working-changes",
+    "cmd-git-revision"
+  ],
+  "toolIds": [],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-12",
+      "note": "Initial release."
+    }
+  ]
+}

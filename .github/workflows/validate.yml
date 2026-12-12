@@ -53,4 +53,4 @@ jobs:
         run: bash scripts/catalog-tool.sh validate
 
       - name: Test catalog tool
-        run: cd ../app && bash .mise/scripts/tailwind-setup.sh --exec cargo nextest run --cargo-profile test --workspace --profile default -E 'package(see_library_catalog_tool)' --status-level fail --final-status-level fail
+        run: cd ../app && bash .mise/scripts/with-design-system.sh .mise/scripts/tailwind-setup.sh --exec cargo nextest run --cargo-profile test --workspace --profile default -E 'package(see_library_catalog_tool)' --status-level fail --final-status-level fail

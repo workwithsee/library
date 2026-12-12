@@ -1,0 +1,27 @@
+{
+  "id": "wf-diagnose-workflow-run",
+  "slug": "diagnose-workflow-run",
+  "category": "workflow",
+  "name": "Diagnose a workflow run",
+  "description": "Locate the first causal task failure and assess the effect of a retry.",
+  "labels": [
+    "workflows"
+  ],
+  "dependencies": [
+    "skill-run-diagnosis"
+  ],
+  "toolIds": [],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-12",
+      "note": "Initial release."
+    }
+  ]
+}

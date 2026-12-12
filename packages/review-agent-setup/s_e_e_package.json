@@ -1,0 +1,27 @@
+{
+  "id": "prompt-review-agent-setup",
+  "slug": "review-agent-setup",
+  "category": "prompt",
+  "name": "Review my agent setup",
+  "description": "Explain the selected command, folder instructions, skill sources and any setup findings.",
+  "labels": [
+    "setup"
+  ],
+  "dependencies": [
+    "skill-agent-readiness"
+  ],
+  "toolIds": [],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-12",
+      "note": "Initial release."
+    }
+  ]
+}

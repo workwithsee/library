@@ -1,0 +1,41 @@
+{
+  "id": "git-working-changes",
+  "name": "Git working changes",
+  "description": "List staged, unstaged and untracked paths with their status in the working folder.",
+  "icon": "terminal",
+  "binary": "git",
+  "base_args": [
+    "--no-optional-locks",
+    "status",
+    "--porcelain=v1",
+    "--untracked-files=all",
+    "--branch"
+  ],
+  "params": [],
+  "result": {
+    "success_when": "exit_code == 0",
+    "capture": [
+      "stdout_tail",
+      "stderr_tail",
+      "exit_code",
+      "duration_ms"
+    ],
+    "applied_paths": {
+      "strategy": "none"
+    },
+    "run_id": {
+      "strategy": "ulid"
+    }
+  },
+  "execution": {
+    "cwd": "working_folder",
+    "lock": {
+      "scope": "working_folder",
+      "default_policy": "wait"
+    },
+    "stream": {
+      "format": "lines"
+    },
+    "non_interactive": true
+  }
+}

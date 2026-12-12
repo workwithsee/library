@@ -1,0 +1,14 @@
+{
+  "id": "find-affected-docs",
+  "name": "Which docs does this change affect?",
+  "version": 1,
+  "mcp_name": "find-affected-docs",
+  "mcp_arguments": [
+    {
+      "name": "change",
+      "description": "Producer change, consumer folder IDs, and working changes or base/head per folder",
+      "required": true
+    }
+  ],
+  "content": "Use project {{project.id}}. Use the installed knowledge-maintenance skill. Resolve it with folder_skill_get for the selected folder, or read .agents/skills/knowledge-maintenance/SKILL.md in its installation folder. Follow Review change impact. Return the result for the supplied selection.\n\nProducer change, consumer folder IDs, and working changes or base/head per folder\n{{arguments.change}}"
+}

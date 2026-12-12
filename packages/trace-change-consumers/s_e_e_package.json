@@ -1,0 +1,27 @@
+{
+  "id": "prompt-trace-change-consumers",
+  "slug": "trace-change-consumers",
+  "category": "prompt",
+  "name": "Trace consumers of this change",
+  "description": "Find where a changed interface is used and cite producer and consumer revisions.",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    "skill-cross-repository-review"
+  ],
+  "toolIds": [],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-12",
+      "note": "Initial release."
+    }
+  ]
+}

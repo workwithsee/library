@@ -1,0 +1,14 @@
+{
+  "id": "frame-research-question",
+  "name": "Frame a research question",
+  "version": 1,
+  "mcp_name": "frame-research-question",
+  "mcp_arguments": [
+    {
+      "name": "question",
+      "description": "Question and intended decision",
+      "required": true
+    }
+  ],
+  "content": "Use project {{project.id}}. Use the installed evidence-review skill. Resolve it with folder_skill_get for the selected folder, or read .agents/skills/evidence-review/SKILL.md in its installation folder. Follow Frame a question. Return the result for the supplied selection.\n\nQuestion and intended decision\n{{arguments.question}}"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "skill-run-diagnosis",
+  "slug": "run-diagnosis",
+  "category": "skill",
+  "name": "Workflow run diagnosis",
+  "description": "Compare recorded tasks and bindings with the saved definition and assess safe retries.",
+  "labels": [
+    "workflows"
+  ],
+  "dependencies": [
+    "skill-workflow-authoring"
+  ],
+  "toolIds": [],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-12",
+      "note": "Initial release."
+    }
+  ]
+}

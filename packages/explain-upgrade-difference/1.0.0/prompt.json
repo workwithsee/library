@@ -1,0 +1,19 @@
+{
+  "id": "explain-upgrade-difference",
+  "name": "Explain an upgrade difference",
+  "version": 1,
+  "mcp_name": "explain-upgrade-difference",
+  "mcp_arguments": [
+    {
+      "name": "upgrade",
+      "description": "Old version, new version, disposable fixture and upgrade procedure",
+      "required": true
+    },
+    {
+      "name": "evidence",
+      "description": "Candidate digest, source revisions and quality execution reference",
+      "required": true
+    }
+  ],
+  "content": "Use project {{project.id}}. Use the installed release-verification skill. Resolve it with folder_skill_get for the selected folder, or read .agents/skills/release-verification/SKILL.md in its installation folder. Follow Explain an upgrade difference. Analyze the supplied before/after observations and cite the expected migration. Return an explanation using existing evidence only. Do not perform an upgrade.\n\nOld version, new version, disposable fixture and upgrade procedure\n{{arguments.upgrade}}\n\nCandidate digest, source revisions and quality execution reference\n{{arguments.evidence}}"
+}

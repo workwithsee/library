@@ -1,0 +1,27 @@
+{
+  "id": "wf-review-cross-repository-change",
+  "slug": "review-cross-repository-change",
+  "category": "workflow",
+  "name": "Review a cross-repository change",
+  "description": "Trace a producer change across selected repository folders and report evidence at pinned revisions.",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    "skill-cross-repository-review"
+  ],
+  "toolIds": [],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-12",
+      "note": "Initial release."
+    }
+  ]
+}

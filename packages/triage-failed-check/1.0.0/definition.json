@@ -1,0 +1,59 @@
+{
+  "id": "triage-failed-check",
+  "name": "Triage a failed check",
+  "description": "Group failures from an existing execution and identify focused reproductions.",
+  "content": {
+    "id": "triage-failed-check",
+    "name": "Triage a failed check",
+    "working_folder": {
+      "kind": "required"
+    },
+    "runtime_inputs": [
+      {
+        "key": "execution_id",
+        "label": "Workflow execution ID",
+        "input_type": "string",
+        "required": true
+      }
+    ],
+    "tasks": [
+      {
+        "id": "execution",
+        "name": "Read the recorded run",
+        "function": {
+          "name": "s_e_e_action",
+          "input": {
+            "tool": "execution_get",
+            "arguments": {
+              "execution_id": "{{runtime.execution_id}}"
+            }
+          }
+        },
+        "capture_output": true,
+        "next_tasks": [
+          {
+            "id": "report",
+            "name": "Triage a failed check",
+            "function": {
+              "name": "command",
+              "input": {
+                "config": {},
+                "prompt": "Use project {{project.id}} and working folder {{project.working_folder_path}}. Use the installed quality-triage skill. Resolve it with folder_skill_get for the selected folder, or read .agents/skills/quality-triage/SKILL.md in its installation folder. Follow Diagnose a stored run, then Find a reproduction.\nWorkflow execution ID: {{runtime.execution_id}}"
+              }
+            },
+            "capture_output": true,
+            "next_tasks": []
+          }
+        ]
+      }
+    ]
+  },
+  "version": 1,
+  "is_edited": false,
+  "subject_kinds": [],
+  "labels": [
+    "quality"
+  ],
+  "created_at": "2026-12-12T00:00:00Z",
+  "updated_at": "2026-12-12T00:00:00Z"
+}

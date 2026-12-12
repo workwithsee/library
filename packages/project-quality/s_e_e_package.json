@@ -1,0 +1,25 @@
+{
+  "id": "cmd-project-quality",
+  "slug": "project-quality",
+  "category": "command",
+  "name": "Project quality check",
+  "description": "Run the working folder's mise quality task. Select another prompt-free command for a different toolchain.",
+  "labels": [
+    "quality"
+  ],
+  "dependencies": [],
+  "toolIds": [],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-12",
+      "note": "Initial release."
+    }
+  ]
+}

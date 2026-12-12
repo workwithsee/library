@@ -1,0 +1,6 @@
+{
+  "id": "verify-project-access",
+  "name": "Verify project access",
+  "version": 1,
+  "content": "Verify access to project {{project.id}} from {{project.working_folder_path}}. Use the installed agent-readiness skill. Resolve it with folder_skill_get for the selected folder, or read .agents/skills/agent-readiness/SKILL.md in its installation folder. Follow Test a connection. Perform both MCP reads from this agent and report the observed response or exact failure."
+}

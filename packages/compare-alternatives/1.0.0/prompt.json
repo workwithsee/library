@@ -1,0 +1,19 @@
+{
+  "id": "compare-alternatives",
+  "name": "Compare alternatives",
+  "version": 1,
+  "mcp_name": "compare-alternatives",
+  "mcp_arguments": [
+    {
+      "name": "alternatives",
+      "description": "Alternatives and decision criteria",
+      "required": true
+    },
+    {
+      "name": "findings",
+      "description": "Selected page, section and finding references",
+      "required": false
+    }
+  ],
+  "content": "Use project {{project.id}}. Use the installed evidence-review skill. Resolve it with folder_skill_get for the selected folder, or read .agents/skills/evidence-review/SKILL.md in its installation folder. Follow Compare alternatives. Return the result for the supplied selection.\n\nAlternatives and decision criteria\n{{arguments.alternatives}}\n\nSelected page, section and finding references\n{{arguments.findings}}"
+}

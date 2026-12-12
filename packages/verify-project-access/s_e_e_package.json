@@ -1,0 +1,27 @@
+{
+  "id": "prompt-verify-project-access",
+  "slug": "verify-project-access",
+  "category": "prompt",
+  "name": "Verify project access",
+  "description": "Read the project and folder skills through MCP from the launched agent.",
+  "labels": [
+    "setup"
+  ],
+  "dependencies": [
+    "skill-agent-readiness"
+  ],
+  "toolIds": [],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-12",
+      "note": "Initial release."
+    }
+  ]
+}

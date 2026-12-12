@@ -1,0 +1,27 @@
+{
+  "id": "wf-verify-upgrade",
+  "slug": "verify-upgrade",
+  "category": "workflow",
+  "name": "Verify an upgrade",
+  "description": "Upgrade an isolated fixture between specified versions and compare semantic project state.",
+  "labels": [
+    "release"
+  ],
+  "dependencies": [
+    "skill-release-verification"
+  ],
+  "toolIds": [],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-12",
+      "note": "Initial release."
+    }
+  ]
+}

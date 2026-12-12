@@ -1,0 +1,19 @@
+{
+  "id": "inspect-release-evidence",
+  "name": "Inspect release evidence",
+  "version": 1,
+  "mcp_name": "inspect-release-evidence",
+  "mcp_arguments": [
+    {
+      "name": "candidate",
+      "description": "Candidate artifact path, platform, version and verification procedure",
+      "required": true
+    },
+    {
+      "name": "evidence",
+      "description": "Candidate digest, source revisions and quality execution reference",
+      "required": true
+    }
+  ],
+  "content": "Use project {{project.id}}. Use the installed release-verification skill. Resolve it with folder_skill_get for the selected folder, or read .agents/skills/release-verification/SKILL.md in its installation folder. Follow Inspect a candidate. Return the result for the supplied selection.\n\nCandidate artifact path, platform, version and verification procedure\n{{arguments.candidate}}\n\nCandidate digest, source revisions and quality execution reference\n{{arguments.evidence}}"
+}

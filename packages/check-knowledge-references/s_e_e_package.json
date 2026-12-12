@@ -1,0 +1,27 @@
+{
+  "id": "wf-check-knowledge-references",
+  "slug": "check-knowledge-references",
+  "category": "workflow",
+  "name": "Check knowledge references",
+  "description": "Find missing record targets and review selected Research citations in context.",
+  "labels": [
+    "knowledge"
+  ],
+  "dependencies": [
+    "skill-knowledge-maintenance"
+  ],
+  "toolIds": [],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-12",
+      "note": "Initial release."
+    }
+  ]
+}

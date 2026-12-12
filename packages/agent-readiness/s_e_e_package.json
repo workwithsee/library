@@ -1,0 +1,25 @@
+{
+  "id": "skill-agent-readiness",
+  "slug": "agent-readiness",
+  "category": "skill",
+  "name": "Agent readiness",
+  "description": "Check the selected agent, working folder and project grant.",
+  "labels": [
+    "setup"
+  ],
+  "dependencies": [],
+  "toolIds": [],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-12",
+      "note": "Initial release."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "break-into-stories",
+  "name": "Break this work into stories",
+  "version": 1,
+  "mcp_name": "break-into-stories",
+  "mcp_arguments": [
+    {
+      "name": "source",
+      "description": "Source record type and ID",
+      "required": true
+    },
+    {
+      "name": "scope",
+      "description": "Selected project records, folder IDs or other boundaries",
+      "required": false
+    }
+  ],
+  "content": "Use project {{project.id}}. Use the installed plan-review skill. Resolve it with folder_skill_get for the selected folder, or read .agents/skills/plan-review/SKILL.md in its installation folder. Follow Plan from a document. Return the result for the supplied selection.\n\nSource record type and ID\n{{arguments.source}}\n\nSelected project records, folder IDs or other boundaries\n{{arguments.scope}}"
+}

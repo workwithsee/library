@@ -1,0 +1,14 @@
+{
+  "id": "review-milestone-plan",
+  "name": "Review this milestone plan",
+  "version": 1,
+  "mcp_name": "review-milestone-plan",
+  "mcp_arguments": [
+    {
+      "name": "milestone_id",
+      "description": "Milestone ID",
+      "required": true
+    }
+  ],
+  "content": "Use project {{project.id}}. Use the installed plan-review skill. Resolve it with folder_skill_get for the selected folder, or read .agents/skills/plan-review/SKILL.md in its installation folder. Follow Review a saved plan. Return the result for the supplied selection.\n\nMilestone ID\n{{arguments.milestone_id}}"
+}

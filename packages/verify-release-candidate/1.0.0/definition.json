@@ -1,0 +1,73 @@
+{
+  "id": "verify-release-candidate",
+  "name": "Verify a release candidate",
+  "description": "Verify a local candidate digest, signer, source revisions and quality evidence.",
+  "content": {
+    "id": "verify-release-candidate",
+    "name": "Verify a release candidate",
+    "working_folder": {
+      "kind": "required"
+    },
+    "runtime_inputs": [
+      {
+        "key": "artifact",
+        "label": "Local regular artifact file path",
+        "input_type": "string",
+        "required": true
+      },
+      {
+        "key": "candidate",
+        "label": "Candidate artifact path, platform, version and verification procedure",
+        "input_type": "string",
+        "required": true
+      },
+      {
+        "key": "evidence",
+        "label": "Candidate digest, source revisions and quality execution reference",
+        "input_type": "string",
+        "required": true
+      }
+    ],
+    "tasks": [
+      {
+        "id": "digest",
+        "name": "Compute the artifact digest",
+        "function": {
+          "name": "command",
+          "input": {
+            "command_id": "artifact-digest",
+            "config": {
+              "files": [
+                "{{runtime.artifact}}"
+              ]
+            }
+          }
+        },
+        "capture_output": true,
+        "next_tasks": [
+          {
+            "id": "report",
+            "name": "Verify a release candidate",
+            "function": {
+              "name": "command",
+              "input": {
+                "config": {},
+                "prompt": "Use project {{project.id}} and working folder {{project.working_folder_path}}. Use the installed release-verification skill. Resolve it with folder_skill_get for the selected folder, or read .agents/skills/release-verification/SKILL.md in its installation folder. Follow Verify artifact identity, then Inspect a candidate.\nLocal regular artifact file path: {{runtime.artifact}}\nCandidate artifact path, platform, version and verification procedure: {{runtime.candidate}}\nCandidate digest, source revisions and quality execution reference: {{runtime.evidence}}\nCompute the artifact digest: {{task.digest.output}}"
+              }
+            },
+            "capture_output": true,
+            "next_tasks": []
+          }
+        ]
+      }
+    ]
+  },
+  "version": 1,
+  "is_edited": false,
+  "subject_kinds": [],
+  "labels": [
+    "release"
+  ],
+  "created_at": "2026-12-12T00:00:00Z",
+  "updated_at": "2026-12-12T00:00:00Z"
+}

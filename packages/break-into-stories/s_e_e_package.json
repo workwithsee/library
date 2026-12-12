@@ -1,0 +1,27 @@
+{
+  "id": "prompt-break-into-stories",
+  "slug": "break-into-stories",
+  "category": "prompt",
+  "name": "Break this work into stories",
+  "description": "Map a source record to reusable stories, owner folders and proposed acceptance evidence.",
+  "labels": [
+    "planning"
+  ],
+  "dependencies": [
+    "skill-plan-review"
+  ],
+  "toolIds": [],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-12",
+      "note": "Initial release."
+    }
+  ]
+}

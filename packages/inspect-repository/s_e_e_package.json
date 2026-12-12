@@ -1,0 +1,28 @@
+{
+  "id": "wf-inspect-repository",
+  "slug": "inspect-repository",
+  "category": "workflow",
+  "name": "Inspect repository changes",
+  "description": "Capture the working folder's current revision and staged, unstaged and untracked file status.",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [
+    "cmd-git-revision",
+    "cmd-git-working-changes"
+  ],
+  "toolIds": [],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-12",
+      "note": "Initial release."
+    }
+  ]
+}

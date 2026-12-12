@@ -1,0 +1,27 @@
+{
+  "id": "wf-prepare-decision",
+  "slug": "prepare-decision",
+  "category": "workflow",
+  "name": "Prepare a decision",
+  "description": "Draft a decision from selected research findings, alternatives and unresolved questions.",
+  "labels": [
+    "research"
+  ],
+  "dependencies": [
+    "skill-evidence-review"
+  ],
+  "toolIds": [],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-12",
+      "note": "Initial release."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "wf-run-project-check",
+  "slug": "run-project-check",
+  "category": "workflow",
+  "name": "Run project check",
+  "description": "Run the chosen prompt-free quality command in the working folder and capture its result.",
+  "labels": [
+    "quality"
+  ],
+  "dependencies": [
+    "cmd-project-quality"
+  ],
+  "toolIds": [],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-12",
+      "note": "Initial release."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "wf-verify-published-release",
+  "slug": "verify-published-release",
+  "category": "workflow",
+  "name": "Verify a published release",
+  "description": "Resolve the requested manifest entry and compare the distributed bytes with the candidate.",
+  "labels": [
+    "release"
+  ],
+  "dependencies": [
+    "skill-release-verification"
+  ],
+  "toolIds": [],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-12",
+      "note": "Initial release."
+    }
+  ]
+}

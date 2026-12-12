@@ -1,0 +1,27 @@
+{
+  "id": "wf-apply-knowledge-edits",
+  "slug": "apply-knowledge-edits",
+  "category": "workflow",
+  "name": "Apply selected knowledge edits",
+  "description": "Update chosen records, validate edited research and read back the saved changes.",
+  "labels": [
+    "knowledge"
+  ],
+  "dependencies": [
+    "skill-knowledge-maintenance"
+  ],
+  "toolIds": [],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-12",
+      "note": "Initial release."
+    }
+  ]
+}

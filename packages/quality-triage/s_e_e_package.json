@@ -1,0 +1,25 @@
+{
+  "id": "skill-quality-triage",
+  "slug": "quality-triage",
+  "category": "skill",
+  "name": "Quality triage",
+  "description": "Group command failures, reproduce a selected failure and verify a bounded repair.",
+  "labels": [
+    "quality"
+  ],
+  "dependencies": [],
+  "toolIds": [],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-12",
+      "note": "Initial release."
+    }
+  ]
+}

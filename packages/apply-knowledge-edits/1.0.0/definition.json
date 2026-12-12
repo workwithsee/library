@@ -1,0 +1,43 @@
+{
+  "id": "apply-knowledge-edits",
+  "name": "Apply selected knowledge edits",
+  "description": "Update chosen records, validate edited research and read back the saved changes.",
+  "content": {
+    "id": "apply-knowledge-edits",
+    "name": "Apply selected knowledge edits",
+    "working_folder": {
+      "kind": "required"
+    },
+    "runtime_inputs": [
+      {
+        "key": "edits",
+        "label": "Selected record IDs, specific edits and expected original values",
+        "input_type": "string",
+        "required": true
+      }
+    ],
+    "tasks": [
+      {
+        "id": "report",
+        "name": "Apply selected knowledge edits",
+        "function": {
+          "name": "command",
+          "input": {
+            "config": {},
+            "prompt": "Use project {{project.id}} and working folder {{project.working_folder_path}}. Use the installed knowledge-maintenance skill. Resolve it with folder_skill_get for the selected folder, or read .agents/skills/knowledge-maintenance/SKILL.md in its installation folder. Follow Apply selected edits.\nSelected record IDs, specific edits and expected original values: {{runtime.edits}}"
+          }
+        },
+        "capture_output": true,
+        "next_tasks": []
+      }
+    ]
+  },
+  "version": 1,
+  "is_edited": false,
+  "subject_kinds": [],
+  "labels": [
+    "knowledge"
+  ],
+  "created_at": "2026-12-12T00:00:00Z",
+  "updated_at": "2026-12-12T00:00:00Z"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "prompt-assess-retry",
+  "slug": "assess-retry",
+  "category": "prompt",
+  "name": "Assess a retry",
+  "description": "Identify which completed actions would repeat and where an execution can resume.",
+  "labels": [
+    "workflows"
+  ],
+  "dependencies": [
+    "skill-run-diagnosis"
+  ],
+  "toolIds": [],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-12",
+      "note": "Initial release."
+    }
+  ]
+}

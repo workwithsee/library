@@ -1,0 +1,27 @@
+{
+  "id": "prompt-prepare-knowledge-updates",
+  "slug": "prepare-knowledge-updates",
+  "category": "prompt",
+  "name": "Prepare selected knowledge updates",
+  "description": "Draft replacement text for selected knowledge findings with record and section references.",
+  "labels": [
+    "knowledge"
+  ],
+  "dependencies": [
+    "skill-knowledge-maintenance"
+  ],
+  "toolIds": [],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-12",
+      "note": "Initial release."
+    }
+  ]
+}

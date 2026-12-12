@@ -1,0 +1,25 @@
+{
+  "id": "cmd-git-history",
+  "slug": "git-history",
+  "category": "command",
+  "name": "Git history",
+  "description": "List recent commit hashes, timestamps and subjects for the working folder.",
+  "labels": [
+    "reporting"
+  ],
+  "dependencies": [],
+  "toolIds": [],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-12",
+      "note": "Initial release."
+    }
+  ]
+}

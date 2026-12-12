@@ -1,0 +1,27 @@
+{
+  "id": "wf-triage-failed-check",
+  "slug": "triage-failed-check",
+  "category": "workflow",
+  "name": "Triage a failed check",
+  "description": "Group failures from an existing execution and identify focused reproductions.",
+  "labels": [
+    "quality"
+  ],
+  "dependencies": [
+    "skill-quality-triage"
+  ],
+  "toolIds": [],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-12",
+      "note": "Initial release."
+    }
+  ]
+}

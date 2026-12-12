@@ -1,0 +1,27 @@
+{
+  "id": "wf-review-research-evidence",
+  "slug": "review-research-evidence",
+  "category": "workflow",
+  "name": "Review research evidence",
+  "description": "Check page-local citations and report whether sources support each selected claim.",
+  "labels": [
+    "research"
+  ],
+  "dependencies": [
+    "skill-evidence-review"
+  ],
+  "toolIds": [],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-12",
+      "note": "Initial release."
+    }
+  ]
+}

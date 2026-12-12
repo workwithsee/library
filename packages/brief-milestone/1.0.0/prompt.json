@@ -1,0 +1,19 @@
+{
+  "id": "brief-milestone",
+  "name": "Brief me on this milestone",
+  "version": 1,
+  "mcp_name": "brief-milestone",
+  "mcp_arguments": [
+    {
+      "name": "milestone_id",
+      "description": "Milestone ID",
+      "required": true
+    },
+    {
+      "name": "window",
+      "description": "Reporting window with start, cutoff and timezone",
+      "required": true
+    }
+  ],
+  "content": "Use project {{project.id}}. Use the installed project-briefing skill. Resolve it with folder_skill_get for the selected folder, or read .agents/skills/project-briefing/SKILL.md in its installation folder. Follow Prepare a briefing. Produce a milestone update.\n\nMilestone ID\n{{arguments.milestone_id}}\n\nReporting window with start, cutoff and timezone\n{{arguments.window}}"
+}

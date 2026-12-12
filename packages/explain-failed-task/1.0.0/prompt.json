@@ -1,0 +1,19 @@
+{
+  "id": "explain-failed-task",
+  "name": "Explain this failed task",
+  "version": 1,
+  "mcp_name": "explain-failed-task",
+  "mcp_arguments": [
+    {
+      "name": "execution_id",
+      "description": "Workflow execution ID",
+      "required": true
+    },
+    {
+      "name": "failure",
+      "description": "Selected failed task and diagnostic",
+      "required": false
+    }
+  ],
+  "content": "Use project {{project.id}}. Use the installed run-diagnosis skill. Resolve it with folder_skill_get for the selected folder, or read .agents/skills/run-diagnosis/SKILL.md in its installation folder. Follow Diagnose a run. Return the result for the supplied selection.\n\nWorkflow execution ID\n{{arguments.execution_id}}\n\nSelected failed task and diagnostic\n{{arguments.failure}}"
+}

@@ -1,0 +1,29 @@
+{
+  "id": "skill-knowledge-maintenance",
+  "slug": "knowledge-maintenance",
+  "category": "skill",
+  "name": "Knowledge maintenance",
+  "description": "Locate stale references and reconcile selected project knowledge with source changes.",
+  "labels": [
+    "knowledge"
+  ],
+  "dependencies": [
+    "skill-knowledge",
+    "skill-evidence-review",
+    "skill-cross-repository-review"
+  ],
+  "toolIds": [],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-12",
+      "note": "Initial release."
+    }
+  ]
+}

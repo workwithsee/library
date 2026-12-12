@@ -1,0 +1,50 @@
+{
+  "id": "git-history",
+  "name": "Git history",
+  "description": "List recent commit hashes, timestamps and subjects for the working folder.",
+  "icon": "terminal",
+  "binary": "git",
+  "base_args": [
+    "--no-pager",
+    "log",
+    "-100",
+    "--date=iso-strict",
+    "--pretty=format:%H %aI %s"
+  ],
+  "params": [
+    {
+      "key": "history_args",
+      "type": "string_array",
+      "default": [],
+      "map": {
+        "target": "args_append"
+      }
+    }
+  ],
+  "result": {
+    "success_when": "exit_code == 0",
+    "capture": [
+      "stdout_tail",
+      "stderr_tail",
+      "exit_code",
+      "duration_ms"
+    ],
+    "applied_paths": {
+      "strategy": "none"
+    },
+    "run_id": {
+      "strategy": "ulid"
+    }
+  },
+  "execution": {
+    "cwd": "working_folder",
+    "lock": {
+      "scope": "working_folder",
+      "default_policy": "wait"
+    },
+    "stream": {
+      "format": "lines"
+    },
+    "non_interactive": true
+  }
+}

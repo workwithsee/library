@@ -1,0 +1,19 @@
+{
+  "id": "prepare-handoff",
+  "name": "Prepare a handoff",
+  "version": 1,
+  "mcp_name": "prepare-handoff",
+  "mcp_arguments": [
+    {
+      "name": "scope",
+      "description": "Selected project records, folder IDs or other boundaries",
+      "required": true
+    },
+    {
+      "name": "window",
+      "description": "Reporting window with start, cutoff and timezone",
+      "required": true
+    }
+  ],
+  "content": "Use project {{project.id}}. Use the installed project-briefing skill. Resolve it with folder_skill_get for the selected folder, or read .agents/skills/project-briefing/SKILL.md in its installation folder. Follow Prepare a briefing. Produce a handoff.\n\nSelected project records, folder IDs or other boundaries\n{{arguments.scope}}\n\nReporting window with start, cutoff and timezone\n{{arguments.window}}"
+}

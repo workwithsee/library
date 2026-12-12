@@ -1,0 +1,38 @@
+{
+  "id": "project-quality",
+  "name": "Project quality check",
+  "description": "Run the working folder's mise quality task. Select another prompt-free command for a different toolchain.",
+  "icon": "terminal",
+  "binary": "mise",
+  "base_args": [
+    "run",
+    "quality"
+  ],
+  "params": [],
+  "result": {
+    "success_when": "exit_code == 0",
+    "capture": [
+      "stdout_tail",
+      "stderr_tail",
+      "exit_code",
+      "duration_ms"
+    ],
+    "applied_paths": {
+      "strategy": "none"
+    },
+    "run_id": {
+      "strategy": "ulid"
+    }
+  },
+  "execution": {
+    "cwd": "working_folder",
+    "lock": {
+      "scope": "working_folder",
+      "default_policy": "wait"
+    },
+    "stream": {
+      "format": "lines"
+    },
+    "non_interactive": true
+  }
+}

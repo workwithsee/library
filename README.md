@@ -1,6 +1,21 @@
 # S.E.E. Official Library
 
-The Official Library offers one Stack, **Complete S.E.E. Starter**. Install the Stack during project setup or choose individual packages from the Library.
+The Official Library offers **Complete S.E.E. Starter** and ten independently installable Stacks. A package used by several Stacks has one ID and install destination. You can also install individual packages.
+
+| Stack | What you can do |
+| --- | --- |
+| Project & Agent Setup | Inspect command readiness and folder instructions, or test a live agent connection. |
+| Research & Decisions | Frame a question, review claims against cited sources and prepare a decision. |
+| Story & Milestone Planning | Propose stories from a source, review a saved plan and apply selected repairs. |
+| Story & Milestone Execution | Work a story or milestone and review outstanding completion evidence. |
+| Cross-Repository Change Review | Inspect working changes and trace producer changes into selected consumers. |
+| Quality Triage & Repair | Run a project check, diagnose a stored failure and verify a selected repair. |
+| Workflow Authoring & Debugging | Author and check a definition, inspect failed tasks and assess a retry. |
+| Knowledge Maintenance | Find missing references, review change impact and update selected records. |
+| Project Briefings & Handoffs | Prepare a time-bounded milestone update, blocker report or handoff. |
+| Release & Upgrade Verification | Check a candidate, verify the published artifact or exercise an isolated upgrade. |
+
+**Complete S.E.E. Starter** includes the following packages.
 
 - Five skills cover Planning, Knowledge, Research, Work and Workflow authoring.
 - Seven MCP prompts create stories, milestones, drafts, project docs, decisions, research documents and workflows.
@@ -16,7 +31,11 @@ Project Library API clients can send a registered project folder UUID in
 the installation folder. Use that ID for updates, reinstalls, and removal.
 Package manifests continue to use portable, relative file destinations.
 
-## Agent commands
+## Running Stack workflows
+
+Agent workflows use the selected prompt-capable command in a registered working folder. **Run project check** uses a prompt-free command. Its packaged default runs `mise run quality`. Select your project's quality command at launch for another toolchain. The Git commands require Git, and **Artifact digest** requires OpenSSL. Publication and upgrade inputs identify the project's verification procedure and the fixture to exercise.
+
+The specialized Stacks use four project-scoped MCP reads. `command_readiness_get` audits a command for a registered folder. `folder_agent_context_get` lists folder instructions and skill sources. `execution_activity_get` pages through a run or task transcript. `project_activity_list` returns retained log events in a reporting window, with coverage and a continuation offset. These tools ship with the application.
 
 The starter command packages use `codex`, `claude`, and `agent`. Install the CLI on
 the machine running S.E.E. and put its directory on the server process's PATH.

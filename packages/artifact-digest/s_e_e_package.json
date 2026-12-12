@@ -1,0 +1,25 @@
+{
+  "id": "cmd-artifact-digest",
+  "slug": "artifact-digest",
+  "category": "command",
+  "name": "Artifact digest",
+  "description": "Compute a local artifact's SHA-256 with OpenSSL.",
+  "labels": [
+    "release"
+  ],
+  "dependencies": [],
+  "toolIds": [],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-12",
+      "note": "Initial release."
+    }
+  ]
+}

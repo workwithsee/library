@@ -1,0 +1,59 @@
+{
+  "id": "review-saved-plan",
+  "name": "Review a saved plan",
+  "description": "Find dependency, ownership and evidence problems in a saved milestone plan.",
+  "content": {
+    "id": "review-saved-plan",
+    "name": "Review a saved plan",
+    "working_folder": {
+      "kind": "required"
+    },
+    "runtime_inputs": [
+      {
+        "key": "milestone_id",
+        "label": "Milestone ID",
+        "input_type": "string",
+        "required": true
+      }
+    ],
+    "tasks": [
+      {
+        "id": "milestone",
+        "name": "Read the saved milestone",
+        "function": {
+          "name": "s_e_e_action",
+          "input": {
+            "tool": "milestone_get",
+            "arguments": {
+              "milestone_id": "{{runtime.milestone_id}}"
+            }
+          }
+        },
+        "capture_output": true,
+        "next_tasks": [
+          {
+            "id": "report",
+            "name": "Review a saved plan",
+            "function": {
+              "name": "command",
+              "input": {
+                "config": {},
+                "prompt": "Use project {{project.id}} and working folder {{project.working_folder_path}}. Use the installed plan-review skill. Resolve it with folder_skill_get for the selected folder, or read .agents/skills/plan-review/SKILL.md in its installation folder. Follow Review a saved plan.\nMilestone ID: {{runtime.milestone_id}}"
+              }
+            },
+            "capture_output": true,
+            "next_tasks": []
+          }
+        ]
+      }
+    ]
+  },
+  "version": 1,
+  "is_edited": false,
+  "subject_kinds": [],
+  "labels": [
+    "planning"
+  ],
+  "created_at": "2026-12-12T00:00:00Z",
+  "updated_at": "2026-12-12T00:00:00Z"
+}

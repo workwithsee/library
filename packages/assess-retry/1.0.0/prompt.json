@@ -1,0 +1,14 @@
+{
+  "id": "assess-retry",
+  "name": "Assess a retry",
+  "version": 1,
+  "mcp_name": "assess-retry",
+  "mcp_arguments": [
+    {
+      "name": "execution_id",
+      "description": "Workflow execution ID",
+      "required": true
+    }
+  ],
+  "content": "Use project {{project.id}}. Use the installed run-diagnosis skill. Resolve it with folder_skill_get for the selected folder, or read .agents/skills/run-diagnosis/SKILL.md in its installation folder. Follow Assess a retry. Return the result for the supplied selection.\n\nWorkflow execution ID\n{{arguments.execution_id}}"
+}

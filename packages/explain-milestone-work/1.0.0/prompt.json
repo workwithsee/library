@@ -1,0 +1,14 @@
+{
+  "id": "explain-milestone-work",
+  "name": "Explain what remains in this milestone",
+  "version": 1,
+  "mcp_name": "explain-milestone-work",
+  "mcp_arguments": [
+    {
+      "name": "milestone_id",
+      "description": "Milestone ID",
+      "required": true
+    }
+  ],
+  "content": "Use project {{project.id}}. Use the installed milestone-evidence skill. Resolve it with folder_skill_get for the selected folder, or read .agents/skills/milestone-evidence/SKILL.md in its installation folder. Follow Review milestone completion. Return the result for the supplied selection.\n\nMilestone ID\n{{arguments.milestone_id}}"
+}

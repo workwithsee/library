@@ -1,0 +1,43 @@
+{
+  "id": "plan-from-document",
+  "name": "Plan from a document",
+  "description": "Map a source record to existing and proposed stories with ownership, dependencies and acceptance evidence.",
+  "content": {
+    "id": "plan-from-document",
+    "name": "Plan from a document",
+    "working_folder": {
+      "kind": "required"
+    },
+    "runtime_inputs": [
+      {
+        "key": "source",
+        "label": "Source record type and ID",
+        "input_type": "string",
+        "required": true
+      }
+    ],
+    "tasks": [
+      {
+        "id": "report",
+        "name": "Plan from a document",
+        "function": {
+          "name": "command",
+          "input": {
+            "config": {},
+            "prompt": "Use project {{project.id}} and working folder {{project.working_folder_path}}. Use the installed plan-review skill. Resolve it with folder_skill_get for the selected folder, or read .agents/skills/plan-review/SKILL.md in its installation folder. Follow Plan from a document.\nSource record type and ID: {{runtime.source}}"
+          }
+        },
+        "capture_output": true,
+        "next_tasks": []
+      }
+    ]
+  },
+  "version": 1,
+  "is_edited": false,
+  "subject_kinds": [],
+  "labels": [
+    "planning"
+  ],
+  "created_at": "2026-12-12T00:00:00Z",
+  "updated_at": "2026-12-12T00:00:00Z"
+}

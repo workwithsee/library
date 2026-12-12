@@ -1,0 +1,27 @@
+{
+  "id": "skill-milestone-evidence",
+  "slug": "milestone-evidence",
+  "category": "skill",
+  "name": "Milestone completion review",
+  "description": "Reconcile saved milestone criteria with story, execution and project-level evidence.",
+  "labels": [
+    "work"
+  ],
+  "dependencies": [
+    "skill-work"
+  ],
+  "toolIds": [],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-12",
+      "note": "Initial release."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "wf-prepare-project-briefing",
+  "slug": "prepare-project-briefing",
+  "category": "workflow",
+  "name": "Prepare a project briefing",
+  "description": "Report milestone progress, blockers or a handoff for a specified scope and time window.",
+  "labels": [
+    "reporting"
+  ],
+  "dependencies": [
+    "skill-project-briefing"
+  ],
+  "toolIds": [],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-12",
+      "note": "Initial release."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "wf-verify-release-candidate",
+  "slug": "verify-release-candidate",
+  "category": "workflow",
+  "name": "Verify a release candidate",
+  "description": "Verify a local candidate digest, signer, source revisions and quality evidence.",
+  "labels": [
+    "release"
+  ],
+  "dependencies": [
+    "cmd-artifact-digest",
+    "skill-release-verification"
+  ],
+  "toolIds": [],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-12",
+      "note": "Initial release."
+    }
+  ]
+}

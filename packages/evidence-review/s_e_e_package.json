@@ -1,0 +1,28 @@
+{
+  "id": "skill-evidence-review",
+  "slug": "evidence-review",
+  "category": "skill",
+  "name": "Research evidence review",
+  "description": "Evaluate claims against cited sources and prepare a decision from selected findings.",
+  "labels": [
+    "research"
+  ],
+  "dependencies": [
+    "skill-research",
+    "skill-knowledge"
+  ],
+  "toolIds": [],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-12",
+      "note": "Initial release."
+    }
+  ]
+}

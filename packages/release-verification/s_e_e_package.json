@@ -1,0 +1,28 @@
+{
+  "id": "skill-release-verification",
+  "slug": "release-verification",
+  "category": "skill",
+  "name": "Release verification",
+  "description": "Verify candidate identity, published bytes and compatibility across an explicit upgrade pair.",
+  "labels": [
+    "release"
+  ],
+  "dependencies": [
+    "cmd-artifact-digest",
+    "cmd-git-revision"
+  ],
+  "toolIds": [],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-12",
+      "note": "Initial release."
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "skill-project-briefing",
+  "slug": "project-briefing",
+  "category": "skill",
+  "name": "Project briefing",
+  "description": "Prepare a time-bounded milestone update, blocker report or handoff with traceable evidence.",
+  "labels": [
+    "reporting"
+  ],
+  "dependencies": [
+    "skill-knowledge",
+    "cmd-git-history",
+    "cmd-git-revision"
+  ],
+  "toolIds": [],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-12",
+      "note": "Initial release."
+    }
+  ]
+}

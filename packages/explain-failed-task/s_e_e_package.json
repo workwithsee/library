@@ -1,0 +1,27 @@
+{
+  "id": "prompt-explain-failed-task",
+  "slug": "explain-failed-task",
+  "category": "prompt",
+  "name": "Explain this failed task",
+  "description": "Locate the first causal task failure and distinguish it from downstream effects.",
+  "labels": [
+    "workflows"
+  ],
+  "dependencies": [
+    "skill-run-diagnosis"
+  ],
+  "toolIds": [],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-12",
+      "note": "Initial release."
+    }
+  ]
+}

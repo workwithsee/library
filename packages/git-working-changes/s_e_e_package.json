@@ -1,0 +1,25 @@
+{
+  "id": "cmd-git-working-changes",
+  "slug": "git-working-changes",
+  "category": "command",
+  "name": "Git working changes",
+  "description": "List staged, unstaged and untracked paths with their status in the working folder.",
+  "labels": [
+    "review"
+  ],
+  "dependencies": [],
+  "toolIds": [],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-12",
+      "note": "Initial release."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "prompt-prepare-handoff",
+  "slug": "prepare-handoff",
+  "category": "prompt",
+  "name": "Prepare a handoff",
+  "description": "Collect the last verified state and exact resume points for a project handoff.",
+  "labels": [
+    "reporting"
+  ],
+  "dependencies": [
+    "skill-project-briefing"
+  ],
+  "toolIds": [],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-12",
+      "note": "Initial release."
+    }
+  ]
+}

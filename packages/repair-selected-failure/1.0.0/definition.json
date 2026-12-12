@@ -1,0 +1,65 @@
+{
+  "id": "repair-selected-failure",
+  "name": "Repair a selected failure",
+  "description": "Reproduce one selected failure, attempt one repair and verify the original project check.",
+  "content": {
+    "id": "repair-selected-failure",
+    "name": "Repair a selected failure",
+    "working_folder": {
+      "kind": "required"
+    },
+    "runtime_inputs": [
+      {
+        "key": "execution_id",
+        "label": "Workflow execution ID",
+        "input_type": "string",
+        "required": true
+      },
+      {
+        "key": "failure",
+        "label": "Selected failed task and diagnostic",
+        "input_type": "string",
+        "required": true
+      }
+    ],
+    "tasks": [
+      {
+        "id": "execution",
+        "name": "Read the recorded run",
+        "function": {
+          "name": "s_e_e_action",
+          "input": {
+            "tool": "execution_get",
+            "arguments": {
+              "execution_id": "{{runtime.execution_id}}"
+            }
+          }
+        },
+        "capture_output": true,
+        "next_tasks": [
+          {
+            "id": "report",
+            "name": "Repair a selected failure",
+            "function": {
+              "name": "command",
+              "input": {
+                "config": {},
+                "prompt": "Use project {{project.id}} and working folder {{project.working_folder_path}}. Use the installed quality-triage skill. Resolve it with folder_skill_get for the selected folder, or read .agents/skills/quality-triage/SKILL.md in its installation folder. Follow Repair one failure.\nWorkflow execution ID: {{runtime.execution_id}}\nSelected failed task and diagnostic: {{runtime.failure}}"
+              }
+            },
+            "capture_output": true,
+            "next_tasks": []
+          }
+        ]
+      }
+    ]
+  },
+  "version": 1,
+  "is_edited": false,
+  "subject_kinds": [],
+  "labels": [
+    "quality"
+  ],
+  "created_at": "2026-12-12T00:00:00Z",
+  "updated_at": "2026-12-12T00:00:00Z"
+}

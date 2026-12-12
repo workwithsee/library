@@ -1,0 +1,27 @@
+{
+  "id": "prompt-brief-milestone",
+  "slug": "brief-milestone",
+  "category": "prompt",
+  "name": "Brief me on this milestone",
+  "description": "Summarize a milestone's verified changes and remaining criteria within a reporting window.",
+  "labels": [
+    "reporting"
+  ],
+  "dependencies": [
+    "skill-project-briefing"
+  ],
+  "toolIds": [],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-12",
+      "note": "Initial release."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "wf-review-milestone-completion",
+  "slug": "review-milestone-completion",
+  "category": "workflow",
+  "name": "Review milestone completion",
+  "description": "Assess each milestone criterion against saved work and identify outstanding evidence.",
+  "labels": [
+    "work"
+  ],
+  "dependencies": [
+    "skill-milestone-evidence"
+  ],
+  "toolIds": [],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-12",
+      "note": "Initial release."
+    }
+  ]
+}

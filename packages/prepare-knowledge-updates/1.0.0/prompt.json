@@ -1,0 +1,19 @@
+{
+  "id": "prepare-knowledge-updates",
+  "name": "Prepare selected knowledge updates",
+  "version": 1,
+  "mcp_name": "prepare-knowledge-updates",
+  "mcp_arguments": [
+    {
+      "name": "change",
+      "description": "Producer change, consumer folder IDs, and working changes or base/head per folder",
+      "required": true
+    },
+    {
+      "name": "edits",
+      "description": "Selected record IDs, specific edits and expected original values",
+      "required": true
+    }
+  ],
+  "content": "Use project {{project.id}}. Use the installed knowledge-maintenance skill. Resolve it with folder_skill_get for the selected folder, or read .agents/skills/knowledge-maintenance/SKILL.md in its installation folder. Follow Review change impact. Return proposed text and record IDs for the selected edits.\n\nProducer change, consumer folder IDs, and working changes or base/head per folder\n{{arguments.change}}\n\nSelected record IDs, specific edits and expected original values\n{{arguments.edits}}"
+}

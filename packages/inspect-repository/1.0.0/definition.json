@@ -1,0 +1,50 @@
+{
+  "id": "inspect-repository",
+  "name": "Inspect repository changes",
+  "description": "Capture the working folder's current revision and staged, unstaged and untracked file status.",
+  "content": {
+    "id": "inspect-repository",
+    "name": "Inspect repository changes",
+    "working_folder": {
+      "kind": "required"
+    },
+    "runtime_inputs": [],
+    "tasks": [
+      {
+        "id": "revision",
+        "name": "Pin HEAD",
+        "function": {
+          "name": "command",
+          "input": {
+            "command_id": "git-revision",
+            "config": {}
+          }
+        },
+        "capture_output": true,
+        "next_tasks": [
+          {
+            "id": "changes",
+            "name": "List changed paths",
+            "function": {
+              "name": "command",
+              "input": {
+                "command_id": "git-working-changes",
+                "config": {}
+              }
+            },
+            "capture_output": true,
+            "next_tasks": []
+          }
+        ]
+      }
+    ]
+  },
+  "version": 1,
+  "is_edited": false,
+  "subject_kinds": [],
+  "labels": [
+    "review"
+  ],
+  "created_at": "2026-12-12T00:00:00Z",
+  "updated_at": "2026-12-12T00:00:00Z"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "wf-check-workflow-definition",
+  "slug": "check-workflow-definition",
+  "category": "workflow",
+  "name": "Check a workflow definition",
+  "description": "Parse the stored definition and inspect its runtime inputs, prompts and command bindings.",
+  "labels": [
+    "workflows"
+  ],
+  "dependencies": [
+    "skill-run-diagnosis"
+  ],
+  "toolIds": [],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-12",
+      "note": "Initial release."
+    }
+  ]
+}

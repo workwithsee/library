@@ -1,0 +1,27 @@
+{
+  "id": "wf-apply-planning-repairs",
+  "slug": "apply-planning-repairs",
+  "category": "workflow",
+  "name": "Apply selected planning repairs",
+  "description": "Apply specified record edits against fresh tokens and read back each result.",
+  "labels": [
+    "planning"
+  ],
+  "dependencies": [
+    "skill-plan-review"
+  ],
+  "toolIds": [],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-12",
+      "note": "Initial release."
+    }
+  ]
+}

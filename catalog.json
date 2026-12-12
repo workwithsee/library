@@ -694,6 +694,2175 @@
       ],
       "verified": true,
       "version": "2.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "skill",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [],
+      "description": "Check the selected agent, working folder and project grant.",
+      "files": [
+        {
+          "from": "packages/agent-readiness/1.0.0/SKILL.md",
+          "to": ".agents/skills/agent-readiness/SKILL.md"
+        }
+      ],
+      "id": "skill-agent-readiness",
+      "labels": [
+        "setup"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Agent readiness",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "agent-readiness",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "skill",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [
+        "skill-knowledge",
+        "skill-research"
+      ],
+      "description": "Evaluate claims against cited sources and prepare a decision from selected findings.",
+      "files": [
+        {
+          "from": "packages/evidence-review/1.0.0/SKILL.md",
+          "to": ".agents/skills/evidence-review/SKILL.md"
+        }
+      ],
+      "id": "skill-evidence-review",
+      "labels": [
+        "research"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Research evidence review",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "evidence-review",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "skill",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [
+        "skill-planning"
+      ],
+      "description": "Check story ownership, ordering and acceptance evidence before repairing selected records.",
+      "files": [
+        {
+          "from": "packages/plan-review/1.0.0/SKILL.md",
+          "to": ".agents/skills/plan-review/SKILL.md"
+        }
+      ],
+      "id": "skill-plan-review",
+      "labels": [
+        "planning"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Planning review",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "plan-review",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "skill",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [
+        "skill-work"
+      ],
+      "description": "Reconcile saved milestone criteria with story, execution and project-level evidence.",
+      "files": [
+        {
+          "from": "packages/milestone-evidence/1.0.0/SKILL.md",
+          "to": ".agents/skills/milestone-evidence/SKILL.md"
+        }
+      ],
+      "id": "skill-milestone-evidence",
+      "labels": [
+        "work"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Milestone completion review",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "milestone-evidence",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "skill",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [
+        "cmd-git-revision",
+        "cmd-git-working-changes"
+      ],
+      "description": "Follow a changed contract through registered repository folders at identified revisions.",
+      "files": [
+        {
+          "from": "packages/cross-repository-review/1.0.0/SKILL.md",
+          "to": ".agents/skills/cross-repository-review/SKILL.md"
+        }
+      ],
+      "id": "skill-cross-repository-review",
+      "labels": [
+        "review"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Cross-repository review",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "cross-repository-review",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "skill",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [],
+      "description": "Group command failures, reproduce a selected failure and verify a bounded repair.",
+      "files": [
+        {
+          "from": "packages/quality-triage/1.0.0/SKILL.md",
+          "to": ".agents/skills/quality-triage/SKILL.md"
+        }
+      ],
+      "id": "skill-quality-triage",
+      "labels": [
+        "quality"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Quality triage",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "quality-triage",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "skill",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [
+        "skill-workflow-authoring"
+      ],
+      "description": "Compare recorded tasks and bindings with the saved definition and assess safe retries.",
+      "files": [
+        {
+          "from": "packages/run-diagnosis/1.0.0/SKILL.md",
+          "to": ".agents/skills/run-diagnosis/SKILL.md"
+        }
+      ],
+      "id": "skill-run-diagnosis",
+      "labels": [
+        "workflows"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Workflow run diagnosis",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "run-diagnosis",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "skill",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [
+        "skill-cross-repository-review",
+        "skill-evidence-review",
+        "skill-knowledge"
+      ],
+      "description": "Locate stale references and reconcile selected project knowledge with source changes.",
+      "files": [
+        {
+          "from": "packages/knowledge-maintenance/1.0.0/SKILL.md",
+          "to": ".agents/skills/knowledge-maintenance/SKILL.md"
+        }
+      ],
+      "id": "skill-knowledge-maintenance",
+      "labels": [
+        "knowledge"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Knowledge maintenance",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "knowledge-maintenance",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "skill",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [
+        "cmd-git-history",
+        "cmd-git-revision",
+        "skill-knowledge"
+      ],
+      "description": "Prepare a time-bounded milestone update, blocker report or handoff with traceable evidence.",
+      "files": [
+        {
+          "from": "packages/project-briefing/1.0.0/SKILL.md",
+          "to": ".agents/skills/project-briefing/SKILL.md"
+        }
+      ],
+      "id": "skill-project-briefing",
+      "labels": [
+        "reporting"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Project briefing",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "project-briefing",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "skill",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [
+        "cmd-artifact-digest",
+        "cmd-git-revision"
+      ],
+      "description": "Verify candidate identity, published bytes and compatibility across an explicit upgrade pair.",
+      "files": [
+        {
+          "from": "packages/release-verification/1.0.0/SKILL.md",
+          "to": ".agents/skills/release-verification/SKILL.md"
+        }
+      ],
+      "id": "skill-release-verification",
+      "labels": [
+        "release"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Release verification",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "release-verification",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "prompt",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [
+        "skill-agent-readiness"
+      ],
+      "description": "Explain the selected command, folder instructions, skill sources and any setup findings.",
+      "files": [
+        {
+          "from": "packages/review-agent-setup/1.0.0/prompt.json",
+          "to": ".s_e_e/prompts/review-agent-setup.json"
+        }
+      ],
+      "id": "prompt-review-agent-setup",
+      "labels": [
+        "setup"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Review my agent setup",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "review-agent-setup",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "prompt",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [
+        "skill-evidence-review"
+      ],
+      "description": "Turn an open question into a scoped investigation with evidence that could change the answer.",
+      "files": [
+        {
+          "from": "packages/frame-research-question/1.0.0/prompt.json",
+          "to": ".s_e_e/prompts/frame-research-question.json"
+        }
+      ],
+      "id": "prompt-frame-research-question",
+      "labels": [
+        "research"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Frame a research question",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "frame-research-question",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "prompt",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [
+        "skill-evidence-review"
+      ],
+      "description": "Compare alternatives against common criteria and cite the findings that distinguish them.",
+      "files": [
+        {
+          "from": "packages/compare-alternatives/1.0.0/prompt.json",
+          "to": ".s_e_e/prompts/compare-alternatives.json"
+        }
+      ],
+      "id": "prompt-compare-alternatives",
+      "labels": [
+        "research"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Compare alternatives",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "compare-alternatives",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "prompt",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [
+        "skill-plan-review"
+      ],
+      "description": "Map a source record to reusable stories, owner folders and proposed acceptance evidence.",
+      "files": [
+        {
+          "from": "packages/break-into-stories/1.0.0/prompt.json",
+          "to": ".s_e_e/prompts/break-into-stories.json"
+        }
+      ],
+      "id": "prompt-break-into-stories",
+      "labels": [
+        "planning"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Break this work into stories",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "break-into-stories",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "prompt",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [
+        "skill-plan-review"
+      ],
+      "description": "Identify missing prerequisites, ownership conflicts and untestable milestone work.",
+      "files": [
+        {
+          "from": "packages/review-milestone-plan/1.0.0/prompt.json",
+          "to": ".s_e_e/prompts/review-milestone-plan.json"
+        }
+      ],
+      "id": "prompt-review-milestone-plan",
+      "labels": [
+        "planning"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Review this milestone plan",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "review-milestone-plan",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "prompt",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [
+        "skill-milestone-evidence"
+      ],
+      "description": "List the outstanding milestone criteria and the evidence needed to satisfy each one.",
+      "files": [
+        {
+          "from": "packages/explain-milestone-work/1.0.0/prompt.json",
+          "to": ".s_e_e/prompts/explain-milestone-work.json"
+        }
+      ],
+      "id": "prompt-explain-milestone-work",
+      "labels": [
+        "work"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Explain what remains in this milestone",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "explain-milestone-work",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "prompt",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [
+        "skill-cross-repository-review"
+      ],
+      "description": "Find where a changed interface is used and cite producer and consumer revisions.",
+      "files": [
+        {
+          "from": "packages/trace-change-consumers/1.0.0/prompt.json",
+          "to": ".s_e_e/prompts/trace-change-consumers.json"
+        }
+      ],
+      "id": "prompt-trace-change-consumers",
+      "labels": [
+        "review"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Trace consumers of this change",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "trace-change-consumers",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "prompt",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [
+        "skill-cross-repository-review"
+      ],
+      "description": "Check selected repository revisions for contract compatibility and report coverage.",
+      "files": [
+        {
+          "from": "packages/review-folder-compatibility/1.0.0/prompt.json",
+          "to": ".s_e_e/prompts/review-folder-compatibility.json"
+        }
+      ],
+      "id": "prompt-review-folder-compatibility",
+      "labels": [
+        "review"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Review compatibility across folders",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "review-folder-compatibility",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "prompt",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [
+        "skill-quality-triage"
+      ],
+      "description": "Group failures by cause using a recorded quality execution and its task activity.",
+      "files": [
+        {
+          "from": "packages/explain-failed-check/1.0.0/prompt.json",
+          "to": ".s_e_e/prompts/explain-failed-check.json"
+        }
+      ],
+      "id": "prompt-explain-failed-check",
+      "labels": [
+        "quality"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Explain this failed check",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "explain-failed-check",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "prompt",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [
+        "skill-quality-triage"
+      ],
+      "description": "Identify a focused command that reproduces a selected failure in its original environment.",
+      "files": [
+        {
+          "from": "packages/find-smallest-reproduction/1.0.0/prompt.json",
+          "to": ".s_e_e/prompts/find-smallest-reproduction.json"
+        }
+      ],
+      "id": "prompt-find-smallest-reproduction",
+      "labels": [
+        "quality"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Find the smallest reproduction",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "find-smallest-reproduction",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "prompt",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [
+        "skill-run-diagnosis"
+      ],
+      "description": "Locate the first causal task failure and distinguish it from downstream effects.",
+      "files": [
+        {
+          "from": "packages/explain-failed-task/1.0.0/prompt.json",
+          "to": ".s_e_e/prompts/explain-failed-task.json"
+        }
+      ],
+      "id": "prompt-explain-failed-task",
+      "labels": [
+        "workflows"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Explain this failed task",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "explain-failed-task",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "prompt",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [
+        "skill-run-diagnosis"
+      ],
+      "description": "Identify which completed actions would repeat and where an execution can resume.",
+      "files": [
+        {
+          "from": "packages/assess-retry/1.0.0/prompt.json",
+          "to": ".s_e_e/prompts/assess-retry.json"
+        }
+      ],
+      "id": "prompt-assess-retry",
+      "labels": [
+        "workflows"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Assess a retry",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "assess-retry",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "prompt",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [
+        "skill-knowledge-maintenance"
+      ],
+      "description": "Locate stored documents and decisions whose claims depend on a selected change.",
+      "files": [
+        {
+          "from": "packages/find-affected-docs/1.0.0/prompt.json",
+          "to": ".s_e_e/prompts/find-affected-docs.json"
+        }
+      ],
+      "id": "prompt-find-affected-docs",
+      "labels": [
+        "knowledge"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Which docs does this change affect?",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "find-affected-docs",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "prompt",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [
+        "skill-knowledge-maintenance"
+      ],
+      "description": "Draft replacement text for selected knowledge findings with record and section references.",
+      "files": [
+        {
+          "from": "packages/prepare-knowledge-updates/1.0.0/prompt.json",
+          "to": ".s_e_e/prompts/prepare-knowledge-updates.json"
+        }
+      ],
+      "id": "prompt-prepare-knowledge-updates",
+      "labels": [
+        "knowledge"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Prepare selected knowledge updates",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "prepare-knowledge-updates",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "prompt",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [
+        "skill-project-briefing"
+      ],
+      "description": "Summarize a milestone's verified changes and remaining criteria within a reporting window.",
+      "files": [
+        {
+          "from": "packages/brief-milestone/1.0.0/prompt.json",
+          "to": ".s_e_e/prompts/brief-milestone.json"
+        }
+      ],
+      "id": "prompt-brief-milestone",
+      "labels": [
+        "reporting"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Brief me on this milestone",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "brief-milestone",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "prompt",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [
+        "skill-project-briefing"
+      ],
+      "description": "List blocked work, the last recorded attempt and the missing dependency.",
+      "files": [
+        {
+          "from": "packages/show-blockers/1.0.0/prompt.json",
+          "to": ".s_e_e/prompts/show-blockers.json"
+        }
+      ],
+      "id": "prompt-show-blockers",
+      "labels": [
+        "reporting"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Show current blockers",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "show-blockers",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "prompt",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [
+        "skill-project-briefing"
+      ],
+      "description": "Collect the last verified state and exact resume points for a project handoff.",
+      "files": [
+        {
+          "from": "packages/prepare-handoff/1.0.0/prompt.json",
+          "to": ".s_e_e/prompts/prepare-handoff.json"
+        }
+      ],
+      "id": "prompt-prepare-handoff",
+      "labels": [
+        "reporting"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Prepare a handoff",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "prepare-handoff",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "prompt",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [
+        "skill-release-verification"
+      ],
+      "description": "Check candidate identity, source revisions and the scope of the quality result.",
+      "files": [
+        {
+          "from": "packages/inspect-release-evidence/1.0.0/prompt.json",
+          "to": ".s_e_e/prompts/inspect-release-evidence.json"
+        }
+      ],
+      "id": "prompt-inspect-release-evidence",
+      "labels": [
+        "release"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Inspect release evidence",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "inspect-release-evidence",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "prompt",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [
+        "skill-release-verification"
+      ],
+      "description": "Explain observed differences between the old and upgraded fixture using migration evidence.",
+      "files": [
+        {
+          "from": "packages/explain-upgrade-difference/1.0.0/prompt.json",
+          "to": ".s_e_e/prompts/explain-upgrade-difference.json"
+        }
+      ],
+      "id": "prompt-explain-upgrade-difference",
+      "labels": [
+        "release"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Explain an upgrade difference",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "explain-upgrade-difference",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "command",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [],
+      "description": "List staged, unstaged and untracked paths with their status in the working folder.",
+      "files": [
+        {
+          "from": "packages/git-working-changes/1.0.0/command.json",
+          "to": ".s_e_e/commands/git-working-changes.json"
+        }
+      ],
+      "id": "cmd-git-working-changes",
+      "labels": [
+        "review"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Git working changes",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [
+        "git"
+      ],
+      "slug": "git-working-changes",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "command",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [],
+      "description": "Resolve the current commit in the working folder.",
+      "files": [
+        {
+          "from": "packages/git-revision/1.0.0/command.json",
+          "to": ".s_e_e/commands/git-revision.json"
+        }
+      ],
+      "id": "cmd-git-revision",
+      "labels": [
+        "review"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Git revision",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [
+        "git"
+      ],
+      "slug": "git-revision",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "command",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [],
+      "description": "List recent commit hashes, timestamps and subjects for the working folder.",
+      "files": [
+        {
+          "from": "packages/git-history/1.0.0/command.json",
+          "to": ".s_e_e/commands/git-history.json"
+        }
+      ],
+      "id": "cmd-git-history",
+      "labels": [
+        "reporting"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Git history",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [
+        "git"
+      ],
+      "slug": "git-history",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "command",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [],
+      "description": "Run the working folder's mise quality task. Select another prompt-free command for a different toolchain.",
+      "files": [
+        {
+          "from": "packages/project-quality/1.0.0/command.json",
+          "to": ".s_e_e/commands/project-quality.json"
+        }
+      ],
+      "id": "cmd-project-quality",
+      "labels": [
+        "quality"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Project quality check",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [
+        "mise"
+      ],
+      "slug": "project-quality",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "command",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [],
+      "description": "Compute a local artifact's SHA-256 with OpenSSL.",
+      "files": [
+        {
+          "from": "packages/artifact-digest/1.0.0/command.json",
+          "to": ".s_e_e/commands/artifact-digest.json"
+        }
+      ],
+      "id": "cmd-artifact-digest",
+      "labels": [
+        "release"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Artifact digest",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [
+        "openssl"
+      ],
+      "slug": "artifact-digest",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "prompt",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [
+        "skill-agent-readiness"
+      ],
+      "description": "Read the project and folder skills through MCP from the launched agent.",
+      "files": [
+        {
+          "from": "packages/verify-project-access/1.0.0/prompt.json",
+          "to": ".s_e_e/prompts/verify-project-access.json"
+        }
+      ],
+      "id": "prompt-verify-project-access",
+      "labels": [
+        "setup"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Verify project access",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "verify-project-access",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "workflow",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [],
+      "description": "Inspect a folder's agent context and audit the selected command without launching an agent.",
+      "files": [
+        {
+          "from": "packages/inspect-project-setup/1.0.0/definition.json",
+          "to": ".s_e_e/workflows/definitions/inspect-project-setup.json"
+        }
+      ],
+      "id": "wf-inspect-project-setup",
+      "labels": [
+        "setup"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Inspect project setup",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "inspect-project-setup",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "workflow",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [
+        "prompt-verify-project-access"
+      ],
+      "description": "Launch the selected agent and verify that it can read this project and folder through MCP.",
+      "files": [
+        {
+          "from": "packages/test-agent-connection/1.0.0/definition.json",
+          "to": ".s_e_e/workflows/definitions/test-agent-connection.json"
+        }
+      ],
+      "id": "wf-test-agent-connection",
+      "labels": [
+        "setup"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Test agent connection",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "test-agent-connection",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "workflow",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [
+        "skill-evidence-review"
+      ],
+      "description": "Check page-local citations and report whether sources support each selected claim.",
+      "files": [
+        {
+          "from": "packages/review-research-evidence/1.0.0/definition.json",
+          "to": ".s_e_e/workflows/definitions/review-research-evidence.json"
+        }
+      ],
+      "id": "wf-review-research-evidence",
+      "labels": [
+        "research"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Review research evidence",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "review-research-evidence",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "workflow",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [
+        "skill-evidence-review"
+      ],
+      "description": "Draft a decision from selected research findings, alternatives and unresolved questions.",
+      "files": [
+        {
+          "from": "packages/prepare-decision/1.0.0/definition.json",
+          "to": ".s_e_e/workflows/definitions/prepare-decision.json"
+        }
+      ],
+      "id": "wf-prepare-decision",
+      "labels": [
+        "research"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Prepare a decision",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "prepare-decision",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "workflow",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [
+        "skill-plan-review"
+      ],
+      "description": "Map a source record to existing and proposed stories with ownership, dependencies and acceptance evidence.",
+      "files": [
+        {
+          "from": "packages/plan-from-document/1.0.0/definition.json",
+          "to": ".s_e_e/workflows/definitions/plan-from-document.json"
+        }
+      ],
+      "id": "wf-plan-from-document",
+      "labels": [
+        "planning"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Plan from a document",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "plan-from-document",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "workflow",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [
+        "skill-plan-review"
+      ],
+      "description": "Find dependency, ownership and evidence problems in a saved milestone plan.",
+      "files": [
+        {
+          "from": "packages/review-saved-plan/1.0.0/definition.json",
+          "to": ".s_e_e/workflows/definitions/review-saved-plan.json"
+        }
+      ],
+      "id": "wf-review-saved-plan",
+      "labels": [
+        "planning"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Review a saved plan",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "review-saved-plan",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "workflow",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [
+        "skill-plan-review"
+      ],
+      "description": "Apply specified record edits against fresh tokens and read back each result.",
+      "files": [
+        {
+          "from": "packages/apply-planning-repairs/1.0.0/definition.json",
+          "to": ".s_e_e/workflows/definitions/apply-planning-repairs.json"
+        }
+      ],
+      "id": "wf-apply-planning-repairs",
+      "labels": [
+        "planning"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Apply selected planning repairs",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "apply-planning-repairs",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "workflow",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [
+        "skill-milestone-evidence"
+      ],
+      "description": "Assess each milestone criterion against saved work and identify outstanding evidence.",
+      "files": [
+        {
+          "from": "packages/review-milestone-completion/1.0.0/definition.json",
+          "to": ".s_e_e/workflows/definitions/review-milestone-completion.json"
+        }
+      ],
+      "id": "wf-review-milestone-completion",
+      "labels": [
+        "work"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Review milestone completion",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "review-milestone-completion",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "workflow",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [
+        "cmd-git-revision",
+        "cmd-git-working-changes"
+      ],
+      "description": "Capture the working folder's current revision and staged, unstaged and untracked file status.",
+      "files": [
+        {
+          "from": "packages/inspect-repository/1.0.0/definition.json",
+          "to": ".s_e_e/workflows/definitions/inspect-repository.json"
+        }
+      ],
+      "id": "wf-inspect-repository",
+      "labels": [
+        "review"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Inspect repository changes",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "inspect-repository",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "workflow",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [
+        "skill-cross-repository-review"
+      ],
+      "description": "Trace a producer change across selected repository folders and report evidence at pinned revisions.",
+      "files": [
+        {
+          "from": "packages/review-cross-repository-change/1.0.0/definition.json",
+          "to": ".s_e_e/workflows/definitions/review-cross-repository-change.json"
+        }
+      ],
+      "id": "wf-review-cross-repository-change",
+      "labels": [
+        "review"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Review a cross-repository change",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "review-cross-repository-change",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "workflow",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [
+        "cmd-project-quality"
+      ],
+      "description": "Run the chosen prompt-free quality command in the working folder and capture its result.",
+      "files": [
+        {
+          "from": "packages/run-project-check/1.0.0/definition.json",
+          "to": ".s_e_e/workflows/definitions/run-project-check.json"
+        }
+      ],
+      "id": "wf-run-project-check",
+      "labels": [
+        "quality"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Run project check",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "run-project-check",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "workflow",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [
+        "skill-quality-triage"
+      ],
+      "description": "Group failures from an existing execution and identify focused reproductions.",
+      "files": [
+        {
+          "from": "packages/triage-failed-check/1.0.0/definition.json",
+          "to": ".s_e_e/workflows/definitions/triage-failed-check.json"
+        }
+      ],
+      "id": "wf-triage-failed-check",
+      "labels": [
+        "quality"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Triage a failed check",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "triage-failed-check",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "workflow",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [
+        "skill-quality-triage"
+      ],
+      "description": "Reproduce one selected failure, attempt one repair and verify the original project check.",
+      "files": [
+        {
+          "from": "packages/repair-selected-failure/1.0.0/definition.json",
+          "to": ".s_e_e/workflows/definitions/repair-selected-failure.json"
+        }
+      ],
+      "id": "wf-repair-selected-failure",
+      "labels": [
+        "quality"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Repair a selected failure",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "repair-selected-failure",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "workflow",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [
+        "skill-run-diagnosis"
+      ],
+      "description": "Parse the stored definition and inspect its runtime inputs, prompts and command bindings.",
+      "files": [
+        {
+          "from": "packages/check-workflow-definition/1.0.0/definition.json",
+          "to": ".s_e_e/workflows/definitions/check-workflow-definition.json"
+        }
+      ],
+      "id": "wf-check-workflow-definition",
+      "labels": [
+        "workflows"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Check a workflow definition",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "check-workflow-definition",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "workflow",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [
+        "skill-run-diagnosis"
+      ],
+      "description": "Locate the first causal task failure and assess the effect of a retry.",
+      "files": [
+        {
+          "from": "packages/diagnose-workflow-run/1.0.0/definition.json",
+          "to": ".s_e_e/workflows/definitions/diagnose-workflow-run.json"
+        }
+      ],
+      "id": "wf-diagnose-workflow-run",
+      "labels": [
+        "workflows"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Diagnose a workflow run",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "diagnose-workflow-run",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "workflow",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [
+        "skill-knowledge-maintenance"
+      ],
+      "description": "Find missing record targets and review selected Research citations in context.",
+      "files": [
+        {
+          "from": "packages/check-knowledge-references/1.0.0/definition.json",
+          "to": ".s_e_e/workflows/definitions/check-knowledge-references.json"
+        }
+      ],
+      "id": "wf-check-knowledge-references",
+      "labels": [
+        "knowledge"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Check knowledge references",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "check-knowledge-references",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "workflow",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [
+        "skill-knowledge-maintenance"
+      ],
+      "description": "Compare changed behavior with claims in selected project knowledge and propose corrections.",
+      "files": [
+        {
+          "from": "packages/review-knowledge-impact/1.0.0/definition.json",
+          "to": ".s_e_e/workflows/definitions/review-knowledge-impact.json"
+        }
+      ],
+      "id": "wf-review-knowledge-impact",
+      "labels": [
+        "knowledge"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Review knowledge affected by a change",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "review-knowledge-impact",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "workflow",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [
+        "skill-knowledge-maintenance"
+      ],
+      "description": "Update chosen records, validate edited research and read back the saved changes.",
+      "files": [
+        {
+          "from": "packages/apply-knowledge-edits/1.0.0/definition.json",
+          "to": ".s_e_e/workflows/definitions/apply-knowledge-edits.json"
+        }
+      ],
+      "id": "wf-apply-knowledge-edits",
+      "labels": [
+        "knowledge"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Apply selected knowledge edits",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "apply-knowledge-edits",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "workflow",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [
+        "skill-project-briefing"
+      ],
+      "description": "Report milestone progress, blockers or a handoff for a specified scope and time window.",
+      "files": [
+        {
+          "from": "packages/prepare-project-briefing/1.0.0/definition.json",
+          "to": ".s_e_e/workflows/definitions/prepare-project-briefing.json"
+        }
+      ],
+      "id": "wf-prepare-project-briefing",
+      "labels": [
+        "reporting"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Prepare a project briefing",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "prepare-project-briefing",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "workflow",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [
+        "cmd-artifact-digest",
+        "skill-release-verification"
+      ],
+      "description": "Verify a local candidate digest, signer, source revisions and quality evidence.",
+      "files": [
+        {
+          "from": "packages/verify-release-candidate/1.0.0/definition.json",
+          "to": ".s_e_e/workflows/definitions/verify-release-candidate.json"
+        }
+      ],
+      "id": "wf-verify-release-candidate",
+      "labels": [
+        "release"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Verify a release candidate",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "verify-release-candidate",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "workflow",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [
+        "skill-release-verification"
+      ],
+      "description": "Resolve the requested manifest entry and compare the distributed bytes with the candidate.",
+      "files": [
+        {
+          "from": "packages/verify-published-release/1.0.0/definition.json",
+          "to": ".s_e_e/workflows/definitions/verify-published-release.json"
+        }
+      ],
+      "id": "wf-verify-published-release",
+      "labels": [
+        "release"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Verify a published release",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "verify-published-release",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "workflow",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [
+        "skill-release-verification"
+      ],
+      "description": "Upgrade an isolated fixture between specified versions and compare semantic project state.",
+      "files": [
+        {
+          "from": "packages/verify-upgrade/1.0.0/definition.json",
+          "to": ".s_e_e/workflows/definitions/verify-upgrade.json"
+        }
+      ],
+      "id": "wf-verify-upgrade",
+      "labels": [
+        "release"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Verify an upgrade",
+      "releases": [
+        {
+          "date": "2026-12-12",
+          "note": "Initial release.",
+          "version": "1.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "verify-upgrade",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "1.0.0"
     }
   ],
   "schema": "see.library/v2",
@@ -723,6 +2892,178 @@
         "cmd-cursor-agent"
       ],
       "variants": []
+    },
+    {
+      "description": "Inspect an agent configuration or test a live connection to a project.",
+      "id": "project-agent-setup",
+      "name": "Project & Agent Setup",
+      "sharedPackageIds": [
+        "wf-inspect-project-setup",
+        "wf-test-agent-connection",
+        "prompt-verify-project-access",
+        "skill-agent-readiness",
+        "prompt-review-agent-setup",
+        "cmd-codex",
+        "cmd-claude-code",
+        "cmd-cursor-agent"
+      ],
+      "variants": []
+    },
+    {
+      "description": "Frame research, evaluate evidence and turn selected findings into a decision.",
+      "id": "research-decisions",
+      "name": "Research & Decisions",
+      "sharedPackageIds": [
+        "prompt-mcp-research-authoring",
+        "skill-research",
+        "prompt-mcp-decision-authoring",
+        "skill-knowledge",
+        "prompt-frame-research-question",
+        "skill-evidence-review",
+        "prompt-compare-alternatives",
+        "wf-review-research-evidence",
+        "wf-prepare-decision"
+      ],
+      "variants": []
+    },
+    {
+      "description": "Create plans, review existing stories and apply selected repairs.",
+      "id": "story-milestone-planning",
+      "name": "Story & Milestone Planning",
+      "sharedPackageIds": [
+        "prompt-mcp-story-authoring",
+        "skill-planning",
+        "prompt-mcp-milestone-authoring",
+        "prompt-break-into-stories",
+        "skill-plan-review",
+        "prompt-review-milestone-plan",
+        "wf-plan-from-document",
+        "wf-review-saved-plan",
+        "wf-apply-planning-repairs"
+      ],
+      "variants": []
+    },
+    {
+      "description": "Run assigned work and assess the evidence remaining at milestone level.",
+      "id": "story-milestone-execution",
+      "name": "Story & Milestone Execution",
+      "sharedPackageIds": [
+        "wf-work-a-story",
+        "prompt-work-assigned-story",
+        "skill-work",
+        "wf-work-milestone-stories",
+        "wf-review-milestone-completion",
+        "skill-milestone-evidence",
+        "wf-run-project-check",
+        "cmd-project-quality",
+        "prompt-explain-milestone-work"
+      ],
+      "variants": []
+    },
+    {
+      "description": "Pin repository revisions and trace changes through producers and consumers.",
+      "id": "cross-repository-change-review",
+      "name": "Cross-Repository Change Review",
+      "sharedPackageIds": [
+        "wf-inspect-repository",
+        "cmd-git-revision",
+        "cmd-git-working-changes",
+        "wf-review-cross-repository-change",
+        "skill-cross-repository-review",
+        "prompt-trace-change-consumers",
+        "prompt-review-folder-compatibility"
+      ],
+      "variants": []
+    },
+    {
+      "description": "Run a project check, diagnose a recorded failure or repair one selected cause.",
+      "id": "quality-triage-repair",
+      "name": "Quality Triage & Repair",
+      "sharedPackageIds": [
+        "wf-run-project-check",
+        "cmd-project-quality",
+        "wf-triage-failed-check",
+        "skill-quality-triage",
+        "wf-repair-selected-failure",
+        "prompt-explain-failed-check",
+        "prompt-find-smallest-reproduction"
+      ],
+      "variants": []
+    },
+    {
+      "description": "Author workflows, inspect their bindings and diagnose recorded task failures.",
+      "id": "workflow-authoring-debugging",
+      "name": "Workflow Authoring & Debugging",
+      "sharedPackageIds": [
+        "prompt-mcp-workflow-authoring",
+        "skill-workflow-authoring",
+        "wf-check-workflow-definition",
+        "skill-run-diagnosis",
+        "wf-diagnose-workflow-run",
+        "prompt-explain-failed-task",
+        "prompt-assess-retry"
+      ],
+      "variants": []
+    },
+    {
+      "description": "Review broken references and use source changes to propose and apply targeted updates.",
+      "id": "knowledge-maintenance",
+      "name": "Knowledge Maintenance",
+      "sharedPackageIds": [
+        "wf-check-knowledge-references",
+        "skill-knowledge-maintenance",
+        "skill-knowledge",
+        "skill-evidence-review",
+        "skill-research",
+        "skill-cross-repository-review",
+        "cmd-git-working-changes",
+        "cmd-git-revision",
+        "wf-review-knowledge-impact",
+        "wf-apply-knowledge-edits",
+        "wf-review-research-evidence",
+        "wf-inspect-repository",
+        "prompt-mcp-knowledge-authoring",
+        "prompt-find-affected-docs",
+        "prompt-prepare-knowledge-updates"
+      ],
+      "variants": []
+    },
+    {
+      "description": "Prepare milestone updates, blocker reports and handoffs from time-bounded evidence.",
+      "id": "project-briefings-handoffs",
+      "name": "Project Briefings & Handoffs",
+      "sharedPackageIds": [
+        "wf-prepare-project-briefing",
+        "skill-project-briefing",
+        "skill-knowledge",
+        "cmd-git-history",
+        "cmd-git-revision",
+        "prompt-brief-milestone",
+        "prompt-show-blockers",
+        "prompt-prepare-handoff",
+        "prompt-mcp-knowledge-authoring"
+      ],
+      "variants": []
+    },
+    {
+      "description": "Check a candidate, its publication and a disposable upgrade against recorded evidence.",
+      "id": "release-upgrade-verification",
+      "name": "Release & Upgrade Verification",
+      "sharedPackageIds": [
+        "wf-verify-release-candidate",
+        "cmd-artifact-digest",
+        "skill-release-verification",
+        "cmd-git-revision",
+        "wf-verify-published-release",
+        "wf-verify-upgrade",
+        "wf-run-project-check",
+        "cmd-project-quality",
+        "wf-inspect-repository",
+        "cmd-git-working-changes",
+        "prompt-inspect-release-evidence",
+        "prompt-explain-upgrade-difference"
+      ],
+      "variants": []
     }
   ],
   "tools": [
@@ -742,5 +3083,5 @@
       "name": "Cursor"
     }
   ],
-  "updated": "2026-12-12T12:00:47.603Z"
+  "updated": "2026-12-12T12:46:49.939Z"
 }

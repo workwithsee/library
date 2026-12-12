@@ -1,0 +1,6 @@
+{
+  "id": "work-assigned-story",
+  "name": "Work the assigned story",
+  "version": 1,
+  "content": "Work story {{runtime.story_id}} in project {{project.id}}. Use the working folder {{project.working_folder_path}} and the Work skill at {{project.storage_folder_root}}/.agents/skills/work/SKILL.md.\n\nRead the assigned story and its current milestone and dependencies from S.E.E. If the saved record already meets every criterion and is Done, report the existing result. Otherwise implement the scoped change, record evidence against each criterion, and read back the saved status and criteria. For a blocker, preserve the exact reason and outstanding checks in the story.\n\nPrevious verification feedback, if present:\n{{runtime.story_repair_feedback}}"
+}

@@ -2,13 +2,14 @@
   "id": "prompt-mcp-milestone-authoring",
   "slug": "mcp-milestone-authoring",
   "category": "prompt",
-  "name": "Author a milestone via MCP",
-  "description": "Author milestone records through the project’s S.E.E. MCP tools.",
+  "name": "Create a milestone",
+  "description": "Define a milestone outcome, its completion criteria and any existing member stories.",
   "labels": [
-    "prompt",
-    "authoring"
+    "planning"
   ],
-  "dependencies": [],
+  "dependencies": [
+    "skill-planning"
+  ],
   "toolIds": [],
   "usageContexts": [
     "standalone"
@@ -18,9 +19,9 @@
   },
   "releases": [
     {
-      "version": "1.0.0",
-      "date": "2026-12-04",
-      "note": "Move the MCP authoring prompt from the application into the Library."
+      "version": "2.0.0",
+      "date": "2026-12-12",
+      "note": "Complete S.E.E. Starter release."
     }
   ]
 }

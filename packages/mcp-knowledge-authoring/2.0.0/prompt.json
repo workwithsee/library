@@ -1,0 +1,19 @@
+{
+  "id": "mcp-knowledge-authoring",
+  "name": "Write a project doc",
+  "version": 1,
+  "mcp_name": "knowledge-authoring",
+  "mcp_arguments": [
+    {
+      "name": "material",
+      "description": "The subject, source material and desired document.",
+      "required": true
+    },
+    {
+      "name": "audience",
+      "description": "Who will use the document.",
+      "required": false
+    }
+  ],
+  "content": "Write a project document from the material. Organize it for the supplied audience, retain source references, and mark unresolved questions. Save it with knowledge_doc_create, read it back, and return its id and title.\n\nUse project {{project.id}} for the S.E.E. MCP calls. Read the installed knowledge skill at {{project.storage_folder_root}}/.agents/skills/knowledge/SKILL.md.\n\nThe subject, source material and desired document.\n{{arguments.material}}\n\nWho will use the document.\n{{arguments.audience}}"
+}

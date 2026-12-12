@@ -1,47 +1,27 @@
 {
-  "id": "bundle-work-milestone-stories",
+  "id": "wf-work-milestone-stories",
   "slug": "work-milestone-stories",
-  "category": "bundle",
+  "category": "workflow",
   "name": "Work milestone stories",
-  "description": "Select unfinished milestone stories natively, verify saved completion with bounded retries and blockers, then require one final quality pass.",
+  "description": "Work unfinished milestone stories in project order, stop on an open prerequisite, and show the remaining milestone checks.",
   "labels": [
-    "bulk",
-    "milestone",
-    "story"
+    "work"
   ],
-  "dependencies": [],
+  "dependencies": [
+    "prompt-work-assigned-story"
+  ],
   "toolIds": [],
-  "releases": [
-    {
-      "version": "1.0.0",
-      "date": "2026-09-01",
-      "note": "Initial catalog release."
-    },
-    {
-      "version": "1.0.1",
-      "date": "2026-10-20",
-      "note": "Store-backed story work with saved completion and a final repository check."
-    },
-    {
-      "version": "1.1.0",
-      "date": "2026-11-06",
-      "note": "Native unfinished-story selection, bounded repair and saved Done/all-checked verification, explicit blockers and one final repository command. Customized installs require an explicit overwrite upgrade."
-    },
-    {
-      "version": "1.1.1",
-      "date": "2026-11-28",
-      "note": "Use registered working folder IDs and target-project bindings."
-    },
-    {
-      "version": "1.1.2",
-      "date": "2026-12-02",
-      "note": "Use canonical Working folder and Project storage command contracts."
-    }
-  ],
   "usageContexts": [
     "standalone"
   ],
   "cliScope": {
     "scope": "any"
-  }
+  },
+  "releases": [
+    {
+      "version": "2.0.0",
+      "date": "2026-12-12",
+      "note": "Complete S.E.E. Starter release."
+    }
+  ]
 }

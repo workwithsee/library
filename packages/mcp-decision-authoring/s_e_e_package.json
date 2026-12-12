@@ -1,0 +1,27 @@
+{
+  "id": "prompt-mcp-decision-authoring",
+  "slug": "mcp-decision-authoring",
+  "category": "prompt",
+  "name": "Record a decision",
+  "description": "Capture a choice, its rationale and consequences in a project decision record.",
+  "labels": [
+    "knowledge"
+  ],
+  "dependencies": [
+    "skill-knowledge"
+  ],
+  "toolIds": [],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  },
+  "releases": [
+    {
+      "version": "2.0.0",
+      "date": "2026-12-12",
+      "note": "Complete S.E.E. Starter release."
+    }
+  ]
+}

@@ -1,5 +1,0 @@
-{
-  "id": "work-story-retry-guidance",
-  "name": "Resolve the previous story attempt failure",
-  "content": "Check prior feedback against the saved story and current code. Use it as evidence, then fix and verify the affected behavior. Change approach if the same failure recurs."
-}

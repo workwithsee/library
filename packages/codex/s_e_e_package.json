@@ -3,6 +3,7 @@
   "slug": "codex",
   "category": "command",
   "name": "Codex",
+  "description": "Run Codex in the working folder. Requires codex on the S.E.E. server's PATH.",
   "labels": [
     "command"
   ],
@@ -21,10 +22,9 @@
   },
   "releases": [
     {
-      "version": "1.0.0",
-      "date": "2026-12-04",
-      "note": "Add a portable Codex command with JSON event output and stdin prompt delivery."
+      "version": "2.0.0",
+      "date": "2026-12-12",
+      "note": "Complete S.E.E. Starter release."
     }
-  ],
-  "description": "Run Codex in the working folder. Requires codex on the S.E.E. server's PATH."
+  ]
 }

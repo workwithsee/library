@@ -1,0 +1,19 @@
+{
+  "id": "mcp-draft-authoring",
+  "name": "Capture a draft",
+  "version": 1,
+  "mcp_name": "draft-authoring",
+  "mcp_arguments": [
+    {
+      "name": "text",
+      "description": "Original text to capture.",
+      "required": true
+    },
+    {
+      "name": "title",
+      "description": "Optional draft title.",
+      "required": false
+    }
+  ],
+  "content": "Save the supplied text as raw_text using knowledge_draft_create. Preserve its wording and use the supplied title if present. Read the saved draft back and return its id and title.\n\nUse project {{project.id}} for the S.E.E. MCP calls. Read the installed knowledge skill at {{project.storage_folder_root}}/.agents/skills/knowledge/SKILL.md.\n\nOriginal text to capture.\n{{arguments.text}}\n\nOptional draft title.\n{{arguments.title}}"
+}

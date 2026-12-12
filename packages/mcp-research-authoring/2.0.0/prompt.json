@@ -1,0 +1,19 @@
+{
+  "id": "mcp-research-authoring",
+  "name": "Create a research document",
+  "version": 1,
+  "mcp_name": "research-authoring",
+  "mcp_arguments": [
+    {
+      "name": "question",
+      "description": "The research question or requested investigation.",
+      "required": true
+    },
+    {
+      "name": "sources",
+      "description": "Starting sources or evidence constraints.",
+      "required": false
+    }
+  ],
+  "content": "Create a Research document answering the question. Follow the indicated source constraints. Record the evidence used, cite it in the relevant sections, and identify unresolved questions. Validate and read back the saved research. Return its id, findings and validation result.\n\nUse project {{project.id}} for the S.E.E. MCP calls. Read the installed research skill at {{project.storage_folder_root}}/.agents/skills/research/SKILL.md.\n\nThe research question or requested investigation.\n{{arguments.question}}\n\nStarting sources or evidence constraints.\n{{arguments.sources}}"
+}

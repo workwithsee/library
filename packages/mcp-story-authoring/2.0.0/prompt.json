@@ -1,0 +1,19 @@
+{
+  "id": "mcp-story-authoring",
+  "name": "Create a story",
+  "version": 1,
+  "mcp_name": "story-authoring",
+  "mcp_arguments": [
+    {
+      "name": "outcome",
+      "description": "What should change and how will someone recognize success?",
+      "required": true
+    },
+    {
+      "name": "milestone_id",
+      "description": "Existing milestone to link, if applicable.",
+      "required": false
+    }
+  ],
+  "content": "Create one story for the requested outcome. Verify relevant project context, add observable criteria, and link the supplied milestone if present. Read back the new story and return its id, title and criteria.\n\nUse project {{project.id}} for the S.E.E. MCP calls. Read the installed planning skill at {{project.storage_folder_root}}/.agents/skills/planning/SKILL.md.\n\nWhat should change and how will someone recognize success?\n{{arguments.outcome}}\n\nExisting milestone to link, if applicable.\n{{arguments.milestone_id}}"
+}

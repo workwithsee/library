@@ -2,13 +2,14 @@
   "id": "prompt-mcp-research-authoring",
   "slug": "mcp-research-authoring",
   "category": "prompt",
-  "name": "Author research",
-  "description": "Author research records through the project’s S.E.E. MCP tools.",
+  "name": "Create a research document",
+  "description": "Investigate a question and save findings with citations in a Research document.",
   "labels": [
-    "prompt",
-    "authoring"
+    "research"
   ],
-  "dependencies": [],
+  "dependencies": [
+    "skill-research"
+  ],
   "toolIds": [],
   "usageContexts": [
     "standalone"
@@ -18,9 +19,9 @@
   },
   "releases": [
     {
-      "version": "1.0.0",
-      "date": "2026-12-04",
-      "note": "Move the MCP authoring prompt from the application into the Library."
+      "version": "2.0.0",
+      "date": "2026-12-12",
+      "note": "Complete S.E.E. Starter release."
     }
   ]
 }

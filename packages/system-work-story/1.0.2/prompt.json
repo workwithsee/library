@@ -1,6 +1,0 @@
-{
-  "id": "system-work-story",
-  "name": "Work story (/work skill)",
-  "content": "Implement story {{runtime.story_id}} in `{{project.working_folder_path}}` for {{project.id}}. Follow the Project storage and Working folder `AGENTS.md` and `{{project.storage_folder_root}}/.agents/skills/work/SKILL.md`. Report the saved story outcome and any unmet criteria.",
-  "created_at": "2026-09-29T00:00:00Z"
-}

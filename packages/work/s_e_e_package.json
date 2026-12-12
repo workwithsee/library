@@ -2,41 +2,24 @@
   "id": "skill-work",
   "slug": "work",
   "category": "skill",
-  "name": "work",
-  "description": "Implement an existing S.E.E. story against its plan and acceptance criteria through the project store.",
+  "name": "Work",
+  "description": "Implement an assigned S.E.E. story and record verification evidence against its saved criteria.",
   "labels": [
-    "skill"
+    "work"
   ],
   "dependencies": [],
-  "toolIds": [
-    "claude",
-    "cursor"
-  ],
+  "toolIds": [],
   "usageContexts": [
     "standalone"
   ],
   "cliScope": {
-    "scope": "specific",
-    "cliIds": [
-      "claude",
-      "cursor"
-    ]
+    "scope": "any"
   },
   "releases": [
     {
-      "version": "1.0.0",
-      "date": "2026-09-01",
-      "note": "Initial catalog release."
-    },
-    {
-      "version": "1.0.1",
-      "date": "2026-09-29",
-      "note": "Use store tools and repository-specific verification."
-    },
-    {
-      "version": "1.0.2",
-      "date": "2026-10-20",
-      "note": "Resolve the project from the S.E.E. section of AGENTS.md and statuses from the stories config."
+      "version": "2.0.0",
+      "date": "2026-12-12",
+      "note": "Complete S.E.E. Starter release."
     }
   ]
 }

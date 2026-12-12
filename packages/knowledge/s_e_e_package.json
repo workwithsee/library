@@ -1,0 +1,25 @@
+{
+  "id": "skill-knowledge",
+  "slug": "knowledge",
+  "category": "skill",
+  "name": "Knowledge",
+  "description": "Capture drafts, write project documents and record decisions in S.E.E. Knowledge.",
+  "labels": [
+    "knowledge"
+  ],
+  "dependencies": [],
+  "toolIds": [],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  },
+  "releases": [
+    {
+      "version": "2.0.0",
+      "date": "2026-12-12",
+      "note": "Complete S.E.E. Starter release."
+    }
+  ]
+}

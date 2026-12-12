@@ -1,0 +1,27 @@
+{
+  "id": "wf-work-a-story",
+  "slug": "work-a-story",
+  "category": "workflow",
+  "name": "Work a story",
+  "description": "Work one story in the selected folder and verify its saved status and acceptance criteria.",
+  "labels": [
+    "work"
+  ],
+  "dependencies": [
+    "prompt-work-assigned-story"
+  ],
+  "toolIds": [],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  },
+  "releases": [
+    {
+      "version": "2.0.0",
+      "date": "2026-12-12",
+      "note": "Complete S.E.E. Starter release."
+    }
+  ]
+}

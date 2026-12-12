@@ -1,0 +1,25 @@
+{
+  "id": "skill-research",
+  "slug": "research",
+  "category": "skill",
+  "name": "Research",
+  "description": "Create source-backed research documents, pages and sections in S.E.E. Research.",
+  "labels": [
+    "research"
+  ],
+  "dependencies": [],
+  "toolIds": [],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  },
+  "releases": [
+    {
+      "version": "2.0.0",
+      "date": "2026-12-12",
+      "note": "Complete S.E.E. Starter release."
+    }
+  ]
+}

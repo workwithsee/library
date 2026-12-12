@@ -1,0 +1,19 @@
+{
+  "id": "mcp-milestone-authoring",
+  "name": "Create a milestone",
+  "version": 1,
+  "mcp_name": "milestone-authoring",
+  "mcp_arguments": [
+    {
+      "name": "outcome",
+      "description": "Outcome this milestone should deliver.",
+      "required": true
+    },
+    {
+      "name": "story_ids",
+      "description": "Existing member story ids, if known.",
+      "required": false
+    }
+  ],
+  "content": "Create a milestone for the outcome. Inspect supplied story ids, link the confirmed members, and add milestone criteria appropriate to the requested evidence. Read back the milestone and report its id, members and open criteria.\n\nUse project {{project.id}} for the S.E.E. MCP calls. Read the installed planning skill at {{project.storage_folder_root}}/.agents/skills/planning/SKILL.md.\n\nOutcome this milestone should deliver.\n{{arguments.outcome}}\n\nExisting member story ids, if known.\n{{arguments.story_ids}}"
+}

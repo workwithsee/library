@@ -2,13 +2,14 @@
   "id": "prompt-mcp-workflow-authoring",
   "slug": "mcp-workflow-authoring",
   "category": "prompt",
-  "name": "Author a workflow via MCP",
-  "description": "Author workflow records through the project’s S.E.E. MCP tools.",
+  "name": "Create a workflow",
+  "description": "Create a validated workflow definition with explicit inputs and a checkable result.",
   "labels": [
-    "prompt",
-    "authoring"
+    "workflow-authoring"
   ],
-  "dependencies": [],
+  "dependencies": [
+    "skill-workflow-authoring"
+  ],
   "toolIds": [],
   "usageContexts": [
     "standalone"
@@ -18,9 +19,9 @@
   },
   "releases": [
     {
-      "version": "1.0.0",
-      "date": "2026-12-04",
-      "note": "Move the MCP authoring prompt from the application into the Library."
+      "version": "2.0.0",
+      "date": "2026-12-12",
+      "note": "Complete S.E.E. Starter release."
     }
   ]
 }

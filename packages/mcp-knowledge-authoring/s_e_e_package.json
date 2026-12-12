@@ -2,13 +2,14 @@
   "id": "prompt-mcp-knowledge-authoring",
   "slug": "mcp-knowledge-authoring",
   "category": "prompt",
-  "name": "Author knowledge docs",
-  "description": "Author knowledge records through the project’s S.E.E. MCP tools.",
+  "name": "Write a project doc",
+  "description": "Write a durable project document from supplied material for its intended readers.",
   "labels": [
-    "prompt",
-    "authoring"
+    "knowledge"
   ],
-  "dependencies": [],
+  "dependencies": [
+    "skill-knowledge"
+  ],
   "toolIds": [],
   "usageContexts": [
     "standalone"
@@ -18,9 +19,9 @@
   },
   "releases": [
     {
-      "version": "1.0.0",
-      "date": "2026-12-04",
-      "note": "Move the MCP authoring prompt from the application into the Library."
+      "version": "2.0.0",
+      "date": "2026-12-12",
+      "note": "Complete S.E.E. Starter release."
     }
   ]
 }

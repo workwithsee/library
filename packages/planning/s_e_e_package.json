@@ -1,0 +1,25 @@
+{
+  "id": "skill-planning",
+  "slug": "planning",
+  "category": "skill",
+  "name": "Planning",
+  "description": "Author stories, milestones, acceptance criteria and dependencies in S.E.E. Planning.",
+  "labels": [
+    "planning"
+  ],
+  "dependencies": [],
+  "toolIds": [],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  },
+  "releases": [
+    {
+      "version": "2.0.0",
+      "date": "2026-12-12",
+      "note": "Complete S.E.E. Starter release."
+    }
+  ]
+}

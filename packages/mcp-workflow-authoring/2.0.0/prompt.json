@@ -1,0 +1,19 @@
+{
+  "id": "mcp-workflow-authoring",
+  "name": "Create a workflow",
+  "version": 1,
+  "mcp_name": "workflow-authoring",
+  "mcp_arguments": [
+    {
+      "name": "purpose",
+      "description": "What the workflow should do and how to recognize success.",
+      "required": true
+    },
+    {
+      "name": "inputs",
+      "description": "Expected launch inputs, existing prompts or commands, and other constraints.",
+      "required": false
+    }
+  ],
+  "content": "Author a workflow for the requested purpose. Resolve its references, validate the definition with workflow_parse, save it with workflow_save, then read it back. Return its id, inputs and required bindings.\n\nUse project {{project.id}} for the S.E.E. MCP calls. Read the installed workflow-authoring skill at {{project.storage_folder_root}}/.agents/skills/workflow-authoring/SKILL.md.\n\nWhat the workflow should do and how to recognize success.\n{{arguments.purpose}}\n\nExpected launch inputs, existing prompts or commands, and other constraints.\n{{arguments.inputs}}"
+}

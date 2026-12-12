@@ -2,13 +2,14 @@
   "id": "prompt-mcp-story-authoring",
   "slug": "mcp-story-authoring",
   "category": "prompt",
-  "name": "Author a story via MCP",
-  "description": "Author story records through the project’s S.E.E. MCP tools.",
+  "name": "Create a story",
+  "description": "Turn a requested outcome into one story with verifiable acceptance criteria.",
   "labels": [
-    "prompt",
-    "authoring"
+    "planning"
   ],
-  "dependencies": [],
+  "dependencies": [
+    "skill-planning"
+  ],
   "toolIds": [],
   "usageContexts": [
     "standalone"
@@ -18,9 +19,9 @@
   },
   "releases": [
     {
-      "version": "1.0.0",
-      "date": "2026-12-04",
-      "note": "Move the MCP authoring prompt from the application into the Library."
+      "version": "2.0.0",
+      "date": "2026-12-12",
+      "note": "Complete S.E.E. Starter release."
     }
   ]
 }

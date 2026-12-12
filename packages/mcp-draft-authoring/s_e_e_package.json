@@ -1,0 +1,27 @@
+{
+  "id": "prompt-mcp-draft-authoring",
+  "slug": "mcp-draft-authoring",
+  "category": "prompt",
+  "name": "Capture a draft",
+  "description": "Save supplied text as a project draft while preserving the original wording.",
+  "labels": [
+    "knowledge"
+  ],
+  "dependencies": [
+    "skill-knowledge"
+  ],
+  "toolIds": [],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  },
+  "releases": [
+    {
+      "version": "2.0.0",
+      "date": "2026-12-12",
+      "note": "Complete S.E.E. Starter release."
+    }
+  ]
+}

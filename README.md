@@ -1,7 +1,11 @@
 # S.E.E. Official Library
 
-The Official Library distributes versioned workflows, prompts, skills, commands,
-bundles, and cycles for [S.E.E.](https://workwithsee.com/).
+The Official Library offers one Stack, **Complete S.E.E. Starter**. Install the Stack during project setup or choose individual packages from the Library.
+
+- Five skills cover Planning, Knowledge, Research, Work and Workflow authoring.
+- Seven MCP prompts create stories, milestones, drafts, project docs, decisions, research documents and workflows.
+- **Work a story** and **Work milestone stories** share the **Work the assigned story** prompt. Both use the chosen working folder and agent command. They use `jq` to check prerequisites and saved story completion. The milestone workflow selects unfinished members and reads back milestone progress.
+- Codex, Claude Code and Cursor Agent are available as separate command definitions. Installing the Stack leaves the default command choice to the project.
 
 - [Catalog manifest](https://workwithsee.github.io/library/catalog.json) uses `see.library/v2`.
 - Packages are published at `https://workwithsee.github.io/library/packages/{slug}/{version}/{file}`.
@@ -42,14 +46,15 @@ the content root.
 ```sh
 mise run validate          # Read-only catalog and payload validation
 mise run catalog           # Regenerate catalog.json
-mise run harvest           # Import payloads from ../project
+mise run harvest           # Refresh packages opted into project import
 mise run discover-bundles  # Print bundle IDs and member edges
 mise run build             # Validate and stage the Pages artifact
 mise run site-smoke-pages  # Check staged catalog and package URLs
 ```
 
-To add a package, place its payload and metadata in `packages/` and run `mise run catalog`.
-Commit the payload, metadata, and generated catalog together.
+To add a package, place its versioned payload and `s_e_e_package.json` in `packages/`, add its file map to `catalog.json`, then run `mise run catalog`. Stack membership lives in `scripts/stacks.json`.
+
+The Starter payloads are maintained here. For a project-maintained package, set `harvestFromProject` to `true` in its package metadata. Harvest copies the project's declared install paths into that package's existing file map.
 
 ## GitHub Pages
 

@@ -1,0 +1,19 @@
+{
+  "id": "mcp-decision-authoring",
+  "name": "Record a decision",
+  "version": 1,
+  "mcp_name": "decision-authoring",
+  "mcp_arguments": [
+    {
+      "name": "decision",
+      "description": "The decision that was made.",
+      "required": true
+    },
+    {
+      "name": "context",
+      "description": "Rationale, alternatives and consequences, if known.",
+      "required": false
+    }
+  ],
+  "content": "Record the stated choice and supplied context with knowledge_decision_create. Preserve the distinction between the agreed decision and any open questions. Read it back and return its id and title.\n\nUse project {{project.id}} for the S.E.E. MCP calls. Read the installed knowledge skill at {{project.storage_folder_root}}/.agents/skills/knowledge/SKILL.md.\n\nThe decision that was made.\n{{arguments.decision}}\n\nRationale, alternatives and consequences, if known.\n{{arguments.context}}"
+}

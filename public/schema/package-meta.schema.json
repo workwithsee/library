@@ -37,6 +37,11 @@
     "description": {
       "type": "string"
     },
+    "harvestFromProject": {
+      "type": "boolean",
+      "default": false,
+      "description": "Refresh this package's declared files from project storage when running harvest."
+    },
     "labels": {
       "type": "array",
       "items": {

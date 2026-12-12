@@ -1,0 +1,27 @@
+{
+  "id": "prompt-work-assigned-story",
+  "slug": "work-assigned-story",
+  "category": "prompt",
+  "name": "Work the assigned story",
+  "description": "Shared worker instructions for story and milestone runs.",
+  "labels": [
+    "work"
+  ],
+  "dependencies": [
+    "skill-work"
+  ],
+  "toolIds": [],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  },
+  "releases": [
+    {
+      "version": "2.0.0",
+      "date": "2026-12-12",
+      "note": "Complete S.E.E. Starter release."
+    }
+  ]
+}

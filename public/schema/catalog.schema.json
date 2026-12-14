@@ -277,6 +277,62 @@
           "items": {
             "$ref": "#/definitions/variant"
           }
+        },
+        "upgrades": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "publisher",
+              "price",
+              "updateTerms",
+              "adds",
+              "detailsUrl"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "publisher": {
+                "type": "string",
+                "minLength": 1
+              },
+              "price": {
+                "type": "string",
+                "minLength": 1
+              },
+              "updateTerms": {
+                "type": "string",
+                "minLength": 1
+              },
+              "adds": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "sharedPackageIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "detailsUrl": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https://"
+              },
+              "includedStackId": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
         }
       }
     },

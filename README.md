@@ -75,6 +75,12 @@ To add a package, place its versioned payload and `s_e_e_package.json` in `packa
 
 The Starter payloads are maintained here. For a project-maintained package, set `harvestFromProject` to `true` in its package metadata. Harvest copies the project's declared install paths into that package's existing file map.
 
+### Optional upgrade offers
+
+A Stack in `scripts/stacks.json` may declare `upgrades`. Each offer names its publisher, price, additions, update terms, and HTTPS publisher page. Use `sharedPackageIds` for packages the user may already have. Review the fields in [the catalog schema](public/schema/catalog.schema.json).
+
+An organization-specific catalog can set `includedStackId` when its publisher already grants access to that Stack. The target must be a different Stack supplied by the same source. Deliver protected catalogs and payloads through the publisher's access controls. The comparison links to the included Stack or to the publisher's offer page. A package update never triggers a purchase.
+
 ## GitHub Pages
 
 The Pages workflow publishes `LICENSE`, `catalog.json`, `packages/`, and machine-readable

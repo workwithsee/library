@@ -287,14 +287,23 @@
       ]
     },
     "knowledge_research_list_request_schema": {
-      "required": [
-        "project"
-      ],
+      "not": {
+        "required": [
+          "document",
+          "research_id"
+        ]
+      },
       "title": "List",
       "type": "object",
       "properties": {
         "project": {
           "$ref": "#/$defs/ResearchRecordKey"
+        },
+        "research_id": {
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "query": {
           "type": [
@@ -332,13 +341,26 @@
           "items": {
             "$ref": "#/$defs/FilterPredicate"
           }
+        },
+        "document": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Legacy spelling for research_id. Supply one spelling only."
         }
       },
-      "additionalProperties": false
+      "additionalProperties": false,
+      "required": [
+        "project"
+      ]
     },
     "DocumentSummary": {
       "type": "object",
       "properties": {
+        "research_id": {
+          "type": "string"
+        },
         "document": {
           "type": "string"
         },
@@ -364,6 +386,7 @@
         }
       },
       "required": [
+        "research_id",
         "document",
         "title",
         "short_description",
@@ -400,10 +423,12 @@
       }
     },
     "knowledge_research_search_request_schema": {
-      "required": [
-        "project",
-        "query"
-      ],
+      "not": {
+        "required": [
+          "document",
+          "research_id"
+        ]
+      },
       "title": "Search",
       "type": "object",
       "properties": {
@@ -420,7 +445,7 @@
             "null"
           ]
         },
-        "document": {
+        "research_id": {
           "type": [
             "string",
             "null"
@@ -446,13 +471,27 @@
             "string",
             "null"
           ]
+        },
+        "document": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Legacy spelling for research_id. Supply one spelling only."
         }
       },
-      "additionalProperties": false
+      "additionalProperties": false,
+      "required": [
+        "project",
+        "query"
+      ]
     },
     "SearchHit": {
       "type": "object",
       "properties": {
+        "research_id": {
+          "type": "string"
+        },
         "document": {
           "type": "string"
         },
@@ -470,6 +509,7 @@
         }
       },
       "required": [
+        "research_id",
         "document",
         "page",
         "section",
@@ -521,6 +561,53 @@
       },
       "additionalProperties": false
     },
+    "SourceAvailability": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "link": {
+          "type": "string"
+        },
+        "availability": {
+          "type": "string"
+        },
+        "read": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SearchRead"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "link",
+        "availability"
+      ]
+    },
+    "SearchRead": {
+      "type": "object",
+      "properties": {
+        "tool": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "tool"
+      ],
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
     "knowledge_research_get_response_schema": {
       "required": [
         "project",
@@ -532,6 +619,12 @@
       "title": "RecordResponse_RootMetadata",
       "type": "object",
       "properties": {
+        "supporting_sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SourceAvailability"
+          }
+        },
         "project": {
           "$ref": "#/$defs/ResearchRecordKey"
         },
@@ -605,6 +698,12 @@
       "title": "RecordResponse_RootMetadata",
       "type": "object",
       "properties": {
+        "supporting_sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SourceAvailability"
+          }
+        },
         "project": {
           "$ref": "#/$defs/ResearchRecordKey"
         },
@@ -682,6 +781,12 @@
       "title": "RecordResponse_RootMetadata",
       "type": "object",
       "properties": {
+        "supporting_sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SourceAvailability"
+          }
+        },
         "project": {
           "$ref": "#/$defs/ResearchRecordKey"
         },
@@ -826,6 +931,9 @@
     "PageSummary": {
       "type": "object",
       "properties": {
+        "research_id": {
+          "type": "string"
+        },
         "document": {
           "type": "string"
         },
@@ -853,6 +961,7 @@
         }
       },
       "required": [
+        "research_id",
         "document",
         "page",
         "title",
@@ -921,6 +1030,12 @@
       "title": "RecordResponse_PageMetadata",
       "type": "object",
       "properties": {
+        "supporting_sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SourceAvailability"
+          }
+        },
         "project": {
           "$ref": "#/$defs/ResearchRecordKey"
         },
@@ -1002,6 +1117,12 @@
       "title": "RecordResponse_PageMetadata",
       "type": "object",
       "properties": {
+        "supporting_sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SourceAvailability"
+          }
+        },
         "project": {
           "$ref": "#/$defs/ResearchRecordKey"
         },
@@ -1083,6 +1204,12 @@
       "title": "RecordResponse_PageMetadata",
       "type": "object",
       "properties": {
+        "supporting_sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SourceAvailability"
+          }
+        },
         "project": {
           "$ref": "#/$defs/ResearchRecordKey"
         },
@@ -1239,6 +1366,9 @@
     "SectionSummary": {
       "type": "object",
       "properties": {
+        "research_id": {
+          "type": "string"
+        },
         "document": {
           "type": "string"
         },
@@ -1266,6 +1396,7 @@
         }
       },
       "required": [
+        "research_id",
         "document",
         "page",
         "section",
@@ -1338,6 +1469,12 @@
       "title": "RecordResponse_SectionMetadata",
       "type": "object",
       "properties": {
+        "supporting_sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SourceAvailability"
+          }
+        },
         "project": {
           "$ref": "#/$defs/ResearchRecordKey"
         },
@@ -1423,6 +1560,12 @@
       "title": "RecordResponse_SectionMetadata",
       "type": "object",
       "properties": {
+        "supporting_sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SourceAvailability"
+          }
+        },
         "project": {
           "$ref": "#/$defs/ResearchRecordKey"
         },
@@ -1508,6 +1651,12 @@
       "title": "RecordResponse_SectionMetadata",
       "type": "object",
       "properties": {
+        "supporting_sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SourceAvailability"
+          }
+        },
         "project": {
           "$ref": "#/$defs/ResearchRecordKey"
         },
@@ -1665,6 +1814,12 @@
       "title": "RecordResponse_PageMetadata",
       "type": "object",
       "properties": {
+        "supporting_sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SourceAvailability"
+          }
+        },
         "project": {
           "$ref": "#/$defs/ResearchRecordKey"
         },

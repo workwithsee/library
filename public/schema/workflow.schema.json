@@ -305,6 +305,9 @@
           "$ref": "#/definitions/GitActionFunction"
         },
         {
+          "$ref": "#/definitions/SeeReadsFunction"
+        },
+        {
           "$ref": "#/definitions/SeeActionFunction"
         },
         {
@@ -611,6 +614,52 @@
               ]
             }
           ]
+        }
+      }
+    },
+    "SeeReadsFunction": {
+      "type": "object",
+      "description": "Fetch named, independent project reads concurrently. Each output key holds the corresponding tool result. A failed required read fails the task. Use separate dependent tasks when one read needs an earlier result.",
+      "required": [
+        "name",
+        "input"
+      ],
+      "properties": {
+        "name": {
+          "const": "s_e_e_reads"
+        },
+        "input": {
+          "type": "object",
+          "required": [
+            "reads"
+          ],
+          "properties": {
+            "reads": {
+              "type": "object",
+              "minProperties": 1,
+              "propertyNames": {
+                "minLength": 1
+              },
+              "additionalProperties": {
+                "type": "object",
+                "required": [
+                  "tool",
+                  "arguments"
+                ],
+                "properties": {
+                  "tool": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "arguments": {
+                    "type": "object"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false
         }
       }
     },

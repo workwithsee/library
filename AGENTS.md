@@ -12,19 +12,29 @@ Read [project storage AGENTS.md](../project/AGENTS.md) for shared rules, includi
 For S.E.E. project records, use the `see` MCP server and pass `project: "s-e-e"` on every `see` tool call. Prefer named tools. If MCP is unavailable, report a blocker. Never edit `../project/.s_e_e/` directly.
 For writes that require a `conflict_token`, use the latest token and re-read on conflict before retrying. Read back saved changes. Keep repository rules outside this generated section.
 
+Use the supplied workspace paths and instruction files. Read the shared and working-folder instructions. Never guess a parent directory or repository layout. Request workspace-layout only for missing context or additional folders.
+
+Use supplied references first. Read relevant entries directly with their tool arguments. Ignore unrelated matches. Search only for missing evidence with `project_search`, distinctive unquoted terms and an entity filter when known (`document`, `decision`, `help`, etc.). Quote only literal phrases. Reformulate a miss using terms from results. Personal memory is a clue only.
+
+For product usage, retrieve current Help with `help_get`. Current Help or a current specification can establish support. Use current guides for project procedures. For agreements use accepted decisions or specifications, for rationale use decisions and Research, for completed work use saved completion and acceptance evidence. Proposals and historical examples do not establish delivered behavior.
+
+Stop as soon as every part has evidence. Do not search files for Help or routinely check code for product questions. Inspect source and tests for implementation questions, required independent verification or a specific unresolved gap, contradiction or stale claim. For conformance check the agreement first, then verify the implementation. Preserve required change verification. Prefer concise reads and specific sections, expand only missing facts and report unavailable evidence without retrying it.
+
+When behavior changes, assess Help and Knowledge, update affected guidance within scope and record implementation and test paths. Maintain one authoritative account per purpose. Distinguish proposed, delivered and superseded behavior, link replacements and preserve historical evidence.
+
 - **Stories.** Plan one testable change per story and record evidence for each acceptance criterion before marking it complete using a status from `see:/projects/s-e-e/stories/config`.
 - **Milestones.** Group stories that deliver one outcome and verify the member stories and milestone criteria before closing it.
 - **Docs.** When asked to document reusable project guidance, create or update a knowledge doc.
 - **Decisions.** When asked to record a choice, save what was chosen and why in a decision.
 - **Workflows.** To automate a sequence of tasks, validate its workflow with `workflow_parse` before saving and start a run only when execution is requested.
 - **Commands.** Before binding a stored command to a workflow step, check its inputs and working directory.
-- **Executions.** To check a workflow run, pass its execution ID to `execution_get` and report the stored result.
+- **Executions.** Locate the run with `execution_list` if needed. For failures use `execution_failure_get`. Stop when the recorded failure and event settle the cause. Use `execution_activity_get` with the returned event ID for gaps or concise `execution_get` for state.
 - **Objectives.** To assess progress toward a project outcome, read the objective and its evaluation.
 - **Planning cases.** Before creating work for an objective and outcome, check the planning case for existing work.
 - **Research.** When asked to preserve an investigation, save the findings, sources, and open questions in a research record.
 - **Prompts.** When a task names a stored prompt, load its current text with `prompt_get`.
 - **Library.** Before reusing a Library item, inspect the definition installed in this project.
-- **Workspace.** Resolve registered folder IDs through `see:/projects/s-e-e/workspace-layout`. Read the target repository's `AGENTS.md`.
+- **Workspace.** Resolve additional folder IDs through `see:/projects/s-e-e/workspace-layout`.
 - **Skills.** In this folder, follow the skill for your task.
   - `<folder:b8c1a05a-a5c5-4142-8a25-3c6bf4e2e5ff>/.agents/skills/doc/SKILL.md` - Create or revise S.E.E. knowledge records. Use for stored docs and decisions.
   - `<folder:b8c1a05a-a5c5-4142-8a25-3c6bf4e2e5ff>/.agents/skills/gui/SKILL.md` - Change S.E.E. Dioxus UI or its design-system specimens.

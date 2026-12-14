@@ -19,6 +19,21 @@
   },
   "releases": [
     {
+      "version": "2.0.3",
+      "date": "2026-12-14",
+      "note": "Use current Help, targeted evidence reads and guidance maintenance checks."
+    },
+    {
+      "version": "2.0.2",
+      "date": "2026-12-14",
+      "note": "Use authoritative project evidence and stop discovery when the task is supported."
+    },
+    {
+      "version": "2.0.1",
+      "date": "2026-12-14",
+      "note": "Batch verified story criteria and read back saved completion."
+    },
+    {
       "version": "2.0.0",
       "date": "2026-12-12",
       "note": "Complete S.E.E. Starter release."

@@ -143,7 +143,7 @@
       "description": "Capture a choice, its rationale and consequences in a project decision record.",
       "files": [
         {
-          "from": "packages/mcp-decision-authoring/2.0.0/prompt.json",
+          "from": "packages/mcp-decision-authoring/2.0.1/prompt.json",
           "to": ".s_e_e/prompts/mcp-decision-authoring.json"
         }
       ],
@@ -154,6 +154,11 @@
       "license": "LicenseRef-SEE-Proprietary",
       "name": "Record a decision",
       "releases": [
+        {
+          "date": "2026-12-14",
+          "note": "Use current Help, targeted evidence reads and guidance maintenance checks.",
+          "version": "2.0.1"
+        },
         {
           "date": "2026-12-12",
           "note": "Complete S.E.E. Starter release.",
@@ -167,7 +172,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "2.0.0"
+      "version": "2.0.1"
     },
     {
       "author": "garunski",
@@ -219,7 +224,7 @@
       "description": "Write a durable project document from supplied material for its intended readers.",
       "files": [
         {
-          "from": "packages/mcp-knowledge-authoring/2.0.0/prompt.json",
+          "from": "packages/mcp-knowledge-authoring/2.0.1/prompt.json",
           "to": ".s_e_e/prompts/mcp-knowledge-authoring.json"
         }
       ],
@@ -230,6 +235,11 @@
       "license": "LicenseRef-SEE-Proprietary",
       "name": "Write a project doc",
       "releases": [
+        {
+          "date": "2026-12-14",
+          "note": "Use current Help, targeted evidence reads and guidance maintenance checks.",
+          "version": "2.0.1"
+        },
         {
           "date": "2026-12-12",
           "note": "Complete S.E.E. Starter release.",
@@ -243,7 +253,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "2.0.0"
+      "version": "2.0.1"
     },
     {
       "author": "garunski",
@@ -257,7 +267,7 @@
       "description": "Define a milestone outcome, its completion criteria and any existing member stories.",
       "files": [
         {
-          "from": "packages/mcp-milestone-authoring/2.0.0/prompt.json",
+          "from": "packages/mcp-milestone-authoring/2.0.1/prompt.json",
           "to": ".s_e_e/prompts/mcp-milestone-authoring.json"
         }
       ],
@@ -268,6 +278,11 @@
       "license": "LicenseRef-SEE-Proprietary",
       "name": "Create a milestone",
       "releases": [
+        {
+          "date": "2026-12-14",
+          "note": "Use current Help, targeted evidence reads and guidance maintenance checks.",
+          "version": "2.0.1"
+        },
         {
           "date": "2026-12-12",
           "note": "Complete S.E.E. Starter release.",
@@ -281,7 +296,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "2.0.0"
+      "version": "2.0.1"
     },
     {
       "author": "garunski",
@@ -295,7 +310,7 @@
       "description": "Investigate a question and save findings with citations in a Research document.",
       "files": [
         {
-          "from": "packages/mcp-research-authoring/2.0.0/prompt.json",
+          "from": "packages/mcp-research-authoring/2.0.1/prompt.json",
           "to": ".s_e_e/prompts/mcp-research-authoring.json"
         }
       ],
@@ -306,6 +321,11 @@
       "license": "LicenseRef-SEE-Proprietary",
       "name": "Create a research document",
       "releases": [
+        {
+          "date": "2026-12-14",
+          "note": "Use current Help, targeted evidence reads and guidance maintenance checks.",
+          "version": "2.0.1"
+        },
         {
           "date": "2026-12-12",
           "note": "Complete S.E.E. Starter release.",
@@ -319,7 +339,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "2.0.0"
+      "version": "2.0.1"
     },
     {
       "author": "garunski",
@@ -333,7 +353,7 @@
       "description": "Turn a requested outcome into one story with verifiable acceptance criteria.",
       "files": [
         {
-          "from": "packages/mcp-story-authoring/2.0.0/prompt.json",
+          "from": "packages/mcp-story-authoring/2.0.1/prompt.json",
           "to": ".s_e_e/prompts/mcp-story-authoring.json"
         }
       ],
@@ -344,6 +364,11 @@
       "license": "LicenseRef-SEE-Proprietary",
       "name": "Create a story",
       "releases": [
+        {
+          "date": "2026-12-14",
+          "note": "Use current Help, targeted evidence reads and guidance maintenance checks.",
+          "version": "2.0.1"
+        },
         {
           "date": "2026-12-12",
           "note": "Complete S.E.E. Starter release.",
@@ -357,7 +382,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "2.0.0"
+      "version": "2.0.1"
     },
     {
       "author": "garunski",
@@ -371,7 +396,7 @@
       "description": "Create a validated workflow definition with explicit inputs and a checkable result.",
       "files": [
         {
-          "from": "packages/mcp-workflow-authoring/2.0.0/prompt.json",
+          "from": "packages/mcp-workflow-authoring/2.0.1/prompt.json",
           "to": ".s_e_e/prompts/mcp-workflow-authoring.json"
         }
       ],
@@ -382,6 +407,11 @@
       "license": "LicenseRef-SEE-Proprietary",
       "name": "Create a workflow",
       "releases": [
+        {
+          "date": "2026-12-14",
+          "note": "Use current Help, targeted evidence reads and guidance maintenance checks.",
+          "version": "2.0.1"
+        },
         {
           "date": "2026-12-12",
           "note": "Complete S.E.E. Starter release.",
@@ -395,7 +425,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "2.0.0"
+      "version": "2.0.1"
     },
     {
       "author": "garunski",
@@ -409,7 +439,7 @@
       "description": "Shared worker instructions for story and milestone runs.",
       "files": [
         {
-          "from": "packages/work-assigned-story/2.0.0/prompt.json",
+          "from": "packages/work-assigned-story/2.0.3/prompt.json",
           "to": ".s_e_e/prompts/work-assigned-story.json"
         }
       ],
@@ -420,6 +450,21 @@
       "license": "LicenseRef-SEE-Proprietary",
       "name": "Work the assigned story",
       "releases": [
+        {
+          "date": "2026-12-14",
+          "note": "Use current Help, targeted evidence reads and guidance maintenance checks.",
+          "version": "2.0.3"
+        },
+        {
+          "date": "2026-12-14",
+          "note": "Use authoritative project evidence and stop discovery when the task is supported.",
+          "version": "2.0.2"
+        },
+        {
+          "date": "2026-12-14",
+          "note": "Batch verified story criteria and read back saved completion.",
+          "version": "2.0.1"
+        },
         {
           "date": "2026-12-12",
           "note": "Complete S.E.E. Starter release.",
@@ -433,7 +478,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "2.0.0"
+      "version": "2.0.3"
     },
     {
       "author": "garunski",
@@ -445,7 +490,7 @@
       "description": "Capture drafts, write project documents and record decisions in S.E.E. Knowledge.",
       "files": [
         {
-          "from": "packages/knowledge/2.0.0/SKILL.md",
+          "from": "packages/knowledge/2.0.2/SKILL.md",
           "to": ".agents/skills/knowledge/SKILL.md"
         }
       ],
@@ -456,6 +501,16 @@
       "license": "LicenseRef-SEE-Proprietary",
       "name": "Knowledge",
       "releases": [
+        {
+          "date": "2026-12-14",
+          "note": "Use current Help, targeted evidence reads and guidance maintenance checks.",
+          "version": "2.0.2"
+        },
+        {
+          "date": "2026-12-14",
+          "note": "Use authoritative project evidence and stop discovery when the task is supported.",
+          "version": "2.0.1"
+        },
         {
           "date": "2026-12-12",
           "note": "Complete S.E.E. Starter release.",
@@ -469,7 +524,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "2.0.0"
+      "version": "2.0.2"
     },
     {
       "author": "garunski",
@@ -481,7 +536,7 @@
       "description": "Author stories, milestones, acceptance criteria and dependencies in S.E.E. Planning.",
       "files": [
         {
-          "from": "packages/planning/2.0.0/SKILL.md",
+          "from": "packages/planning/2.0.2/SKILL.md",
           "to": ".agents/skills/planning/SKILL.md"
         }
       ],
@@ -492,6 +547,16 @@
       "license": "LicenseRef-SEE-Proprietary",
       "name": "Planning",
       "releases": [
+        {
+          "date": "2026-12-14",
+          "note": "Use current Help, targeted evidence reads and guidance maintenance checks.",
+          "version": "2.0.2"
+        },
+        {
+          "date": "2026-12-14",
+          "note": "Use authoritative project evidence and stop discovery when the task is supported.",
+          "version": "2.0.1"
+        },
         {
           "date": "2026-12-12",
           "note": "Complete S.E.E. Starter release.",
@@ -505,7 +570,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "2.0.0"
+      "version": "2.0.2"
     },
     {
       "author": "garunski",
@@ -517,7 +582,7 @@
       "description": "Create source-backed research documents, pages and sections in S.E.E. Research.",
       "files": [
         {
-          "from": "packages/research/2.0.0/SKILL.md",
+          "from": "packages/research/2.0.2/SKILL.md",
           "to": ".agents/skills/research/SKILL.md"
         }
       ],
@@ -528,6 +593,16 @@
       "license": "LicenseRef-SEE-Proprietary",
       "name": "Research",
       "releases": [
+        {
+          "date": "2026-12-14",
+          "note": "Use current Help, targeted evidence reads and guidance maintenance checks.",
+          "version": "2.0.2"
+        },
+        {
+          "date": "2026-12-14",
+          "note": "Use authoritative project evidence and stop discovery when the task is supported.",
+          "version": "2.0.1"
+        },
         {
           "date": "2026-12-12",
           "note": "Complete S.E.E. Starter release.",
@@ -541,7 +616,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "2.0.0"
+      "version": "2.0.2"
     },
     {
       "author": "garunski",
@@ -553,7 +628,7 @@
       "description": "Implement an assigned S.E.E. story and record verification evidence against its saved criteria.",
       "files": [
         {
-          "from": "packages/work/2.0.0/SKILL.md",
+          "from": "packages/work/2.0.3/SKILL.md",
           "to": ".agents/skills/work/SKILL.md"
         }
       ],
@@ -564,6 +639,21 @@
       "license": "LicenseRef-SEE-Proprietary",
       "name": "Work",
       "releases": [
+        {
+          "date": "2026-12-14",
+          "note": "Use current Help, targeted evidence reads and guidance maintenance checks.",
+          "version": "2.0.3"
+        },
+        {
+          "date": "2026-12-14",
+          "note": "Use authoritative project evidence and stop discovery when the task is supported.",
+          "version": "2.0.2"
+        },
+        {
+          "date": "2026-12-14",
+          "note": "Batch verified story criteria and read back saved completion.",
+          "version": "2.0.1"
+        },
         {
           "date": "2026-12-12",
           "note": "Complete S.E.E. Starter release.",
@@ -577,7 +667,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "2.0.0"
+      "version": "2.0.3"
     },
     {
       "author": "garunski",
@@ -589,7 +679,7 @@
       "description": "Design, validate and save runnable S.E.E. workflow definitions.",
       "files": [
         {
-          "from": "packages/workflow-authoring/2.0.0/SKILL.md",
+          "from": "packages/workflow-authoring/2.0.1/SKILL.md",
           "to": ".agents/skills/workflow-authoring/SKILL.md"
         }
       ],
@@ -600,6 +690,11 @@
       "license": "LicenseRef-SEE-Proprietary",
       "name": "Workflow authoring",
       "releases": [
+        {
+          "date": "2026-12-14",
+          "note": "Use current Help, targeted evidence reads and guidance maintenance checks.",
+          "version": "2.0.1"
+        },
         {
           "date": "2026-12-12",
           "note": "Complete S.E.E. Starter release.",
@@ -613,7 +708,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "2.0.0"
+      "version": "2.0.1"
     },
     {
       "author": "garunski",
@@ -3083,5 +3178,5 @@
       "name": "Cursor"
     }
   ],
-  "updated": "2026-12-12T12:46:49.939Z"
+  "updated": "2026-12-14T21:14:03.231Z"
 }

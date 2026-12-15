@@ -36,9 +36,12 @@ When behavior changes, assess Help and Knowledge, update affected guidance withi
 - **Library.** Before reusing a Library item, inspect the definition installed in this project.
 - **Workspace.** Resolve additional folder IDs through `see:/projects/s-e-e/workspace-layout`.
 - **Skills.** In this folder, follow the skill for your task.
+  - `<folder:b8c1a05a-a5c5-4142-8a25-3c6bf4e2e5ff>/.agents/skills/cross-repository-review/SKILL.md` - Follow a changed contract through registered repository folders at identified revisions.
   - `<folder:b8c1a05a-a5c5-4142-8a25-3c6bf4e2e5ff>/.agents/skills/doc/SKILL.md` - Create or revise S.E.E. knowledge records. Use for stored docs and decisions.
+  - `<folder:b8c1a05a-a5c5-4142-8a25-3c6bf4e2e5ff>/.agents/skills/evidence-review/SKILL.md` - Evaluate claims against cited sources and prepare a decision from selected findings.
   - `<folder:b8c1a05a-a5c5-4142-8a25-3c6bf4e2e5ff>/.agents/skills/gui/SKILL.md` - Change S.E.E. Dioxus UI or its design-system specimens.
   - `<folder:b8c1a05a-a5c5-4142-8a25-3c6bf4e2e5ff>/.agents/skills/knowledge/SKILL.md` - Capture drafts, write project documents and record decisions in S.E.E. Knowledge.
+  - `<folder:b8c1a05a-a5c5-4142-8a25-3c6bf4e2e5ff>/.agents/skills/knowledge-maintenance/SKILL.md` - Locate stale references and reconcile selected project knowledge with source changes.
   - `<folder:b8c1a05a-a5c5-4142-8a25-3c6bf4e2e5ff>/.agents/skills/planning/SKILL.md` - Author stories, milestones, acceptance criteria and dependencies in S.E.E. Planning.
   - `<folder:b8c1a05a-a5c5-4142-8a25-3c6bf4e2e5ff>/.agents/skills/research/SKILL.md` - Create source-backed research documents, pages and sections in S.E.E. Research.
   - `<folder:b8c1a05a-a5c5-4142-8a25-3c6bf4e2e5ff>/.agents/skills/stories/SKILL.md` - Create or revise S.E.E. stories and milestones through the store.

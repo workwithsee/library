@@ -10,34 +10,21 @@ fmt_bytes() {
 dir_bytes() {
   local p="$1"
   if [ -e "$p" ] || [ -L "$p" ]; then
-    du -sb -- "$p" 2>/dev/null | awk '{print $1+0}'
+    du -sb -- "$p" | cut -f1
   else
     printf '0\n'
   fi
 }
 
-remove_tree() {
-  local path="$1"
-  if [ ! -e "$path" ] && [ ! -L "$path" ]; then
-    return 0
-  fi
-  local resolved
-  resolved="$(readlink -f -- "$path")"
-  case "$resolved" in
-    / | /home | "$HOME")
-      printf 'skip: refused to remove %s\n' "$resolved" >&2
-      return 1
-      ;;
-  esac
-  printf 'removed: %s\n' "$resolved"
-  rm -rf -- "$resolved"
-}
-
 target="$root/target"
+if [[ -L "$target" ]]; then
+  printf 'Refusing symlink %s\n' "$target" >&2
+  exit 1
+fi
 before="$(dir_bytes "$target")"
 printf 'library before: %s\n' "$(fmt_bytes "$before")"
-remove_tree "$target"
-after="$(dir_bytes "$root/target")"
+rm -rf -- "$target"
+after="$(dir_bytes "$target")"
 cleaned=$((before - after))
 if [ "$cleaned" -lt 0 ]; then
   cleaned=0

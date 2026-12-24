@@ -44,7 +44,7 @@ When behavior changes, assess Help and Knowledge, update affected guidance withi
   - `<folder:b8c1a05a-a5c5-4142-8a25-3c6bf4e2e5ff>/.agents/skills/knowledge-maintenance/SKILL.md` - Locate stale references and reconcile selected project knowledge with source changes.
   - `<folder:b8c1a05a-a5c5-4142-8a25-3c6bf4e2e5ff>/.agents/skills/planning/SKILL.md` - Author stories, milestones, acceptance criteria and dependencies in S.E.E. Planning.
   - `<folder:b8c1a05a-a5c5-4142-8a25-3c6bf4e2e5ff>/.agents/skills/research/SKILL.md` - Create source-backed research documents, pages and sections in S.E.E. Research.
-  - `<folder:b8c1a05a-a5c5-4142-8a25-3c6bf4e2e5ff>/.agents/skills/see-run-milestone/SKILL.md` - Run one S.E.E. milestone at a time through MCP, monitor progress, take over repeated failures and verify completion.
+  - `<folder:b8c1a05a-a5c5-4142-8a25-3c6bf4e2e5ff>/.agents/skills/see-run-milestone/SKILL.md` - Complete S.E.E. milestone stories with focused checks only. Full repository quality is deferred.
   - `<folder:b8c1a05a-a5c5-4142-8a25-3c6bf4e2e5ff>/.agents/skills/stories/SKILL.md` - Create or revise S.E.E. stories and milestones through the store.
   - `<folder:b8c1a05a-a5c5-4142-8a25-3c6bf4e2e5ff>/.agents/skills/work/SKILL.md` - Implement an existing S.E.E. story and record its verified acceptance criteria.
   - `<folder:b8c1a05a-a5c5-4142-8a25-3c6bf4e2e5ff>/.agents/skills/workflow/SKILL.md` - Create or revise stored S.E.E. workflows and their task bindings.

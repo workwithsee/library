@@ -19,6 +19,11 @@
   },
   "releases": [
     {
+      "version": "2.0.2",
+      "date": "2026-12-25",
+      "note": "Clarify MCP discovery and bounded correction under decision-47."
+    },
+    {
       "version": "2.0.1",
       "date": "2026-12-14",
       "note": "Use current Help, targeted evidence reads and guidance maintenance checks."

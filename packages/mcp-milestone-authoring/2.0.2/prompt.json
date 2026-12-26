@@ -1,0 +1,19 @@
+{
+  "id": "mcp-milestone-authoring",
+  "name": "Create a milestone",
+  "version": 1,
+  "mcp_name": "milestone-authoring",
+  "mcp_arguments": [
+    {
+      "name": "outcome",
+      "description": "Outcome this milestone should deliver.",
+      "required": true
+    },
+    {
+      "name": "story_ids",
+      "description": "Existing member story ids, if known.",
+      "required": false
+    }
+  ],
+  "content": "Create a milestone for the outcome. Inspect supplied story ids, link the confirmed members, and add milestone criteria appropriate to the requested evidence. Read back the milestone and report its id, members and open criteria.\n\nUse project {{project.id}} for the S.E.E. MCP calls. Read the installed planning skill at {{project.storage_folder_root}}/.agents/skills/planning/SKILL.md.\n\nOutcome this milestone should deliver.\n{{arguments.outcome}}\n\nExisting member story ids, if known.\n{{arguments.story_ids}}\n\nUse relevant supplied reads first and search only for gaps. Current Help via help_get covers product usage. Accepted decisions and specifications establish intent, Research explains rationale and concise work records show acceptance evidence. Stop when supported. Inspect source and tests for implementation, independent verification or unresolved claims. \n\nDiscover authorized tools, resources, templates and prompts from current listings. Use registered names and URIs. Use prompt_list IDs for prompt_get and project.mcp_name for MCP prompts. Refresh discovery on a miss. Read the complete tools/list inputSchema including variants for uncertain or rejected arguments and correct the call.\n\nAllow three corrections after the original attempt per operation, including across continuations. Honor backoff. Stop immediately for denial, cancellation, deadlines or explicit stops. Reconcile conflicts against the latest record and token. Read back uncertain writes and retry only confirmed missing effects. Stop if the outcome remains uncertain. Report genuinely missing evidence or exhausted corrections with the operation, original error, discovery, attempts and remaining blocker.\n\nInclude affected Help, Knowledge and acceptance evidence in the scope of observable changes. Distinguish proposals from implemented behavior."
+}

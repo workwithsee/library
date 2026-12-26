@@ -1,0 +1,19 @@
+{
+  "id": "mcp-workflow-authoring",
+  "name": "Create a workflow",
+  "version": 1,
+  "mcp_name": "workflow-authoring",
+  "mcp_arguments": [
+    {
+      "name": "purpose",
+      "description": "What the workflow should do and how to recognize success.",
+      "required": true
+    },
+    {
+      "name": "inputs",
+      "description": "Expected launch inputs, existing prompts or commands, and other constraints.",
+      "required": false
+    }
+  ],
+  "content": "Author a workflow for the requested purpose. Resolve its references, validate the definition with workflow_parse, save it with workflow_save, then read it back. Return its id, inputs and required bindings.\n\nUse project {{project.id}} for the S.E.E. MCP calls. Read the installed workflow-authoring skill at {{project.storage_folder_root}}/.agents/skills/workflow-authoring/SKILL.md.\n\nWhat the workflow should do and how to recognize success.\n{{arguments.purpose}}\n\nExpected launch inputs, existing prompts or commands, and other constraints.\n{{arguments.inputs}}\n\nUse relevant supplied reads first and search only for gaps. Current Help via help_get covers product usage. Accepted decisions and specifications establish intent, Research explains rationale and concise work records show acceptance evidence. Stop when supported. Inspect source and tests for implementation, independent verification or unresolved claims. \n\nDiscover authorized tools, resources, templates and prompts from current listings. Use registered names and URIs. Use prompt_list IDs for prompt_get and project.mcp_name for MCP prompts. Refresh discovery on a miss. Read the complete tools/list inputSchema including variants for uncertain or rejected arguments and correct the call.\n\nAllow three corrections after the original attempt per operation, including across continuations. Honor backoff. Stop immediately for denial, cancellation, deadlines or explicit stops. Reconcile conflicts against the latest record and token. Read back uncertain writes and retry only confirmed missing effects. Stop if the outcome remains uncertain. Report genuinely missing evidence or exhausted corrections with the operation, original error, discovery, attempts and remaining blocker.\n\nPreserve supplied evidence references in task handoffs. Diagnose failures with execution_failure_get and use execution_activity_get with event_id for missing context. Avoid requesting full transcripts or executions by default."
+}

@@ -17,6 +17,11 @@
   },
   "releases": [
     {
+      "version": "2.0.4",
+      "date": "2026-12-27",
+      "note": "Write and verify applicability questions when recording a decision."
+    },
+    {
       "version": "2.0.3",
       "date": "2026-12-25",
       "note": "Clarify MCP discovery and bounded correction under decision-47."

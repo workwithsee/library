@@ -143,7 +143,7 @@
       "description": "Capture a choice, its rationale and consequences in a project decision record.",
       "files": [
         {
-          "from": "packages/mcp-decision-authoring/2.0.2/prompt.json",
+          "from": "packages/mcp-decision-authoring/2.0.3/prompt.json",
           "to": ".s_e_e/prompts/mcp-decision-authoring.json"
         }
       ],
@@ -154,6 +154,11 @@
       "license": "LicenseRef-SEE-Proprietary",
       "name": "Record a decision",
       "releases": [
+        {
+          "date": "2026-12-27",
+          "note": "Write and verify applicability questions when recording a decision.",
+          "version": "2.0.3"
+        },
         {
           "date": "2026-12-25",
           "note": "Clarify MCP discovery and bounded correction under decision-47.",
@@ -177,7 +182,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "2.0.2"
+      "version": "2.0.3"
     },
     {
       "author": "garunski",
@@ -525,7 +530,7 @@
       "description": "Capture drafts, write project documents and record decisions in S.E.E. Knowledge.",
       "files": [
         {
-          "from": "packages/knowledge/2.0.3/SKILL.md",
+          "from": "packages/knowledge/2.0.4/SKILL.md",
           "to": ".agents/skills/knowledge/SKILL.md"
         }
       ],
@@ -536,6 +541,11 @@
       "license": "LicenseRef-SEE-Proprietary",
       "name": "Knowledge",
       "releases": [
+        {
+          "date": "2026-12-27",
+          "note": "Write and verify applicability questions when recording a decision.",
+          "version": "2.0.4"
+        },
         {
           "date": "2026-12-25",
           "note": "Clarify MCP discovery and bounded correction under decision-47.",
@@ -564,7 +574,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "2.0.3"
+      "version": "2.0.4"
     },
     {
       "author": "garunski",
@@ -3238,5 +3248,5 @@
       "name": "Cursor"
     }
   ],
-  "updated": "2026-12-25T20:06:42.882Z"
+  "updated": "2026-12-27T15:52:15.009Z"
 }

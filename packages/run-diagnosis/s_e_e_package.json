@@ -19,6 +19,11 @@
   },
   "releases": [
     {
+      "version": "2.0.0",
+      "date": "2026-12-29",
+      "note": "Check engine compatibility before diagnosing a workflow."
+    },
+    {
       "version": "1.0.0",
       "date": "2026-12-12",
       "note": "Initial release."

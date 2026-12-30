@@ -390,30 +390,69 @@
       ],
       "type": "object"
     },
+    "ExecutionControlProgress": {
+      "properties": {
+        "final_checkpoint_confirmed": {
+          "type": "boolean"
+        },
+        "requested": {
+          "$ref": "#/$defs/ExecutionControlRequest"
+        },
+        "worker_exited": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "requested",
+        "worker_exited",
+        "final_checkpoint_confirmed"
+      ],
+      "type": "object"
+    },
+    "ExecutionControlRequest": {
+      "enum": [
+        "pause",
+        "stop"
+      ],
+      "type": "string"
+    },
+    "ExecutionFreshness": {
+      "properties": {
+        "confirmed_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "live": {
+          "type": "boolean"
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "live",
+        "confirmed_at"
+      ],
+      "type": "object"
+    },
     "ExecutionLoopKind": {
       "enum": [
-        "foreach",
-        "repair"
+        "foreach"
       ],
       "type": "string"
     },
     "ExecutionLoopProgress": {
+      "additionalProperties": false,
       "properties": {
-        "active_attempt": {
-          "description": "One-based active repair attempt number, or null when no attempt is active.",
-          "format": "uint32",
-          "minimum": 0,
-          "type": [
-            "integer",
-            "null"
-          ]
-        },
         "barrier_pending": {
           "description": "True until the entire loop completes; completing item zero does not release dependents.",
           "type": "boolean"
         },
         "collection_size": {
-          "description": "Known foreach collection size; null until resolved, and null for repair controls.",
+          "description": "The collection size is null until the For each step resolves its input.",
           "format": "uint64",
           "minimum": 0,
           "type": [
@@ -438,7 +477,7 @@
         },
         "kind": {
           "$ref": "#/$defs/ExecutionLoopKind",
-          "description": "Foreach or repair control."
+          "description": "For each control."
         },
         "task_id": {
           "description": "Exact scoped loop task ID.",
@@ -461,6 +500,26 @@
           "minimum": 0,
           "type": "integer"
         },
+        "control": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ExecutionControlProgress"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "freshness": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ExecutionFreshness"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "generated_edges": {
           "description": "Lifetime edge allocation counter, preserved on resume.",
           "format": "uint64",
@@ -474,7 +533,7 @@
           "type": "integer"
         },
         "loops": {
-          "description": "Materialized loop controls with collection, iteration, attempt and barrier progress.",
+          "description": "Collection sizes, completed iterations and pending barriers for For each steps.",
           "items": {
             "$ref": "#/$defs/ExecutionLoopProgress"
           },
@@ -489,6 +548,14 @@
         "pause_requested": {
           "description": "A pause request is pending; Paused is reported only after active actions and the checkpoint settle.",
           "type": "boolean"
+        },
+        "recovery_attempts": {
+          "default": [],
+          "description": "Ordered recovery attempts per scoped item. Rejection, correction and recheck are linked by the stable attempt ID.",
+          "items": {
+            "$ref": "#/$defs/RecoveryAttempt"
+          },
+          "type": "array"
         },
         "retained_edges": {
           "description": "Current retained graph edges.",
@@ -913,32 +980,6 @@
       ],
       "type": "string"
     },
-    "PredictedFailureMode": {
-      "properties": {
-        "confidence": {
-          "format": "double",
-          "type": "number"
-        },
-        "corpus_story_ids": {
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
-        },
-        "description": {
-          "type": "string"
-        },
-        "key": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "key",
-        "description",
-        "confidence"
-      ],
-      "type": "object"
-    },
     "PreparedContext": {
       "properties": {
         "assembly_cost": {
@@ -974,16 +1015,16 @@
           },
           "type": "array"
         },
-        "project_event_sequence": {
-          "format": "uint64",
-          "minimum": 0,
-          "type": "integer"
-        },
         "operator_rejection_hints": {
           "items": {
             "$ref": "#/$defs/OperatorRejectionHint"
           },
           "type": "array"
+        },
+        "project_event_sequence": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
         },
         "related_entities": {
           "items": {
@@ -1057,6 +1098,75 @@
       ],
       "type": "string"
     },
+    "RecoveryAttempt": {
+      "properties": {
+        "checked_at": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "corrected_at": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "correction": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "correction_steps": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "id": {
+          "type": "string"
+        },
+        "item": {
+          "type": "string"
+        },
+        "outcome": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rejected_at": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "rejection": {
+          "type": "string"
+        },
+        "sequence": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "story_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "sequence",
+        "correction_steps",
+        "id",
+        "item",
+        "rejection",
+        "rejected_at"
+      ],
+      "type": "object"
+    },
     "RelatedEntitySummary": {
       "properties": {
         "entity_ref": {
@@ -1076,31 +1186,8 @@
       ],
       "type": "object"
     },
-    "RepairAttemptPredictions": {
-      "properties": {
-        "attempt_index": {
-          "format": "uint32",
-          "minimum": 0,
-          "type": "integer"
-        },
-        "failure_modes": {
-          "items": {
-            "$ref": "#/$defs/PredictedFailureMode"
-          },
-          "type": "array"
-        },
-        "repair_loop_id": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "repair_loop_id",
-        "attempt_index",
-        "failure_modes"
-      ],
-      "type": "object"
-    },
     "ResolvedFilePath": {
+      "additionalProperties": false,
       "properties": {
         "folder_id": {
           "type": [
@@ -1108,14 +1195,14 @@
             "null"
           ]
         },
-        "path": {
-          "type": "string"
-        },
         "folder_label": {
           "type": [
             "string",
             "null"
           ]
+        },
+        "path": {
+          "type": "string"
         }
       },
       "required": [
@@ -1494,12 +1581,6 @@
       },
       "type": "object"
     },
-    "repair_failure_predictions": {
-      "items": {
-        "$ref": "#/$defs/RepairAttemptPredictions"
-      },
-      "type": "array"
-    },
     "run_origin": {
       "anyOf": [
         {
@@ -1624,10 +1705,5 @@
     "errors"
   ],
   "title": "WorkflowExecution",
-  "type": "object",
-  "definitions": {
-    "ResolvedFilePath": {
-      "additionalProperties": false
-    }
-  }
+  "type": "object"
 }

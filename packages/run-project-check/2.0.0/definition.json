@@ -1,0 +1,37 @@
+{
+  "content": {
+    "default_command_id": "project-quality",
+    "engine_version": 2,
+    "id": "run-project-check",
+    "name": "Run project check",
+    "runtime_inputs": [],
+    "steps": [
+      {
+        "capture_output": true,
+        "function": {
+          "input": {
+            "config": {}
+          },
+          "name": "command"
+        },
+        "id": "check",
+        "name": "Run the configured quality command",
+        "next_steps": []
+      }
+    ],
+    "working_folder": {
+      "kind": "required"
+    }
+  },
+  "created_at": "2026-12-12T00:00:00Z",
+  "description": "Run the chosen prompt-free quality command in the working folder and capture its result.",
+  "id": "run-project-check",
+  "is_edited": false,
+  "labels": [
+    "quality"
+  ],
+  "name": "Run project check",
+  "subject_kinds": [],
+  "updated_at": "2026-12-12T00:00:00Z",
+  "version": 2
+}

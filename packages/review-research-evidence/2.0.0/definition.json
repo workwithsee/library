@@ -1,0 +1,60 @@
+{
+  "content": {
+    "engine_version": 2,
+    "id": "review-research-evidence",
+    "name": "Review research evidence",
+    "runtime_inputs": [
+      {
+        "input_type": "string",
+        "key": "research_id",
+        "label": "Research document ID",
+        "required": true
+      }
+    ],
+    "steps": [
+      {
+        "capture_output": true,
+        "function": {
+          "input": {
+            "arguments": {
+              "research_id": "{{runtime.research_id}}"
+            },
+            "tool": "knowledge_research_validate"
+          },
+          "name": "s_e_e_action"
+        },
+        "id": "validation",
+        "name": "Validate stored research citations",
+        "next_steps": [
+          {
+            "capture_output": true,
+            "function": {
+              "input": {
+                "config": {},
+                "prompt": "Use project {{project.id}} and working folder {{project.working_folder_path}}. Use the installed evidence-review skill. Resolve it with folder_skill_get for the selected folder, or read .agents/skills/evidence-review/SKILL.md in its installation folder. Follow Review evidence.\nResearch document ID: {{runtime.research_id}}\nValidate stored research citations: {{step.validation.output}}"
+              },
+              "name": "command"
+            },
+            "id": "report",
+            "name": "Review research evidence",
+            "next_steps": []
+          }
+        ]
+      }
+    ],
+    "working_folder": {
+      "kind": "required"
+    }
+  },
+  "created_at": "2026-12-12T00:00:00Z",
+  "description": "Check page-local citations and report whether sources support each selected claim.",
+  "id": "review-research-evidence",
+  "is_edited": false,
+  "labels": [
+    "research"
+  ],
+  "name": "Review research evidence",
+  "subject_kinds": [],
+  "updated_at": "2026-12-12T00:00:00Z",
+  "version": 2
+}

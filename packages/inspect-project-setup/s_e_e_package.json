@@ -17,6 +17,11 @@
   },
   "releases": [
     {
+      "version": "2.0.0",
+      "date": "2026-12-29",
+      "note": "Transfer this workflow to S.E.E. engine v2."
+    },
+    {
       "version": "1.0.0",
       "date": "2026-12-12",
       "note": "Initial release."

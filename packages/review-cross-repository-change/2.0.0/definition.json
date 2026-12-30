@@ -1,0 +1,44 @@
+{
+  "content": {
+    "engine_version": 2,
+    "id": "review-cross-repository-change",
+    "name": "Review a cross-repository change",
+    "runtime_inputs": [
+      {
+        "input_type": "string",
+        "key": "change",
+        "label": "Producer change, consumer folder IDs, and working changes or base/head per folder",
+        "required": true
+      }
+    ],
+    "steps": [
+      {
+        "capture_output": true,
+        "function": {
+          "input": {
+            "config": {},
+            "prompt": "Use project {{project.id}} and working folder {{project.working_folder_path}}. Use the installed cross-repository-review skill. Resolve it with folder_skill_get for the selected folder, or read .agents/skills/cross-repository-review/SKILL.md in its installation folder. Follow Collect changes, then Trace consumers.\nProducer change, consumer folder IDs, and working changes or base/head per folder: {{runtime.change}}"
+          },
+          "name": "command"
+        },
+        "id": "report",
+        "name": "Review a cross-repository change",
+        "next_steps": []
+      }
+    ],
+    "working_folder": {
+      "kind": "required"
+    }
+  },
+  "created_at": "2026-12-12T00:00:00Z",
+  "description": "Trace a producer change across selected repository folders and report evidence at pinned revisions.",
+  "id": "review-cross-repository-change",
+  "is_edited": false,
+  "labels": [
+    "review"
+  ],
+  "name": "Review a cross-repository change",
+  "subject_kinds": [],
+  "updated_at": "2026-12-12T00:00:00Z",
+  "version": 2
+}

@@ -1,16 +1,21 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://workwithsee.github.io/library/schema/workflow.schema.json",
+  "$id": "https://see.workflow/schema/v2.0.0",
   "title": "Workflow Schema",
-  "description": "Schema for workflow definitions with tasks and dependencies",
-  "version": "1.0.6",
+  "description": "Schema for workflow definitions with steps and dependencies",
+  "version": "2.0.0",
   "type": "object",
+  "additionalProperties": false,
   "required": [
+    "engine_version",
     "id",
     "name",
-    "tasks"
+    "steps"
   ],
   "properties": {
+    "engine_version": {"type": "integer", "const": 2},
+    "metadata": {"type": "object"},
+    "description": {"type":"string"},
     "id": {
       "type": "string",
       "minLength": 1,
@@ -63,7 +68,7 @@
         "wait",
         "force"
       ],
-      "description": "Default per-folder mutex policy for command tasks in this workflow"
+      "description": "Default per-folder mutex policy for command steps in this workflow"
     },
     "runtime_inputs": {
       "type": "array",
@@ -76,7 +81,7 @@
     "default_command_id": {
       "type": "string",
       "minLength": 1,
-      "description": "Optional command id stored on the workflow for command tasks that omit command_id"
+      "description": "Optional command id stored on the workflow for command steps that omit command_id"
     },
     "evidence_contract": {
       "type": "array",
@@ -91,12 +96,12 @@
       },
       "default": []
     },
-    "tasks": {
+    "steps": {
       "type": "array",
       "items": {
-        "$ref": "#/definitions/Task"
+        "$ref": "#/definitions/Step"
       },
-      "description": "Array of root-level tasks"
+      "description": "Array of root-level steps"
     }
   },
   "definitions": {
@@ -194,7 +199,8 @@
         }
       }
     },
-    "Task": {
+    "Step": {
+      "additionalProperties": false,
       "if": {"properties": {"function": {"properties": {"name": {"const": "decisions"}}}}},
       "then": {"required": ["capture_output"], "properties": {"capture_output": {"const": true}}},
       "type": "object",
@@ -207,59 +213,82 @@
         "id": {
           "type": "string",
           "minLength": 1,
-          "description": "Unique identifier for the task within the workflow"
+          "description": "Unique identifier for the step within the workflow"
         },
         "name": {
           "type": "string",
           "minLength": 1,
-          "description": "Human-readable task name"
+          "description": "Human-readable step name"
         },
         "function": {
           "$ref": "#/definitions/Function"
         },
-        "next_tasks": {
+        "next_steps": {
           "type": "array",
           "default": [],
-          "description": "Optional array of tasks that execute after this task",
+          "description": "Optional array of steps that execute after this step",
           "items": {
-            "$ref": "#/definitions/Task"
+            "$ref": "#/definitions/Step"
           }
         },
         "capture_output": {
           "type": "boolean",
           "default": false,
-          "description": "Record this task's handler output for {{task.<id>.output}} reference (doc-13)"
+          "description": "Record this step's handler output for {{step.<id>.output}} reference (doc-13)"
         },
-        "wait_for": {
+        "additional_prerequisites": {
           "type": "array",
           "items": {
             "type": "string",
             "minLength": 1
           },
-          "description": "Task ids (or foreach ids) that must complete before this task runs"
+          "description": "Step ids (or foreach ids) that must complete before this step runs"
+        },
+        "if_a_step_fails": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "required": ["failed_step", "retry_from", "max_corrections", "time_limit_ms", "time_starts_at"],
+          "properties": {
+            "failed_step": {"type": "string", "pattern": "\\S"},
+            "retry_from": {"type": "string", "pattern": "\\S"},
+            "max_corrections": {"type": "integer", "minimum": 1, "maximum": 4294967295},
+            "time_limit_ms": {"type": "integer", "minimum": 1},
+            "time_starts_at": {"enum": ["first_error", "initial_attempt"]},
+            "retry_delay_ms": {"type": "integer", "minimum": 0},
+            "replace_input": {
+              "type": ["object", "null"],
+              "additionalProperties": false,
+              "required": ["correction_output", "retry_input"],
+              "properties": {
+                "correction_output": {"type": "string", "pattern": "\\S"},
+                "retry_input": {"type": "string", "pattern": "\\S"}
+              }
+            }
+          }
         },
         "continue_on_failure": {
           "type": "boolean",
           "default": false,
-          "description": "When true, a failed task is recorded as complete so descendants and captured output remain available"
+          "description": "When true, a failed step is recorded as complete so descendants and captured output remain available"
         },
-        "run_when": {
+        "run_only_if": {
           "$ref": "#/definitions/Condition",
-          "description": "Run this task only when the condition on a prior task's captured output is true"
+          "description": "Run this step only when the condition on a prior step's captured output is true"
         }
       }
     },
     "Condition": {
+      "additionalProperties": false,
       "type": "object",
       "required": [
-        "task",
+        "step",
         "op"
       ],
       "properties": {
-        "task": {
+        "step": {
           "type": "string",
           "minLength": 1,
-          "description": "Producer task id (must have capture_output: true)"
+          "description": "Producer step id (must have capture_output: true)"
         },
         "path": {
           "type": "array",
@@ -289,7 +318,7 @@
       }
     },
     "Function": {
-      "description": "Task function with oneOf constraints",
+      "description": "Step function with oneOf constraints",
       "oneOf": [
         {
           "$ref": "#/definitions/DecisionsFunction"
@@ -304,9 +333,6 @@
           "$ref": "#/definitions/UserInputFunction"
         },
         {
-          "$ref": "#/definitions/CustomFunction"
-        },
-        {
           "$ref": "#/definitions/GitActionFunction"
         },
         {
@@ -317,9 +343,6 @@
         },
         {
           "$ref": "#/definitions/ForeachFunction"
-        },
-        {
-          "$ref": "#/definitions/RepairLoopFunction"
         },
         {
           "$ref": "#/definitions/FolderDiffReviewFunction"
@@ -416,6 +439,7 @@
         "name",
         "input"
       ],
+      "additionalProperties": false,
       "properties": {
         "name": {
           "type": "string",
@@ -426,6 +450,7 @@
           "required": [
             "command"
           ],
+          "additionalProperties": false,
           "properties": {
             "command": {
               "type": "string",
@@ -451,6 +476,7 @@
         "name",
         "input"
       ],
+      "additionalProperties": false,
       "properties": {
         "name": {
           "type": "string",
@@ -458,11 +484,12 @@
         },
         "input": {
           "type": "object",
+          "additionalProperties": false,
           "properties": {
             "command_id": {
               "type": "string",
               "minLength": 1,
-              "description": "Id of the installed command definition under .s_e_e/commands/. Omit to leave the task unbound. An empty string is invalid."
+              "description": "Id of the installed command definition under .s_e_e/commands/. Omit to leave the step unbound. An empty string is invalid."
             },
             "prompt": {
               "type": "string",
@@ -485,6 +512,7 @@
         "name",
         "input"
       ],
+      "additionalProperties": false,
       "properties": {
         "name": {
           "type": "string",
@@ -496,6 +524,7 @@
             "prompt",
             "input_type"
           ],
+          "additionalProperties": false,
           "properties": {
             "prompt": {
               "type": "string",
@@ -519,25 +548,6 @@
         }
       }
     },
-    "CustomFunction": {
-      "type": "object",
-      "description": "Custom function",
-      "required": [
-        "name",
-        "input"
-      ],
-      "properties": {
-        "name": {
-          "type": "string",
-          "const": "custom"
-        },
-        "input": {
-          "type": "object",
-          "description": "Custom function input data (any valid JSON object)",
-          "default": {}
-        }
-      }
-    },
     "GitActionFunction": {
       "type": "object",
       "description": "Git write/read via doc-3 runner",
@@ -545,6 +555,7 @@
         "name",
         "input"
       ],
+      "additionalProperties": false,
       "properties": {
         "name": {
           "type": "string",
@@ -555,6 +566,7 @@
           "required": [
             "action"
           ],
+          "additionalProperties": false,
           "properties": {
             "working_folder": {
               "$ref": "#/definitions/WorkingFolderSelection"
@@ -683,11 +695,12 @@
     },
     "SeeReadsFunction": {
       "type": "object",
-      "description": "Fetch named, independent project reads concurrently. Each output key holds the corresponding tool result. A failed required read fails the task. Use separate dependent tasks when one read needs an earlier result.",
+      "description": "Fetch named, independent project reads concurrently. Each output key holds the corresponding tool result. A failed required read fails the step. Use separate dependent steps when one read needs an earlier result.",
       "required": [
         "name",
         "input"
       ],
+      "additionalProperties": false,
       "properties": {
         "name": {
           "const": "s_e_e_reads"
@@ -734,6 +747,7 @@
         "name",
         "input"
       ],
+      "additionalProperties": false,
       "properties": {
         "name": {
           "type": "string",
@@ -744,6 +758,7 @@
           "required": [
             "tool"
           ],
+          "additionalProperties": false,
           "properties": {
             "tool": {
               "type": "string",
@@ -761,11 +776,12 @@
     },
     "ForeachFunction": {
       "type": "object",
-      "description": "Repeat next_tasks once per element of a string array. The array comes from a string_array runtime input (collection_runtime_key) or from the captured output of an earlier task (collection_task_id). next_tasks must be exactly one task, and that body must be one chain with a single leaf. A later branch is rejected. Nested foreach is allowed when each body is still one chain. A repair_loop body and its verifier form one logical chain; each item retains its own runtime values, outputs, feedback and retry budget.",
+      "description": "Repeat next_steps once per element of a string array. The array comes from a string_array runtime input (collection_runtime_key) or from the captured output of an earlier step (collection_step_id). next_steps must be exactly one step, and that body must be one chain with a single leaf. A later branch is rejected. Nested foreach is allowed when each body is still one chain.",
       "required": [
         "name",
         "input"
       ],
+      "additionalProperties": false,
       "properties": {
         "name": {
           "type": "string",
@@ -776,6 +792,7 @@
           "required": [
             "item_runtime_key"
           ],
+          "additionalProperties": false,
           "properties": {
             "collection_runtime_key": {
               "type": "string",
@@ -783,18 +800,18 @@
               "pattern": "^[^.]+$",
               "description": "Must match a runtime_inputs key declared as string_array"
             },
-            "collection_task_id": {
+            "collection_step_id": {
               "type": "string",
               "minLength": 1,
-              "description": "Id of an earlier task (capture_output: true) whose output holds the string array"
+              "description": "Id of an earlier step (capture_output: true) whose output holds the string array"
             },
-            "collection_task_path": {
+            "collection_step_path": {
               "type": "array",
               "items": {
                 "type": "string",
                 "minLength": 1
               },
-              "description": "Path into the referenced task output that resolves to the string array (e.g. [\"story_ids\"])"
+              "description": "Path into the referenced step output that resolves to the string array (e.g. [\"story_ids\"])"
             },
             "item_runtime_key": {
               "type": "string",
@@ -811,50 +828,10 @@
             },
             {
               "required": [
-                "collection_task_id"
+                "collection_step_id"
               ]
             }
           ]
-        }
-      }
-    },
-    "RepairLoopFunction": {
-      "type": "object",
-      "description": "Run a body task, evaluate a verifier, and re-dispatch the body when the verifier fails until attempts or wall clock are exhausted. The body is one chain with a single leaf, then one verifier task. Verifier output is available to the body on retry via {{runtime.<verifier_feedback_runtime_key>}}.",
-      "required": [
-        "name",
-        "input"
-      ],
-      "properties": {
-        "name": {
-          "type": "string",
-          "const": "repair_loop"
-        },
-        "input": {
-          "type": "object",
-          "required": [
-            "max_attempts",
-            "wall_clock_ms",
-            "verifier_feedback_runtime_key"
-          ],
-          "properties": {
-            "max_attempts": {
-              "type": "integer",
-              "minimum": 1,
-              "description": "Maximum body-plus-verifier attempts before the loop fails"
-            },
-            "wall_clock_ms": {
-              "type": "integer",
-              "minimum": 0,
-              "description": "Retry budget in milliseconds across all attempts, starting when this loop's first body task starts, independently for each foreach item"
-            },
-            "verifier_feedback_runtime_key": {
-              "type": "string",
-              "minLength": 1,
-              "pattern": "^[^.]+$",
-              "description": "Runtime overlay key for failed verifier output on retry ({{runtime.<key>}})"
-            }
-          }
         }
       }
     },
@@ -865,6 +842,7 @@
         "name",
         "input"
       ],
+      "additionalProperties": false,
       "properties": {
         "name": {
           "type": "string",
@@ -872,14 +850,15 @@
         },
         "input": {
           "type": "object",
+          "additionalProperties": false,
           "properties": {
             "working_folder": {
               "$ref": "#/definitions/WorkingFolderSelection"
             },
-            "baseline_task_id": {
+            "baseline_step_id": {
               "type": "string",
               "minLength": 1,
-              "description": "Task id whose pre_head output defines the reject restore point"
+              "description": "Step id whose pre_head output defines the reject restore point"
             },
             "prompt": {
               "type": "string",
@@ -897,6 +876,7 @@
         "name",
         "input"
       ],
+      "additionalProperties": false,
       "properties": {
         "name": {
           "type": "string",
@@ -907,6 +887,7 @@
           "required": [
             "step"
           ],
+          "additionalProperties": false,
           "properties": {
             "step": {
               "type": "string",
@@ -932,6 +913,7 @@
         "name",
         "input"
       ],
+      "additionalProperties": false,
       "properties": {
         "name": {
           "type": "string",
@@ -950,6 +932,7 @@
         "name",
         "input"
       ],
+      "additionalProperties": false,
       "properties": {
         "name": {
           "type": "string",
@@ -957,15 +940,16 @@
         },
         "input": {
           "type": "object",
+          "additionalProperties": false,
           "properties": {
             "manifest_runtime_key": {
               "type": "string",
-              "description": "Runtime input key whose value is intake manifest JSON when no draft task output is configured"
+              "description": "Runtime input key whose value is intake manifest JSON when no draft step output is configured"
             },
-            "manifest_draft_task_id": {
+            "manifest_draft_step_id": {
               "type": "string",
               "minLength": 1,
-              "description": "Captured command task id whose output is the reviewed manifest JSON"
+              "description": "Captured command step id whose output is the reviewed manifest JSON"
             }
           },
           "anyOf": [
@@ -981,10 +965,10 @@
             },
             {
               "required": [
-                "manifest_draft_task_id"
+                "manifest_draft_step_id"
               ],
               "properties": {
-                "manifest_draft_task_id": {
+                "manifest_draft_step_id": {
                   "minLength": 1
                 }
               }
@@ -1000,6 +984,7 @@
         "name",
         "input"
       ],
+      "additionalProperties": false,
       "properties": {
         "name": {
           "type": "string",
@@ -1010,6 +995,7 @@
           "required": [
             "case_runtime_key"
           ],
+          "additionalProperties": false,
           "properties": {
             "case_runtime_key": {
               "type": "string",
@@ -1026,6 +1012,7 @@
         "name",
         "input"
       ],
+      "additionalProperties": false,
       "properties": {
         "name": {
           "type": "string",
@@ -1036,6 +1023,7 @@
           "required": [
             "operation"
           ],
+          "additionalProperties": false,
           "properties": {
             "operation": {
               "type": "string",
@@ -1056,6 +1044,7 @@
         "name",
         "input"
       ],
+      "additionalProperties": false,
       "properties": {
         "name": {
           "type": "string",
@@ -1066,6 +1055,7 @@
           "required": [
             "operation"
           ],
+          "additionalProperties": false,
           "properties": {
             "operation": {
               "type": "string",
@@ -1085,6 +1075,7 @@
         "name",
         "input"
       ],
+      "additionalProperties": false,
       "properties": {
         "name": {
           "type": "string",
@@ -1095,6 +1086,7 @@
           "required": [
             "operation"
           ],
+          "additionalProperties": false,
           "properties": {
             "operation": {
               "type": "string",
@@ -1114,6 +1106,7 @@
         "name",
         "input"
       ],
+      "additionalProperties": false,
       "properties": {
         "name": {
           "type": "string",
@@ -1126,6 +1119,7 @@
             "manifest_runtime_key",
             "run_runtime_key"
           ],
+          "additionalProperties": false,
           "properties": {
             "operation": {
               "type": "string",

@@ -33,6 +33,10 @@ Package manifests continue to use portable, relative file destinations.
 
 ## Running Stack workflows
 
+The current workflow packages require **S.E.E. engine v2**. The [workflow content](public/schema/workflow.schema.json) declares `"engine_version": 2` beside `steps`. This number is independent of the package version and the [saved revision](public/schema/workflow-definition.schema.json). Transfer older or unversioned definitions to a new revision before running them. A definition that requires a newer engine needs a S.E.E. update.
+
+In [Work a story](packages/work-a-story/3.0.0/definition.json), `next_steps` connects the normal sequence. If `verify_story` rejects completion, `correct_story` handles the failure and retries from `saved_story` to read the corrected record. The workflow allows one correction within two hours of the initial attempt.
+
 Agent workflows use the selected prompt-capable command in a registered working folder. **Run project check** uses a prompt-free command. Its packaged default runs `mise run quality`. Select your project's quality command at launch for another toolchain. The Git commands require Git, and **Artifact digest** requires OpenSSL. Publication and upgrade inputs identify the project's verification procedure and the fixture to exercise.
 
 The specialized Stacks use four project-scoped MCP reads. `command_readiness_get` audits a command for a registered folder. `folder_agent_context_get` lists folder instructions and skill sources. `execution_activity_get` pages through a run or task transcript. `project_activity_list` returns retained log events in a reporting window, with coverage and a continuation offset. These tools ship with the application.

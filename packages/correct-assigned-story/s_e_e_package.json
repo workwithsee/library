@@ -1,0 +1,27 @@
+{
+  "id": "prompt-correct-assigned-story",
+  "slug": "correct-assigned-story",
+  "category": "prompt",
+  "name": "Correct the assigned story",
+  "description": "Correct outstanding criteria using the current verification finding.",
+  "labels": [
+    "work"
+  ],
+  "dependencies": [
+    "skill-work"
+  ],
+  "toolIds": [],
+  "usageContexts": [
+    "standalone"
+  ],
+  "cliScope": {
+    "scope": "any"
+  },
+  "releases": [
+    {
+      "version": "2.0.0",
+      "date": "2026-12-29",
+      "note": "Scoped saved completion correction."
+    }
+  ]
+}

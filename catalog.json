@@ -426,7 +426,7 @@
       "description": "Create a validated workflow definition with explicit inputs and a checkable result.",
       "files": [
         {
-          "from": "packages/mcp-workflow-authoring/2.0.2/prompt.json",
+          "from": "packages/mcp-workflow-authoring/3.0.0/prompt.json",
           "to": ".s_e_e/prompts/mcp-workflow-authoring.json"
         }
       ],
@@ -437,6 +437,11 @@
       "license": "LicenseRef-SEE-Proprietary",
       "name": "Create a workflow",
       "releases": [
+        {
+          "date": "2026-12-29",
+          "note": "Create and validate engine v2 workflow definitions.",
+          "version": "3.0.0"
+        },
         {
           "date": "2026-12-25",
           "note": "Clarify MCP discovery and bounded correction under decision-47.",
@@ -460,7 +465,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "2.0.2"
+      "version": "3.0.0"
     },
     {
       "author": "garunski",
@@ -474,7 +479,7 @@
       "description": "Shared worker instructions for story and milestone runs.",
       "files": [
         {
-          "from": "packages/work-assigned-story/2.0.4/prompt.json",
+          "from": "packages/work-assigned-story/2.0.5/prompt.json",
           "to": ".s_e_e/prompts/work-assigned-story.json"
         }
       ],
@@ -485,6 +490,11 @@
       "license": "LicenseRef-SEE-Proprietary",
       "name": "Work the assigned story",
       "releases": [
+        {
+          "date": "2026-12-29",
+          "note": "Use scoped correction for outstanding criteria.",
+          "version": "2.0.5"
+        },
         {
           "date": "2026-12-25",
           "note": "Clarify MCP discovery and bounded correction under decision-47.",
@@ -518,7 +528,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "2.0.4"
+      "version": "2.0.5"
     },
     {
       "author": "garunski",
@@ -744,7 +754,7 @@
       "description": "Design, validate and save runnable S.E.E. workflow definitions.",
       "files": [
         {
-          "from": "packages/workflow-authoring/2.0.2/SKILL.md",
+          "from": "packages/workflow-authoring/3.0.0/SKILL.md",
           "to": ".agents/skills/workflow-authoring/SKILL.md"
         }
       ],
@@ -755,6 +765,11 @@
       "license": "LicenseRef-SEE-Proprietary",
       "name": "Workflow authoring",
       "releases": [
+        {
+          "date": "2026-12-29",
+          "note": "Author engine v2 workflows with step references, conditions and recovery limits.",
+          "version": "3.0.0"
+        },
         {
           "date": "2026-12-25",
           "note": "Clarify MCP discovery and bounded correction under decision-47.",
@@ -778,7 +793,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "2.0.2"
+      "version": "3.0.0"
     },
     {
       "author": "garunski",
@@ -787,12 +802,13 @@
         "scope": "any"
       },
       "dependencies": [
+        "prompt-correct-assigned-story",
         "prompt-work-assigned-story"
       ],
       "description": "Work one story in the selected folder and verify its saved status and acceptance criteria.",
       "files": [
         {
-          "from": "packages/work-a-story/2.0.0/definition.json",
+          "from": "packages/work-a-story/3.0.0/definition.json",
           "to": ".s_e_e/workflows/definitions/work-a-story.json"
         }
       ],
@@ -803,6 +819,16 @@
       "license": "LicenseRef-SEE-Proprietary",
       "name": "Work a story",
       "releases": [
+        {
+          "date": "2026-12-29",
+          "note": "Transfer this workflow to S.E.E. engine v2.",
+          "version": "3.0.0"
+        },
+        {
+          "date": "2026-12-29",
+          "note": "Verify saved completion and retry the saved read after scoped correction.",
+          "version": "2.1.0"
+        },
         {
           "date": "2026-12-12",
           "note": "Complete S.E.E. Starter release.",
@@ -818,7 +844,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "2.0.0"
+      "version": "3.0.0"
     },
     {
       "author": "garunski",
@@ -827,12 +853,13 @@
         "scope": "any"
       },
       "dependencies": [
+        "prompt-correct-assigned-story",
         "prompt-work-assigned-story"
       ],
       "description": "Work unfinished milestone stories in project order, stop on an open prerequisite, and show the remaining milestone checks.",
       "files": [
         {
-          "from": "packages/work-milestone-stories/2.0.0/definition.json",
+          "from": "packages/work-milestone-stories/3.0.0/definition.json",
           "to": ".s_e_e/workflows/definitions/work-milestone-stories.json"
         }
       ],
@@ -843,6 +870,16 @@
       "license": "LicenseRef-SEE-Proprietary",
       "name": "Work milestone stories",
       "releases": [
+        {
+          "date": "2026-12-29",
+          "note": "Transfer this workflow to S.E.E. engine v2.",
+          "version": "3.0.0"
+        },
+        {
+          "date": "2026-12-29",
+          "note": "Verify saved completion and retry the saved read after scoped correction.",
+          "version": "2.1.0"
+        },
         {
           "date": "2026-12-12",
           "note": "Complete S.E.E. Starter release.",
@@ -858,7 +895,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "2.0.0"
+      "version": "3.0.0"
     },
     {
       "author": "garunski",
@@ -1098,7 +1135,7 @@
       "description": "Compare recorded tasks and bindings with the saved definition and assess safe retries.",
       "files": [
         {
-          "from": "packages/run-diagnosis/1.0.0/SKILL.md",
+          "from": "packages/run-diagnosis/2.0.0/SKILL.md",
           "to": ".agents/skills/run-diagnosis/SKILL.md"
         }
       ],
@@ -1109,6 +1146,11 @@
       "license": "LicenseRef-SEE-Proprietary",
       "name": "Workflow run diagnosis",
       "releases": [
+        {
+          "date": "2026-12-29",
+          "note": "Check engine compatibility before diagnosing a workflow.",
+          "version": "2.0.0"
+        },
         {
           "date": "2026-12-12",
           "note": "Initial release.",
@@ -1122,7 +1164,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "1.0.0"
+      "version": "2.0.0"
     },
     {
       "author": "garunski",
@@ -2203,7 +2245,7 @@
       "description": "Inspect a folder's agent context and audit the selected command without launching an agent.",
       "files": [
         {
-          "from": "packages/inspect-project-setup/1.0.0/definition.json",
+          "from": "packages/inspect-project-setup/2.0.0/definition.json",
           "to": ".s_e_e/workflows/definitions/inspect-project-setup.json"
         }
       ],
@@ -2214,6 +2256,11 @@
       "license": "LicenseRef-SEE-Proprietary",
       "name": "Inspect project setup",
       "releases": [
+        {
+          "date": "2026-12-29",
+          "note": "Transfer this workflow to S.E.E. engine v2.",
+          "version": "2.0.0"
+        },
         {
           "date": "2026-12-12",
           "note": "Initial release.",
@@ -2227,7 +2274,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "1.0.0"
+      "version": "2.0.0"
     },
     {
       "author": "garunski",
@@ -2241,7 +2288,7 @@
       "description": "Launch the selected agent and verify that it can read this project and folder through MCP.",
       "files": [
         {
-          "from": "packages/test-agent-connection/1.0.0/definition.json",
+          "from": "packages/test-agent-connection/2.0.0/definition.json",
           "to": ".s_e_e/workflows/definitions/test-agent-connection.json"
         }
       ],
@@ -2252,6 +2299,11 @@
       "license": "LicenseRef-SEE-Proprietary",
       "name": "Test agent connection",
       "releases": [
+        {
+          "date": "2026-12-29",
+          "note": "Transfer this workflow to S.E.E. engine v2.",
+          "version": "2.0.0"
+        },
         {
           "date": "2026-12-12",
           "note": "Initial release.",
@@ -2265,7 +2317,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "1.0.0"
+      "version": "2.0.0"
     },
     {
       "author": "garunski",
@@ -2279,7 +2331,7 @@
       "description": "Check page-local citations and report whether sources support each selected claim.",
       "files": [
         {
-          "from": "packages/review-research-evidence/1.0.0/definition.json",
+          "from": "packages/review-research-evidence/2.0.0/definition.json",
           "to": ".s_e_e/workflows/definitions/review-research-evidence.json"
         }
       ],
@@ -2290,6 +2342,11 @@
       "license": "LicenseRef-SEE-Proprietary",
       "name": "Review research evidence",
       "releases": [
+        {
+          "date": "2026-12-29",
+          "note": "Transfer this workflow to S.E.E. engine v2.",
+          "version": "2.0.0"
+        },
         {
           "date": "2026-12-12",
           "note": "Initial release.",
@@ -2303,7 +2360,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "1.0.0"
+      "version": "2.0.0"
     },
     {
       "author": "garunski",
@@ -2317,7 +2374,7 @@
       "description": "Draft a decision from selected research findings, alternatives and unresolved questions.",
       "files": [
         {
-          "from": "packages/prepare-decision/1.0.0/definition.json",
+          "from": "packages/prepare-decision/2.0.0/definition.json",
           "to": ".s_e_e/workflows/definitions/prepare-decision.json"
         }
       ],
@@ -2328,6 +2385,11 @@
       "license": "LicenseRef-SEE-Proprietary",
       "name": "Prepare a decision",
       "releases": [
+        {
+          "date": "2026-12-29",
+          "note": "Transfer this workflow to S.E.E. engine v2.",
+          "version": "2.0.0"
+        },
         {
           "date": "2026-12-12",
           "note": "Initial release.",
@@ -2341,7 +2403,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "1.0.0"
+      "version": "2.0.0"
     },
     {
       "author": "garunski",
@@ -2355,7 +2417,7 @@
       "description": "Map a source record to existing and proposed stories with ownership, dependencies and acceptance evidence.",
       "files": [
         {
-          "from": "packages/plan-from-document/1.0.0/definition.json",
+          "from": "packages/plan-from-document/2.0.0/definition.json",
           "to": ".s_e_e/workflows/definitions/plan-from-document.json"
         }
       ],
@@ -2366,6 +2428,11 @@
       "license": "LicenseRef-SEE-Proprietary",
       "name": "Plan from a document",
       "releases": [
+        {
+          "date": "2026-12-29",
+          "note": "Transfer this workflow to S.E.E. engine v2.",
+          "version": "2.0.0"
+        },
         {
           "date": "2026-12-12",
           "note": "Initial release.",
@@ -2379,7 +2446,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "1.0.0"
+      "version": "2.0.0"
     },
     {
       "author": "garunski",
@@ -2393,7 +2460,7 @@
       "description": "Find dependency, ownership and evidence problems in a saved milestone plan.",
       "files": [
         {
-          "from": "packages/review-saved-plan/1.0.0/definition.json",
+          "from": "packages/review-saved-plan/2.0.0/definition.json",
           "to": ".s_e_e/workflows/definitions/review-saved-plan.json"
         }
       ],
@@ -2404,6 +2471,11 @@
       "license": "LicenseRef-SEE-Proprietary",
       "name": "Review a saved plan",
       "releases": [
+        {
+          "date": "2026-12-29",
+          "note": "Transfer this workflow to S.E.E. engine v2.",
+          "version": "2.0.0"
+        },
         {
           "date": "2026-12-12",
           "note": "Initial release.",
@@ -2417,7 +2489,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "1.0.0"
+      "version": "2.0.0"
     },
     {
       "author": "garunski",
@@ -2431,7 +2503,7 @@
       "description": "Apply specified record edits against fresh tokens and read back each result.",
       "files": [
         {
-          "from": "packages/apply-planning-repairs/1.0.0/definition.json",
+          "from": "packages/apply-planning-repairs/2.0.0/definition.json",
           "to": ".s_e_e/workflows/definitions/apply-planning-repairs.json"
         }
       ],
@@ -2442,6 +2514,11 @@
       "license": "LicenseRef-SEE-Proprietary",
       "name": "Apply selected planning repairs",
       "releases": [
+        {
+          "date": "2026-12-29",
+          "note": "Transfer this workflow to S.E.E. engine v2.",
+          "version": "2.0.0"
+        },
         {
           "date": "2026-12-12",
           "note": "Initial release.",
@@ -2455,7 +2532,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "1.0.0"
+      "version": "2.0.0"
     },
     {
       "author": "garunski",
@@ -2469,7 +2546,7 @@
       "description": "Assess each milestone criterion against saved work and identify outstanding evidence.",
       "files": [
         {
-          "from": "packages/review-milestone-completion/1.0.0/definition.json",
+          "from": "packages/review-milestone-completion/2.0.0/definition.json",
           "to": ".s_e_e/workflows/definitions/review-milestone-completion.json"
         }
       ],
@@ -2480,6 +2557,11 @@
       "license": "LicenseRef-SEE-Proprietary",
       "name": "Review milestone completion",
       "releases": [
+        {
+          "date": "2026-12-29",
+          "note": "Transfer this workflow to S.E.E. engine v2.",
+          "version": "2.0.0"
+        },
         {
           "date": "2026-12-12",
           "note": "Initial release.",
@@ -2493,7 +2575,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "1.0.0"
+      "version": "2.0.0"
     },
     {
       "author": "garunski",
@@ -2508,7 +2590,7 @@
       "description": "Capture the working folder's current revision and staged, unstaged and untracked file status.",
       "files": [
         {
-          "from": "packages/inspect-repository/1.0.0/definition.json",
+          "from": "packages/inspect-repository/2.0.0/definition.json",
           "to": ".s_e_e/workflows/definitions/inspect-repository.json"
         }
       ],
@@ -2519,6 +2601,11 @@
       "license": "LicenseRef-SEE-Proprietary",
       "name": "Inspect repository changes",
       "releases": [
+        {
+          "date": "2026-12-29",
+          "note": "Transfer this workflow to S.E.E. engine v2.",
+          "version": "2.0.0"
+        },
         {
           "date": "2026-12-12",
           "note": "Initial release.",
@@ -2532,7 +2619,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "1.0.0"
+      "version": "2.0.0"
     },
     {
       "author": "garunski",
@@ -2546,7 +2633,7 @@
       "description": "Trace a producer change across selected repository folders and report evidence at pinned revisions.",
       "files": [
         {
-          "from": "packages/review-cross-repository-change/1.0.0/definition.json",
+          "from": "packages/review-cross-repository-change/2.0.0/definition.json",
           "to": ".s_e_e/workflows/definitions/review-cross-repository-change.json"
         }
       ],
@@ -2557,6 +2644,11 @@
       "license": "LicenseRef-SEE-Proprietary",
       "name": "Review a cross-repository change",
       "releases": [
+        {
+          "date": "2026-12-29",
+          "note": "Transfer this workflow to S.E.E. engine v2.",
+          "version": "2.0.0"
+        },
         {
           "date": "2026-12-12",
           "note": "Initial release.",
@@ -2570,7 +2662,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "1.0.0"
+      "version": "2.0.0"
     },
     {
       "author": "garunski",
@@ -2584,7 +2676,7 @@
       "description": "Run the chosen prompt-free quality command in the working folder and capture its result.",
       "files": [
         {
-          "from": "packages/run-project-check/1.0.0/definition.json",
+          "from": "packages/run-project-check/2.0.0/definition.json",
           "to": ".s_e_e/workflows/definitions/run-project-check.json"
         }
       ],
@@ -2595,6 +2687,11 @@
       "license": "LicenseRef-SEE-Proprietary",
       "name": "Run project check",
       "releases": [
+        {
+          "date": "2026-12-29",
+          "note": "Transfer this workflow to S.E.E. engine v2.",
+          "version": "2.0.0"
+        },
         {
           "date": "2026-12-12",
           "note": "Initial release.",
@@ -2608,7 +2705,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "1.0.0"
+      "version": "2.0.0"
     },
     {
       "author": "garunski",
@@ -2622,7 +2719,7 @@
       "description": "Group failures from an existing execution and identify focused reproductions.",
       "files": [
         {
-          "from": "packages/triage-failed-check/1.0.0/definition.json",
+          "from": "packages/triage-failed-check/2.0.0/definition.json",
           "to": ".s_e_e/workflows/definitions/triage-failed-check.json"
         }
       ],
@@ -2633,6 +2730,11 @@
       "license": "LicenseRef-SEE-Proprietary",
       "name": "Triage a failed check",
       "releases": [
+        {
+          "date": "2026-12-29",
+          "note": "Transfer this workflow to S.E.E. engine v2.",
+          "version": "2.0.0"
+        },
         {
           "date": "2026-12-12",
           "note": "Initial release.",
@@ -2646,7 +2748,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "1.0.0"
+      "version": "2.0.0"
     },
     {
       "author": "garunski",
@@ -2660,7 +2762,7 @@
       "description": "Reproduce one selected failure, attempt one repair and verify the original project check.",
       "files": [
         {
-          "from": "packages/repair-selected-failure/1.0.0/definition.json",
+          "from": "packages/repair-selected-failure/2.0.0/definition.json",
           "to": ".s_e_e/workflows/definitions/repair-selected-failure.json"
         }
       ],
@@ -2671,6 +2773,11 @@
       "license": "LicenseRef-SEE-Proprietary",
       "name": "Repair a selected failure",
       "releases": [
+        {
+          "date": "2026-12-29",
+          "note": "Transfer this workflow to S.E.E. engine v2.",
+          "version": "2.0.0"
+        },
         {
           "date": "2026-12-12",
           "note": "Initial release.",
@@ -2684,7 +2791,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "1.0.0"
+      "version": "2.0.0"
     },
     {
       "author": "garunski",
@@ -2698,7 +2805,7 @@
       "description": "Parse the stored definition and inspect its runtime inputs, prompts and command bindings.",
       "files": [
         {
-          "from": "packages/check-workflow-definition/1.0.0/definition.json",
+          "from": "packages/check-workflow-definition/2.0.0/definition.json",
           "to": ".s_e_e/workflows/definitions/check-workflow-definition.json"
         }
       ],
@@ -2709,6 +2816,11 @@
       "license": "LicenseRef-SEE-Proprietary",
       "name": "Check a workflow definition",
       "releases": [
+        {
+          "date": "2026-12-29",
+          "note": "Transfer this workflow to S.E.E. engine v2.",
+          "version": "2.0.0"
+        },
         {
           "date": "2026-12-12",
           "note": "Initial release.",
@@ -2722,7 +2834,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "1.0.0"
+      "version": "2.0.0"
     },
     {
       "author": "garunski",
@@ -2736,7 +2848,7 @@
       "description": "Locate the first causal task failure and assess the effect of a retry.",
       "files": [
         {
-          "from": "packages/diagnose-workflow-run/1.0.0/definition.json",
+          "from": "packages/diagnose-workflow-run/2.0.0/definition.json",
           "to": ".s_e_e/workflows/definitions/diagnose-workflow-run.json"
         }
       ],
@@ -2747,6 +2859,11 @@
       "license": "LicenseRef-SEE-Proprietary",
       "name": "Diagnose a workflow run",
       "releases": [
+        {
+          "date": "2026-12-29",
+          "note": "Transfer this workflow to S.E.E. engine v2.",
+          "version": "2.0.0"
+        },
         {
           "date": "2026-12-12",
           "note": "Initial release.",
@@ -2760,7 +2877,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "1.0.0"
+      "version": "2.0.0"
     },
     {
       "author": "garunski",
@@ -2774,7 +2891,7 @@
       "description": "Find missing record targets and review selected Research citations in context.",
       "files": [
         {
-          "from": "packages/check-knowledge-references/1.0.0/definition.json",
+          "from": "packages/check-knowledge-references/2.0.0/definition.json",
           "to": ".s_e_e/workflows/definitions/check-knowledge-references.json"
         }
       ],
@@ -2785,6 +2902,11 @@
       "license": "LicenseRef-SEE-Proprietary",
       "name": "Check knowledge references",
       "releases": [
+        {
+          "date": "2026-12-29",
+          "note": "Transfer this workflow to S.E.E. engine v2.",
+          "version": "2.0.0"
+        },
         {
           "date": "2026-12-12",
           "note": "Initial release.",
@@ -2798,7 +2920,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "1.0.0"
+      "version": "2.0.0"
     },
     {
       "author": "garunski",
@@ -2812,7 +2934,7 @@
       "description": "Compare changed behavior with claims in selected project knowledge and propose corrections.",
       "files": [
         {
-          "from": "packages/review-knowledge-impact/1.0.0/definition.json",
+          "from": "packages/review-knowledge-impact/2.0.0/definition.json",
           "to": ".s_e_e/workflows/definitions/review-knowledge-impact.json"
         }
       ],
@@ -2823,6 +2945,11 @@
       "license": "LicenseRef-SEE-Proprietary",
       "name": "Review knowledge affected by a change",
       "releases": [
+        {
+          "date": "2026-12-29",
+          "note": "Transfer this workflow to S.E.E. engine v2.",
+          "version": "2.0.0"
+        },
         {
           "date": "2026-12-12",
           "note": "Initial release.",
@@ -2836,7 +2963,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "1.0.0"
+      "version": "2.0.0"
     },
     {
       "author": "garunski",
@@ -2850,7 +2977,7 @@
       "description": "Update chosen records, validate edited research and read back the saved changes.",
       "files": [
         {
-          "from": "packages/apply-knowledge-edits/1.0.0/definition.json",
+          "from": "packages/apply-knowledge-edits/2.0.0/definition.json",
           "to": ".s_e_e/workflows/definitions/apply-knowledge-edits.json"
         }
       ],
@@ -2861,6 +2988,11 @@
       "license": "LicenseRef-SEE-Proprietary",
       "name": "Apply selected knowledge edits",
       "releases": [
+        {
+          "date": "2026-12-29",
+          "note": "Transfer this workflow to S.E.E. engine v2.",
+          "version": "2.0.0"
+        },
         {
           "date": "2026-12-12",
           "note": "Initial release.",
@@ -2874,7 +3006,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "1.0.0"
+      "version": "2.0.0"
     },
     {
       "author": "garunski",
@@ -2888,7 +3020,7 @@
       "description": "Report milestone progress, blockers or a handoff for a specified scope and time window.",
       "files": [
         {
-          "from": "packages/prepare-project-briefing/1.0.0/definition.json",
+          "from": "packages/prepare-project-briefing/2.0.0/definition.json",
           "to": ".s_e_e/workflows/definitions/prepare-project-briefing.json"
         }
       ],
@@ -2899,6 +3031,11 @@
       "license": "LicenseRef-SEE-Proprietary",
       "name": "Prepare a project briefing",
       "releases": [
+        {
+          "date": "2026-12-29",
+          "note": "Transfer this workflow to S.E.E. engine v2.",
+          "version": "2.0.0"
+        },
         {
           "date": "2026-12-12",
           "note": "Initial release.",
@@ -2912,7 +3049,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "1.0.0"
+      "version": "2.0.0"
     },
     {
       "author": "garunski",
@@ -2927,7 +3064,7 @@
       "description": "Verify a local candidate digest, signer, source revisions and quality evidence.",
       "files": [
         {
-          "from": "packages/verify-release-candidate/1.0.0/definition.json",
+          "from": "packages/verify-release-candidate/2.0.0/definition.json",
           "to": ".s_e_e/workflows/definitions/verify-release-candidate.json"
         }
       ],
@@ -2938,6 +3075,11 @@
       "license": "LicenseRef-SEE-Proprietary",
       "name": "Verify a release candidate",
       "releases": [
+        {
+          "date": "2026-12-29",
+          "note": "Transfer this workflow to S.E.E. engine v2.",
+          "version": "2.0.0"
+        },
         {
           "date": "2026-12-12",
           "note": "Initial release.",
@@ -2951,7 +3093,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "1.0.0"
+      "version": "2.0.0"
     },
     {
       "author": "garunski",
@@ -2965,7 +3107,7 @@
       "description": "Resolve the requested manifest entry and compare the distributed bytes with the candidate.",
       "files": [
         {
-          "from": "packages/verify-published-release/1.0.0/definition.json",
+          "from": "packages/verify-published-release/2.0.0/definition.json",
           "to": ".s_e_e/workflows/definitions/verify-published-release.json"
         }
       ],
@@ -2976,6 +3118,11 @@
       "license": "LicenseRef-SEE-Proprietary",
       "name": "Verify a published release",
       "releases": [
+        {
+          "date": "2026-12-29",
+          "note": "Transfer this workflow to S.E.E. engine v2.",
+          "version": "2.0.0"
+        },
         {
           "date": "2026-12-12",
           "note": "Initial release.",
@@ -2989,7 +3136,7 @@
         "standalone"
       ],
       "verified": true,
-      "version": "1.0.0"
+      "version": "2.0.0"
     },
     {
       "author": "garunski",
@@ -3003,7 +3150,7 @@
       "description": "Upgrade an isolated fixture between specified versions and compare semantic project state.",
       "files": [
         {
-          "from": "packages/verify-upgrade/1.0.0/definition.json",
+          "from": "packages/verify-upgrade/2.0.0/definition.json",
           "to": ".s_e_e/workflows/definitions/verify-upgrade.json"
         }
       ],
@@ -3014,6 +3161,11 @@
       "license": "LicenseRef-SEE-Proprietary",
       "name": "Verify an upgrade",
       "releases": [
+        {
+          "date": "2026-12-29",
+          "note": "Transfer this workflow to S.E.E. engine v2.",
+          "version": "2.0.0"
+        },
         {
           "date": "2026-12-12",
           "note": "Initial release.",
@@ -3027,7 +3179,45 @@
         "standalone"
       ],
       "verified": true,
-      "version": "1.0.0"
+      "version": "2.0.0"
+    },
+    {
+      "author": "garunski",
+      "category": "prompt",
+      "cliScope": {
+        "scope": "any"
+      },
+      "dependencies": [
+        "skill-work"
+      ],
+      "description": "Correct outstanding criteria using the current verification finding.",
+      "files": [
+        {
+          "from": "packages/correct-assigned-story/2.0.0/prompt.json",
+          "to": ".s_e_e/prompts/correct-assigned-story.json"
+        }
+      ],
+      "id": "prompt-correct-assigned-story",
+      "labels": [
+        "work"
+      ],
+      "license": "LicenseRef-SEE-Proprietary",
+      "name": "Correct the assigned story",
+      "releases": [
+        {
+          "date": "2026-12-29",
+          "note": "Scoped saved completion correction.",
+          "version": "2.0.0"
+        }
+      ],
+      "requires": [],
+      "slug": "correct-assigned-story",
+      "toolIds": [],
+      "usageContexts": [
+        "standalone"
+      ],
+      "verified": true,
+      "version": "2.0.0"
     }
   ],
   "schema": "see.library/v2",
@@ -3248,5 +3438,5 @@
       "name": "Cursor"
     }
   ],
-  "updated": "2026-12-27T15:52:15.009Z"
+  "updated": "2026-12-29T17:08:47.271Z"
 }

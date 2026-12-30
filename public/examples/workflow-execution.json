@@ -1,7 +1,23 @@
 {
   "id": "schema-example",
   "workflow_name": "Example",
-  "workflow_snapshot": null,
+  "workflow_snapshot": {
+    "id": "example",
+    "name": "Example",
+    "engine_version": 2,
+    "working_folder": { "kind": "required" },
+    "steps": [
+      {
+        "id": "check",
+        "name": "Check jq availability",
+        "function": {
+          "name": "cli_command",
+          "input": { "command": "jq", "args": ["--version"] }
+        },
+        "capture_output": true
+      }
+    ]
+  },
   "status": "running",
   "created_at": "2026-11-19T00:00:00Z",
   "timestamp": "2026-11-19T00:00:00Z",

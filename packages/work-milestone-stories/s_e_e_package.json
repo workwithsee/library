@@ -8,7 +8,8 @@
     "work"
   ],
   "dependencies": [
-    "prompt-work-assigned-story"
+    "prompt-work-assigned-story",
+    "prompt-correct-assigned-story"
   ],
   "toolIds": [],
   "usageContexts": [
@@ -18,6 +19,16 @@
     "scope": "any"
   },
   "releases": [
+    {
+      "version": "3.0.0",
+      "date": "2026-12-29",
+      "note": "Transfer this workflow to S.E.E. engine v2."
+    },
+    {
+      "version": "2.1.0",
+      "date": "2026-12-29",
+      "note": "Verify saved completion and retry the saved read after scoped correction."
+    },
     {
       "version": "2.0.0",
       "date": "2026-12-12",

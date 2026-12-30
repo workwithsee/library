@@ -17,6 +17,11 @@
   },
   "releases": [
     {
+      "version": "3.0.0",
+      "date": "2026-12-29",
+      "note": "Author engine v2 workflows with step references, conditions and recovery limits."
+    },
+    {
       "version": "2.0.2",
       "date": "2026-12-25",
       "note": "Clarify MCP discovery and bounded correction under decision-47."

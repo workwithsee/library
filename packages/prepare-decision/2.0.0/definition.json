@@ -1,0 +1,66 @@
+{
+  "content": {
+    "engine_version": 2,
+    "id": "prepare-decision",
+    "name": "Prepare a decision",
+    "runtime_inputs": [
+      {
+        "input_type": "string",
+        "key": "research_id",
+        "label": "Research document ID",
+        "required": true
+      },
+      {
+        "input_type": "string",
+        "key": "findings",
+        "label": "Selected page, section and finding references",
+        "required": true
+      }
+    ],
+    "steps": [
+      {
+        "capture_output": true,
+        "function": {
+          "input": {
+            "arguments": {
+              "research_id": "{{runtime.research_id}}"
+            },
+            "tool": "knowledge_research_get"
+          },
+          "name": "s_e_e_action"
+        },
+        "id": "research",
+        "name": "Read the source research",
+        "next_steps": [
+          {
+            "capture_output": true,
+            "function": {
+              "input": {
+                "config": {},
+                "prompt": "Use project {{project.id}} and working folder {{project.working_folder_path}}. Use the installed evidence-review skill. Resolve it with folder_skill_get for the selected folder, or read .agents/skills/evidence-review/SKILL.md in its installation folder. Follow Prepare a decision.\nResearch document ID: {{runtime.research_id}}\nSelected page, section and finding references: {{runtime.findings}}"
+              },
+              "name": "command"
+            },
+            "id": "report",
+            "name": "Prepare a decision",
+            "next_steps": []
+          }
+        ]
+      }
+    ],
+    "working_folder": {
+      "kind": "required"
+    }
+  },
+  "created_at": "2026-12-12T00:00:00Z",
+  "description": "Draft a decision from selected research findings, alternatives and unresolved questions.",
+  "id": "prepare-decision",
+  "is_edited": false,
+  "labels": [
+    "research"
+  ],
+  "name": "Prepare a decision",
+  "subject_kinds": [],
+  "updated_at": "2026-12-12T00:00:00Z",
+  "version": 2
+}

@@ -1,0 +1,60 @@
+{
+  "content": {
+    "engine_version": 2,
+    "id": "review-milestone-completion",
+    "name": "Review milestone completion",
+    "runtime_inputs": [
+      {
+        "input_type": "string",
+        "key": "milestone_id",
+        "label": "Milestone ID",
+        "required": true
+      }
+    ],
+    "steps": [
+      {
+        "capture_output": true,
+        "function": {
+          "input": {
+            "arguments": {
+              "milestone_id": "{{runtime.milestone_id}}"
+            },
+            "tool": "milestone_get"
+          },
+          "name": "s_e_e_action"
+        },
+        "id": "milestone",
+        "name": "Read the saved milestone",
+        "next_steps": [
+          {
+            "capture_output": true,
+            "function": {
+              "input": {
+                "config": {},
+                "prompt": "Use project {{project.id}} and working folder {{project.working_folder_path}}. Use the installed milestone-evidence skill. Resolve it with folder_skill_get for the selected folder, or read .agents/skills/milestone-evidence/SKILL.md in its installation folder. Follow Review milestone completion.\nMilestone ID: {{runtime.milestone_id}}"
+              },
+              "name": "command"
+            },
+            "id": "report",
+            "name": "Review milestone completion",
+            "next_steps": []
+          }
+        ]
+      }
+    ],
+    "working_folder": {
+      "kind": "required"
+    }
+  },
+  "created_at": "2026-12-12T00:00:00Z",
+  "description": "Assess each milestone criterion against saved work and identify outstanding evidence.",
+  "id": "review-milestone-completion",
+  "is_edited": false,
+  "labels": [
+    "work"
+  ],
+  "name": "Review milestone completion",
+  "subject_kinds": [],
+  "updated_at": "2026-12-12T00:00:00Z",
+  "version": 2
+}

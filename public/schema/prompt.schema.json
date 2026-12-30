@@ -8,8 +8,9 @@
     "name"
   ],
   "not": {
-    "required": [
-      "tasks"
+    "anyOf": [
+      { "required": ["tasks"] },
+      { "required": ["steps"] }
     ]
   },
   "properties": {

@@ -1,0 +1,44 @@
+{
+  "content": {
+    "engine_version": 2,
+    "id": "apply-planning-repairs",
+    "name": "Apply selected planning repairs",
+    "runtime_inputs": [
+      {
+        "input_type": "string",
+        "key": "edits",
+        "label": "Selected record IDs, specific edits and expected original values",
+        "required": true
+      }
+    ],
+    "steps": [
+      {
+        "capture_output": true,
+        "function": {
+          "input": {
+            "config": {},
+            "prompt": "Use project {{project.id}} and working folder {{project.working_folder_path}}. Use the installed plan-review skill. Resolve it with folder_skill_get for the selected folder, or read .agents/skills/plan-review/SKILL.md in its installation folder. Follow Apply selected repairs.\nSelected record IDs, specific edits and expected original values: {{runtime.edits}}"
+          },
+          "name": "command"
+        },
+        "id": "report",
+        "name": "Apply selected planning repairs",
+        "next_steps": []
+      }
+    ],
+    "working_folder": {
+      "kind": "required"
+    }
+  },
+  "created_at": "2026-12-12T00:00:00Z",
+  "description": "Apply specified record edits against fresh tokens and read back each result.",
+  "id": "apply-planning-repairs",
+  "is_edited": false,
+  "labels": [
+    "planning"
+  ],
+  "name": "Apply selected planning repairs",
+  "subject_kinds": [],
+  "updated_at": "2026-12-12T00:00:00Z",
+  "version": 2
+}

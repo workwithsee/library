@@ -1,0 +1,51 @@
+{
+  "content": {
+    "engine_version": 2,
+    "id": "inspect-repository",
+    "name": "Inspect repository changes",
+    "runtime_inputs": [],
+    "steps": [
+      {
+        "capture_output": true,
+        "function": {
+          "input": {
+            "command_id": "git-revision",
+            "config": {}
+          },
+          "name": "command"
+        },
+        "id": "revision",
+        "name": "Pin HEAD",
+        "next_steps": [
+          {
+            "capture_output": true,
+            "function": {
+              "input": {
+                "command_id": "git-working-changes",
+                "config": {}
+              },
+              "name": "command"
+            },
+            "id": "changes",
+            "name": "List changed paths",
+            "next_steps": []
+          }
+        ]
+      }
+    ],
+    "working_folder": {
+      "kind": "required"
+    }
+  },
+  "created_at": "2026-12-12T00:00:00Z",
+  "description": "Capture the working folder's current revision and staged, unstaged and untracked file status.",
+  "id": "inspect-repository",
+  "is_edited": false,
+  "labels": [
+    "review"
+  ],
+  "name": "Inspect repository changes",
+  "subject_kinds": [],
+  "updated_at": "2026-12-12T00:00:00Z",
+  "version": 2
+}

@@ -1,0 +1,79 @@
+{
+  "content": {
+    "engine_version": 2,
+    "id": "prepare-project-briefing",
+    "name": "Prepare a project briefing",
+    "runtime_inputs": [
+      {
+        "input_type": "string",
+        "key": "scope",
+        "label": "Selected project records, folder IDs or other boundaries",
+        "required": true
+      },
+      {
+        "input_type": "string",
+        "key": "from",
+        "label": "Inclusive start timestamp with time zone",
+        "required": true
+      },
+      {
+        "input_type": "string",
+        "key": "to",
+        "label": "Exclusive cutoff timestamp with time zone",
+        "required": true
+      },
+      {
+        "input_type": "string",
+        "key": "format",
+        "label": "Briefing type (milestone update, blockers or handoff)",
+        "required": true
+      }
+    ],
+    "steps": [
+      {
+        "capture_output": true,
+        "function": {
+          "input": {
+            "arguments": {
+              "from": "{{runtime.from}}",
+              "to": "{{runtime.to}}"
+            },
+            "tool": "project_activity_list"
+          },
+          "name": "s_e_e_action"
+        },
+        "id": "activity",
+        "name": "Read the first page of retained project activity",
+        "next_steps": [
+          {
+            "capture_output": true,
+            "function": {
+              "input": {
+                "config": {},
+                "prompt": "Use project {{project.id}} and working folder {{project.working_folder_path}}. Use the installed project-briefing skill. Resolve it with folder_skill_get for the selected folder, or read .agents/skills/project-briefing/SKILL.md in its installation folder. Follow Prepare a briefing.\nSelected project records, folder IDs or other boundaries: {{runtime.scope}}\nInclusive start timestamp with time zone: {{runtime.from}}\nExclusive cutoff timestamp with time zone: {{runtime.to}}\nBriefing type (milestone update, blockers or handoff): {{runtime.format}}\nRead the first page of retained project activity: {{step.activity.output}}"
+              },
+              "name": "command"
+            },
+            "id": "report",
+            "name": "Prepare a project briefing",
+            "next_steps": []
+          }
+        ]
+      }
+    ],
+    "working_folder": {
+      "kind": "required"
+    }
+  },
+  "created_at": "2026-12-12T00:00:00Z",
+  "description": "Report milestone progress, blockers or a handoff for a specified scope and time window.",
+  "id": "prepare-project-briefing",
+  "is_edited": false,
+  "labels": [
+    "reporting"
+  ],
+  "name": "Prepare a project briefing",
+  "subject_kinds": [],
+  "updated_at": "2026-12-12T00:00:00Z",
+  "version": 2
+}

@@ -1,0 +1,60 @@
+{
+  "content": {
+    "engine_version": 2,
+    "id": "check-workflow-definition",
+    "name": "Check a workflow definition",
+    "runtime_inputs": [
+      {
+        "input_type": "string",
+        "key": "workflow_id",
+        "label": "Workflow ID",
+        "required": true
+      }
+    ],
+    "steps": [
+      {
+        "capture_output": true,
+        "function": {
+          "input": {
+            "arguments": {
+              "workflow_id": "{{runtime.workflow_id}}"
+            },
+            "tool": "workflow_get"
+          },
+          "name": "s_e_e_action"
+        },
+        "id": "definition",
+        "name": "Read the saved workflow",
+        "next_steps": [
+          {
+            "capture_output": true,
+            "function": {
+              "input": {
+                "config": {},
+                "prompt": "Use project {{project.id}} and working folder {{project.working_folder_path}}. Use the installed run-diagnosis skill. Resolve it with folder_skill_get for the selected folder, or read .agents/skills/run-diagnosis/SKILL.md in its installation folder. Follow Check a definition.\nWorkflow ID: {{runtime.workflow_id}}"
+              },
+              "name": "command"
+            },
+            "id": "report",
+            "name": "Check a workflow definition",
+            "next_steps": []
+          }
+        ]
+      }
+    ],
+    "working_folder": {
+      "kind": "required"
+    }
+  },
+  "created_at": "2026-12-12T00:00:00Z",
+  "description": "Parse the stored definition and inspect its runtime inputs, prompts and command bindings.",
+  "id": "check-workflow-definition",
+  "is_edited": false,
+  "labels": [
+    "workflows"
+  ],
+  "name": "Check a workflow definition",
+  "subject_kinds": [],
+  "updated_at": "2026-12-12T00:00:00Z",
+  "version": 2
+}

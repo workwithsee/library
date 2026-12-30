@@ -1,0 +1,290 @@
+{
+  "content": {
+    "engine_version": 2,
+    "id": "work-milestone-stories",
+    "name": "Work milestone stories",
+    "runtime_inputs": [
+      {
+        "input_type": "string",
+        "key": "milestone_id",
+        "label": "Milestone ID",
+        "required": true
+      }
+    ],
+    "steps": [
+      {
+        "capture_output": true,
+        "function": {
+          "input": {
+            "arguments": {
+              "milestone_id": "{{runtime.milestone_id}}"
+            },
+            "tool": "milestone_get"
+          },
+          "name": "s_e_e_action"
+        },
+        "id": "milestone",
+        "name": "Read the selected milestone",
+        "next_steps": [
+          {
+            "capture_output": true,
+            "function": {
+              "input": {
+                "arguments": {
+                  "filters": [
+                    {
+                      "field": "status",
+                      "op": "ne",
+                      "value": "Done"
+                    }
+                  ],
+                  "milestone_id": "{{runtime.milestone_id}}"
+                },
+                "tool": "story_list"
+              },
+              "name": "s_e_e_action"
+            },
+            "id": "select_stories",
+            "name": "Select unfinished milestone members",
+            "next_steps": [
+              {
+                "function": {
+                  "input": {
+                    "collection_step_id": "select_stories",
+                    "collection_step_path": [
+                      "story_ids"
+                    ],
+                    "item_runtime_key": "story_id"
+                  },
+                  "name": "foreach"
+                },
+                "id": "milestone_stories",
+                "name": "Work each unfinished story",
+                "next_steps": [
+                  {
+                    "capture_output": true,
+                    "function": {
+                      "input": {
+                        "arguments": {
+                          "story_id": "{{runtime.story_id}}"
+                        },
+                        "tool": "story_get"
+                      },
+                      "name": "s_e_e_action"
+                    },
+                    "id": "assigned_story",
+                    "name": "Read the assigned story",
+                    "next_steps": [
+                      {
+                        "capture_output": true,
+                        "function": {
+                          "input": {
+                            "args": [
+                              "-ne",
+                              "--arg",
+                              "expected",
+                              "{{runtime.milestone_id}}",
+                              "--arg",
+                              "story",
+                              "{{runtime.story_id}}",
+                              "--arg",
+                              "actual",
+                              "{{step.assigned_story.output.milestone}}",
+                              "if $actual == $expected then true else error($story + \" is no longer in milestone \" + $expected) end"
+                            ],
+                            "command": "jq"
+                          },
+                          "name": "cli_command"
+                        },
+                        "id": "check_membership",
+                        "name": "Confirm milestone membership",
+                        "next_steps": [
+                          {
+                            "capture_output": true,
+                            "function": {
+                              "input": {
+                                "args": [
+                                  "-cn",
+                                  "--argjson",
+                                  "ids",
+                                  "{{step.assigned_story.output.dependencies}}",
+                                  "--arg",
+                                  "story",
+                                  "{{runtime.story_id}}",
+                                  "if ($ids | length) == 0 then [{field: \"id\", op: \"eq\", value: $story}]\nelif ($ids | length) <= 100 then [{field: \"id\", op: \"in\", value: $ids}]\nelse [] end"
+                                ],
+                                "command": "jq"
+                              },
+                              "name": "cli_command"
+                            },
+                            "id": "dependency_filter",
+                            "name": "Select this story's prerequisite IDs",
+                            "next_steps": [
+                              {
+                                "capture_output": true,
+                                "function": {
+                                  "input": {
+                                    "arguments": {
+                                      "filters": "{{step.dependency_filter.output.stdout}}",
+                                      "status": "Done"
+                                    },
+                                    "tool": "story_list"
+                                  },
+                                  "name": "s_e_e_action"
+                                },
+                                "id": "done_stories",
+                                "name": "Read completed prerequisites",
+                                "next_steps": [
+                                  {
+                                    "capture_output": true,
+                                    "function": {
+                                      "input": {
+                                        "args": [
+                                          "-ne",
+                                          "--arg",
+                                          "story",
+                                          "{{runtime.story_id}}",
+                                          "--argjson",
+                                          "dependencies",
+                                          "{{step.assigned_story.output.dependencies}}",
+                                          "--argjson",
+                                          "done",
+                                          "{{step.done_stories.output.story_ids}}",
+                                          "($dependencies - $done) as $open | if ($open | length) == 0 then true else error($story + \" has open prerequisites: \" + ($open | join(\", \"))) end"
+                                        ],
+                                        "command": "jq"
+                                      },
+                                      "name": "cli_command"
+                                    },
+                                    "id": "check_dependencies",
+                                    "name": "Check prerequisite stories",
+                                    "next_steps": [
+                                      {
+                                        "function": {
+                                          "input": {
+                                            "config": {},
+                                            "prompt": "{{prompt.work-assigned-story}}"
+                                          },
+                                          "name": "command"
+                                        },
+                                        "id": "work_story",
+                                        "name": "Work the assigned story",
+                                        "next_steps": [
+                                          {
+                                            "capture_output": true,
+                                            "function": {
+                                              "input": {
+                                                "arguments": {
+                                                  "story_id": "{{runtime.story_id}}"
+                                                },
+                                                "tool": "story_get"
+                                              },
+                                              "name": "s_e_e_action"
+                                            },
+                                            "id": "saved_story",
+                                            "name": "Read the saved story",
+                                            "next_steps": [
+                                              {
+                                                "capture_output": true,
+                                                "function": {
+                                                  "input": {
+                                                    "args": [
+                                                      "-ne",
+                                                      "--arg",
+                                                      "expected",
+                                                      "{{runtime.story_id}}",
+                                                      "--arg",
+                                                      "id",
+                                                      "{{step.saved_story.output.id}}",
+                                                      "--arg",
+                                                      "status",
+                                                      "{{step.saved_story.output.status}}",
+                                                      "--argjson",
+                                                      "criteria",
+                                                      "{{step.saved_story.output.acceptance_criteria}}",
+                                                      "if $id != $expected then error(\"Expected \" + $expected)\nelif $status != \"Done\" then error($expected + \" status is \" + $status)\nelif ($criteria | type) != \"array\" or ($criteria | length) == 0 then error($expected + \" has no acceptance criteria\")\nelif any($criteria[]; .checked != true) then error(\"Open criteria for \" + $expected + \": \" + ([$criteria[] | select(.checked != true) | .text] | join(\", \")))\nelse {story_id: $expected, status: \"Done\", checked: ($criteria | length)} end"
+                                                    ],
+                                                    "command": "jq"
+                                                  },
+                                                  "name": "cli_command"
+                                                },
+                                                "id": "verify_story",
+                                                "name": "Verify saved completion",
+                                                "next_steps": []
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "additional_prerequisites": [
+                  "milestone_stories"
+                ],
+                "capture_output": true,
+                "function": {
+                  "input": {
+                    "arguments": {
+                      "milestone_id": "{{runtime.milestone_id}}"
+                    },
+                    "tool": "milestone_get"
+                  },
+                  "name": "s_e_e_action"
+                },
+                "id": "milestone_progress",
+                "name": "Read milestone progress and outstanding criteria",
+                "next_steps": []
+              },
+              {
+                "function": {
+                  "input": {
+                    "config": {},
+                    "prompt": "{{prompt.correct-assigned-story}}"
+                  },
+                  "name": "command"
+                },
+                "id": "correct_story",
+                "if_a_step_fails": {
+                  "failed_step": "verify_story",
+                  "max_corrections": 1,
+                  "retry_from": "saved_story",
+                  "time_limit_ms": 7200000,
+                  "time_starts_at": "initial_attempt"
+                },
+                "name": "Correct outstanding criteria",
+                "next_steps": []
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "working_folder": {
+      "kind": "required"
+    }
+  },
+  "created_at": "2026-12-12T00:00:00Z",
+  "description": "Work unfinished milestone stories in project order, stop on an open prerequisite, and show the remaining milestone checks.",
+  "id": "work-milestone-stories",
+  "is_edited": false,
+  "labels": [
+    "planning"
+  ],
+  "name": "Work milestone stories",
+  "subject_kinds": [
+    "milestone"
+  ],
+  "updated_at": "2026-12-12T00:00:00Z",
+  "version": 3
+}

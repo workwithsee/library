@@ -1,0 +1,74 @@
+{
+  "content": {
+    "engine_version": 2,
+    "id": "verify-release-candidate",
+    "name": "Verify a release candidate",
+    "runtime_inputs": [
+      {
+        "input_type": "string",
+        "key": "artifact",
+        "label": "Local regular artifact file path",
+        "required": true
+      },
+      {
+        "input_type": "string",
+        "key": "candidate",
+        "label": "Candidate artifact path, platform, version and verification procedure",
+        "required": true
+      },
+      {
+        "input_type": "string",
+        "key": "evidence",
+        "label": "Candidate digest, source revisions and quality execution reference",
+        "required": true
+      }
+    ],
+    "steps": [
+      {
+        "capture_output": true,
+        "function": {
+          "input": {
+            "command_id": "artifact-digest",
+            "config": {
+              "files": [
+                "{{runtime.artifact}}"
+              ]
+            }
+          },
+          "name": "command"
+        },
+        "id": "digest",
+        "name": "Compute the artifact digest",
+        "next_steps": [
+          {
+            "capture_output": true,
+            "function": {
+              "input": {
+                "config": {},
+                "prompt": "Use project {{project.id}} and working folder {{project.working_folder_path}}. Use the installed release-verification skill. Resolve it with folder_skill_get for the selected folder, or read .agents/skills/release-verification/SKILL.md in its installation folder. Follow Verify artifact identity, then Inspect a candidate.\nLocal regular artifact file path: {{runtime.artifact}}\nCandidate artifact path, platform, version and verification procedure: {{runtime.candidate}}\nCandidate digest, source revisions and quality execution reference: {{runtime.evidence}}\nCompute the artifact digest: {{step.digest.output}}"
+              },
+              "name": "command"
+            },
+            "id": "report",
+            "name": "Verify a release candidate",
+            "next_steps": []
+          }
+        ]
+      }
+    ],
+    "working_folder": {
+      "kind": "required"
+    }
+  },
+  "created_at": "2026-12-12T00:00:00Z",
+  "description": "Verify a local candidate digest, signer, source revisions and quality evidence.",
+  "id": "verify-release-candidate",
+  "is_edited": false,
+  "labels": [
+    "release"
+  ],
+  "name": "Verify a release candidate",
+  "subject_kinds": [],
+  "updated_at": "2026-12-12T00:00:00Z",
+  "version": 2
+}

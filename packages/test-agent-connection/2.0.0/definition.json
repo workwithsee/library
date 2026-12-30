@@ -1,0 +1,37 @@
+{
+  "content": {
+    "engine_version": 2,
+    "id": "test-agent-connection",
+    "name": "Test agent connection",
+    "runtime_inputs": [],
+    "steps": [
+      {
+        "capture_output": true,
+        "function": {
+          "input": {
+            "config": {},
+            "prompt": "{{prompt.verify-project-access}}"
+          },
+          "name": "command"
+        },
+        "id": "report",
+        "name": "Test agent connection",
+        "next_steps": []
+      }
+    ],
+    "working_folder": {
+      "kind": "required"
+    }
+  },
+  "created_at": "2026-12-12T00:00:00Z",
+  "description": "Launch the selected agent and verify that it can read this project and folder through MCP.",
+  "id": "test-agent-connection",
+  "is_edited": false,
+  "labels": [
+    "setup"
+  ],
+  "name": "Test agent connection",
+  "subject_kinds": [],
+  "updated_at": "2026-12-12T00:00:00Z",
+  "version": 2
+}

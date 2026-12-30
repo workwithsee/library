@@ -19,6 +19,11 @@
   },
   "releases": [
     {
+      "version": "3.0.0",
+      "date": "2026-12-29",
+      "note": "Create and validate engine v2 workflow definitions."
+    },
+    {
       "version": "2.0.2",
       "date": "2026-12-25",
       "note": "Clarify MCP discovery and bounded correction under decision-47."

@@ -43,7 +43,44 @@
       }
     },
     "budgets": {
-      "type": "object"
+      "type": "object",
+      "properties": {
+        "orchestrator_tick_interval_secs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3600
+        },
+        "scheduler_tick_interval_secs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3600
+        },
+        "scheduler_tick_warn_secs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3600
+        },
+        "orchestrator_cycle_warn_secs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3600
+        },
+        "engine_round_warn_secs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3600
+        },
+        "background_load_defer_threshold": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "background_load_max_defer_secs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 86400
+        }
+      }
     }
   }
 }

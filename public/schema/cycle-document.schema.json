@@ -65,7 +65,7 @@
           },
           "event_predicate": {
             "type": "string",
-            "enum": ["objective_content_change"]
+            "enum": ["objective_content_change", "knowledge_record_change"]
           },
           "schedule": {
             "oneOf": [

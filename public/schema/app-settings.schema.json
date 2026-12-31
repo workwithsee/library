@@ -78,7 +78,7 @@
         "integer",
         "null"
       ],
-      "minimum": 0
+      "minimum": 1
     },
     "schedule_retention": {
       "type": "object"

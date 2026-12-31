@@ -5,8 +5,14 @@
   "type": "object",
   "required": [
     "id",
-    "binary"
+    "name",
+    "icon",
+    "binary",
+    "base_args",
+    "result",
+    "execution"
   ],
+  "not": { "required": ["steps"] },
   "properties": {
     "id": {
       "type": "string",
@@ -18,9 +24,16 @@
     "icon": {
       "type": "string"
     },
+    "tone": { "type": ["string", "null"] },
+    "description": { "type": ["string", "null"] },
+    "cliId": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
     "binary": {
       "type": "string",
-      "minLength": 1
+      "pattern": "\\S"
     },
     "base_args": {
       "type": "array",
@@ -36,6 +49,7 @@
     },
     "workspace_arg": {
       "type": "object",
+      "required": ["flag", "value"],
       "properties": {
         "flag": {
           "type": "string"
@@ -47,9 +61,15 @@
     },
     "prompt": {
       "type": "object",
+      "required": ["delivery"],
+      "if": { "properties": { "delivery": { "enum": ["flag", "file"] } } },
+      "then": {
+        "required": ["flag"],
+        "properties": { "flag": { "type": "string", "pattern": "\\S" } }
+      },
       "properties": {
         "delivery": {
-          "type": "string"
+          "enum": ["stdin", "flag", "arg", "file"]
         }
       }
     },
@@ -65,8 +85,20 @@
         "type": "string"
       }
     },
+    "requires_secrets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["env", "label"],
+        "properties": {
+          "env": { "type": "string" },
+          "label": { "type": "string" }
+        }
+      }
+    },
     "result": {
       "type": "object",
+      "required": ["success_when", "capture", "applied_paths", "run_id"],
       "properties": {
         "success_when": {
           "type": "string"
@@ -76,11 +108,36 @@
           "items": {
             "type": "string"
           }
+        },
+        "applied_paths": {
+          "type": "object",
+          "required": ["strategy"],
+          "properties": { "strategy": { "enum": ["git_porcelain_diff", "none"] } }
+        },
+        "run_id": {
+          "type": "object",
+          "required": ["strategy"],
+          "properties": { "strategy": { "enum": ["ulid", "none"] } }
+        },
+        "extract": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "source", "path", "type"],
+            "properties": {
+              "name": { "type": "string", "pattern": "\\S" },
+              "source": { "enum": ["stdout", "stderr", "last_json_line"] },
+              "path": { "type": "string", "pattern": "\\S" },
+              "type": { "$ref": "#/$defs/paramType" },
+              "optional": { "type": "boolean" }
+            }
+          }
         }
       }
     },
     "execution": {
       "type": "object",
+      "required": ["cwd", "lock", "stream", "non_interactive"],
       "properties": {
         "cwd": {
           "enum": [
@@ -90,6 +147,7 @@
         },
         "lock": {
           "type": "object",
+          "required": ["scope", "default_policy"],
           "properties": {
             "scope": {
               "enum": [
@@ -107,11 +165,14 @@
           }
         },
         "stream": {
-          "type": "object"
+          "type": "object",
+          "required": ["format"],
+          "properties": { "format": { "type": "string" } }
         },
         "non_interactive": {
           "type": "boolean"
-        }
+        },
+        "accepts_mid_run_input": { "type": "boolean", "default": false }
       }
     },
     "mcp": {
@@ -131,6 +192,16 @@
       "type": "object",
       "required": [
         "type"
+      ],
+      "allOf": [
+        {
+          "if": { "properties": { "type": { "const": "config_file" } } },
+          "then": { "required": ["path"] }
+        },
+        {
+          "if": { "properties": { "type": { "const": "arg" } } },
+          "then": { "required": ["flag"] }
+        }
       ],
       "properties": {
         "type": {
@@ -154,18 +225,32 @@
         }
       }
     },
+    "paramType": {
+      "enum": ["string", "number", "boolean", "enum", "string_array"]
+    },
     "param": {
       "type": "object",
       "required": [
-        "key"
+        "key",
+        "type",
+        "map"
       ],
+      "if": { "properties": { "type": { "const": "enum" } } },
+      "then": {
+        "required": ["values"],
+        "properties": { "values": { "minItems": 1 } }
+      },
       "properties": {
         "key": {
           "type": "string",
           "minLength": 1
         },
         "type": {
-          "type": "string"
+          "$ref": "#/$defs/paramType"
+        },
+        "values": {
+          "type": "array",
+          "items": { "type": "string" }
         },
         "default": {},
         "map": {
@@ -173,9 +258,26 @@
           "required": [
             "target"
           ],
+          "allOf": [
+            {
+              "if": { "properties": { "target": { "const": "arg" } } },
+              "then": {
+                "required": ["flag"],
+                "properties": { "flag": { "type": "string", "pattern": "\\S" } }
+              }
+            },
+            {
+              "if": { "properties": { "target": { "const": "env" } } },
+              "then": {
+                "required": ["name"],
+                "properties": { "name": { "pattern": "\\S" } }
+              }
+            }
+          ],
           "properties": {
             "target": {
               "enum": [
+                "arg",
                 "env",
                 "timeout",
                 "args_append",
